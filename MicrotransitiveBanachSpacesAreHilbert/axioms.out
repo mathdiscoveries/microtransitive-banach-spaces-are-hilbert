@@ -1,0 +1,277 @@
+'MicrotransitiveBanachSpacesAreHilbert.HasZeroNumericalRange.apply_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.HilbertRenorm.ext' does not depend on any axioms
+'MicrotransitiveBanachSpacesAreHilbert.IsLipschitzTransitive.isMicrotransitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.IsLipschitzTransitive.isUMST' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.abs_apply_apply_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.apply_eq_of_tendsto_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.apply_eq_sum_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.apply_le_norm_of_norm_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.apply_le_one_of_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.apply_le_one_sub_two_modulus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.citation_sides_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.coe_rangeProj_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.comp_eq_of_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.compression_state_eq_and_mem_Icc_of_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.compression_state_mem_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.corollaryB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.corollaryB_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.corollaryB_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.corollaryB_of_uc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.corollaryB_of_uniformConvex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.corollaryC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.corollaryC_of_uniformConvex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.dualPrecomp_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.dualPrecomp_apply_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.eq_liftFunctional_of_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.exists_apply_near_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.exists_approx_of_norm_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.exists_clm_of_bilinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.exists_close_of_apply_near_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.exists_eq_J_of_norm_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.exists_eq_inclusionInDoubleDual_of_norm_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.exists_hilbert_equiv_of_bilinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.exists_mapClusterPt_ofCLM' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.exists_modulus_at_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.exists_norming_of_uc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.exists_nr0_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.exists_tendsto_ultrafilter_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.exists_tendsto_ultrafilter_of_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.floor_inv_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.grad_apply_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.grad_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.grad_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.hasFDerivAt_G_norm_at_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.hasFDerivAt_G_sq_at_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.hasFDerivAt_half_norm_sq_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.hasFDerivAt_norm_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.hasFDerivAt_norm_unit_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.hasFDerivAt_of_quad_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.hess_apply_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.hess_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.hess_coercive_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.hess_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.hess_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.hyperfilter_le_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.inclusionInDoubleDual_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.isCompact_ofCLM_closedBall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.isLipschitzTransitive_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.isMicrotransitive_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.isSkewHermitian_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.isUMST_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.isotropy_kills_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.l1_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.lemmaD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.liftFunctional_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.liftFunctional_norming' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.lower_bound_norm_pow_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.lt_exists_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.lt_norm_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.lt_norming_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.lt_norming_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.lt_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity_bddBelow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity_ineq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity_monotoneOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.modulus_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.neg_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.norm_G_norm_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.norm_add_sub_one_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.norm_apply_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.norm_comp_pow_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.norm_comp_pow_sub_le_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.norm_comp_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.norm_dualPrecomp_sub_id_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.norm_grad_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.norm_half_add_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.norm_le_of_tendsto_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.norm_le_of_tendsto_apply_of_forall_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.norm_liftFunctional_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.norm_pow_apply_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.norm_pow_apply_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.norm_pow_sub_sub_smul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.norm_sub_le_norm_isometry_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.one_le_of_isLipschitzTransitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.one_sub_le_apply_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.proj_apply_of_mem_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.rangeProj_apply_of_mem_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.refl_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.restrict_norming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.sanity_citation_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.sanity_corollaryB_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.sanity_corollaryC_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.sanity_lt_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.sanity_lt_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.sanity_modulus_real_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.sanity_modulus_real_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.sanity_modulus_sup_plane_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.sanity_not_lt_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.sanity_not_lt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.sanity_not_modulus_sup_plane_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.sanity_theoremA_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.solves_L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.solves_LTDualUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.solves_LTSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.solves_corollaryB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.solves_corollaryC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.solves_theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.spec_corollaryC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.spec_corollaryC_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.spec_lemmaD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.spec_lemmaD_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.spec_theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.spec_theoremA_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.spec_x1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.spec_x1_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.sq_le_of_quadratic_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.state_apply_isometry_sub_mem_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.state_apply_isometry_sub_mem_Icc_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.sub_id_sq_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.tendsto_ofCLM_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.theoremA_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.theoremA_const_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.theoremA_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.theoremA_of_uc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.theoremA_of_uniformConvex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.theoremA_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.two_mul_modulus_le_norm_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.two_mul_modulus_mul_le_norm_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MicrotransitiveBanachSpacesAreHilbert.uniformConvexSpace_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

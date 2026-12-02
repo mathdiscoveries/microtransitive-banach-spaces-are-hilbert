@@ -1,0 +1,61 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import MicrotransitiveBanachSpacesAreHilbert.StatementDefs
+public import MicrotransitiveBanachSpacesAreHilbert.Defs
+public import MicrotransitiveBanachSpacesAreHilbert.SecondOrder
+public import MicrotransitiveBanachSpacesAreHilbert.Compression
+public import MicrotransitiveBanachSpacesAreHilbert.Transitivity
+public import MicrotransitiveBanachSpacesAreHilbert.Telescoping
+public import MicrotransitiveBanachSpacesAreHilbert.TheoremA
+public import MicrotransitiveBanachSpacesAreHilbert.CorollaryB
+public import MicrotransitiveBanachSpacesAreHilbert.Examples
+public import MicrotransitiveBanachSpacesAreHilbert.Sanity
+public import MicrotransitiveBanachSpacesAreHilbert.Smooth
+public import MicrotransitiveBanachSpacesAreHilbert.Citation
+public import MicrotransitiveBanachSpacesAreHilbert.UniformConvex
+public import MicrotransitiveBanachSpacesAreHilbert.Modulus
+public import MicrotransitiveBanachSpacesAreHilbert.MilmanPettis
+public import MicrotransitiveBanachSpacesAreHilbert.WOTCompact
+public import MicrotransitiveBanachSpacesAreHilbert.HessianAtPoint
+public import MicrotransitiveBanachSpacesAreHilbert.CorollaryC
+public import MicrotransitiveBanachSpacesAreHilbert.HilbertIso
+public import MicrotransitiveBanachSpacesAreHilbert.Headline
+public import MicrotransitiveBanachSpacesAreHilbert.Statements
+
+/-!
+# Bi-Lipschitz duality and Hilbert-space isomorphism for Lipschitz-transitive Banach spaces (`MicrotransitiveBanachSpacesAreHilbert`)
+
+Core definitions and pure-kernel theorems for `microtransitive-banach-spaces-are-hilbert`:
+
+* `StatementDefs`: the definitions used by `Spec.lean` (`IsLipschitzTransitive`,
+  `modulusOfConvexity`, `UMSTImpliesUniformlyConvex`), laid out exactly as in `Spec.lean`.
+* `Defs`: `IsMicrotransitive`, `IsLipschitzTransitive`, `IsSkewHermitian`, and the open
+  problem `Problem_1_5` (a `Prop`, not asserted).
+* `SecondOrder`: L1, `-ε ^ 2 ≤ f (T x - x) ≤ 0` for an isometry with `‖T - I‖ ≤ ε` and a
+  state `(x, f)`.
+* `Compression`: B1 steps 1-2 (duality transfer through a norm-one projection and the
+  compression bound).
+* `Transitivity`: `Λ`-LT implies MT; the zero operator is skew-Hermitian.
+* `Telescoping`: Lemma X1 (contraction form) and the bi-Lipschitz halves for the duality map.
+* `TheoremA`: Lemma D and Theorem A (the duality map of a `Λ`-LT space is bi-Lipschitz).
+* `CorollaryB`: Theorem A with constant `δ (1 / (4Λ))`; the dual of a complete `Λ`-LT
+  space is `(Λ / δ (1 / (4Λ)))`-LT.
+* `Examples`: L1 at `T = I`; the real line is `1`-LT, MT and UMST.
+* `Sanity`: tests of the `Spec.lean` definitions and claims on the real line.
+* `Citation`: the one atomic external citation (arXiv:1906.09279 Cor. 2.13) as a `Prop`.
+* `UniformConvex`: LT ⇒ UMST; modulus at one scale from `UniformConvexSpace`; Theorem A and
+  Corollary B under UC.
+* `Statements`: the headline results as `Prop`s and their `solves_*` proofs.
+* `Modulus`: `modulusOfConvexity` (`δ_X`), its ball inequality, monotonicity, positivity.
+* `Headline`: proofs of the headline results (X1, Lemma D, Theorem A, Corollary B, Corollary C); main
+  binders `X ≠ {0}` (for Theorem A / Corollary B), completeness, `1 ≤ Λ`, `Λ`-LT, citation.
+* `CorollaryC`: equivalent inner product from a single-point second derivative of `‖·‖² / 2`.
+* `Smooth`: B2, `Λ`-LT spaces are smooth; Theorem A and Corollary B without `hsmooth`.
+
+Attribution: Generated and checked by AI systems.
+-/

@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Bi-Lipschitz duality and Hilbert-space isomorphism for Lipschitz-transitive Banach spaces"
+  description: >-
+    Every nonzero Λ-Lipschitz-transitive real Banach space (Λ ≥ 1) is smooth
+    with a bi-Lipschitz duality map c‖x - y‖ ≤ ‖J(x) - J(y)‖ ≤ Λ‖x - y‖
+    (c = δ_X(1/(4Λ)) > 0, Theorem A), has a (Λ/c)-Lipschitz-transitive strong
+    dual X* (Corollary B), and is linearly homeomorphic to a real Hilbert space
+    (Corollary C), removing the prior Λ < 3 cap. Two unconditional
+    discrete-orbit telescoping inequalities (Lemmas X1 and D) drive the lower
+    bound without requiring power-type decay of δ_X, and a single-point Fréchet
+    Hessian of (1/2)‖·‖² gives the Hilbert renorming. All 5 specification
+    theorems and 11 supporting results are proved in Lean 4 + Mathlib (143
+    declarations, zero sorry, zero native_decide, standard axioms only);
+    Theorem A and Corollaries B–C take arXiv:1906.09279v1 Cor. 2.13 (convexity
+    half) as a single explicit proposition hypothesis. AI systems generated and
+    checked the work; no human mathematician has yet refereed the proof.
+    https://mathdiscoveries.org/results/microtransitive-banach-spaces-are-hilbert
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.FA"]
+  msc2020: ["46B04", "46B20", "46C15"]
+
+sources:
+  - title: "Bi-Lipschitz duality and Hilbert-space isomorphism for Lipschitz-transitive Banach spaces"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/microtransitive-banach-spaces-are-hilbert"
+    type: paper
+    location: "https://mathdiscoveries.org/results/microtransitive-banach-spaces-are-hilbert"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only). Theorem A and Corollaries B–C are proved in Lean given arXiv:1906.09279v1 Cor. 2.13 (convexity half) as an explicit hypothesis."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via MicrotransitiveBanachSpacesAreHilbert/Verify.lean (zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "MicrotransitiveBanachSpacesAreHilbert"
+  theorems:
+    - name: "spec_x1"
+      informal: "**X1 (telescoping bound).** `X` smooth and uniformly convex, `x` unit, `‖T‖ ≤ 1`, `y = T x` unit, `y ≠ x`, `ε = ‖T - I‖ ∈ (0, 1]`: `2 ε δ_X(‖y - x‖ / (4ε)) ≤ ‖J y - J x‖`."
+    - name: "spec_lemmaD"
+      informal: "**Lemma D (discrete orbit).** `X` smooth, `x` unit, `T` a surjective isometry with `‖T - I‖ ≤ ε`, `t = ‖T x - x‖`; for every `n ≥ 1` with `n t - n (n - 1) ε t / 2 ∈ (0, 2]`: `2 δ_X(n t - n (n - 1) ε t / 2) ≤ n ‖J (T x) - J x‖`."
+    - name: "spec_theoremA"
+      informal: "**Theorem A.** A nonzero `Λ`-Lipschitz-transitive real Banach space (`Λ ≥ 1`) is smooth, `c = δ_X(1 / (4Λ)) > 0`, and for unit `x, y` and their norming functionals `f`, `g`: `c ‖x - y‖ ≤ ‖f - g‖ ≤ Λ ‖x - y‖`."
+    - name: "spec_corollaryB"
+      informal: "**Corollary B.** The dual of a nonzero `Λ`-Lipschitz-transitive real Banach space (`Λ ≥ 1`) is `(Λ / c)`-Lipschitz transitive, `c = δ_X(1 / (4Λ))`."
+    - name: "spec_corollaryC"
+      informal: "**Corollary C.** Every `Λ`-Lipschitz-transitive real Banach space (`Λ ≥ 1`) is isomorphic (linearly homeomorphic, not necessarily isometric) to a real Hilbert space: there is a complete real inner product space `H` and a continuous linear equivalence `E ≃L[ℝ] H`."

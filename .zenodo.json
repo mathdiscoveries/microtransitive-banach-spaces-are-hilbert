@@ -1,0 +1,28 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Bi-Lipschitz duality and Hilbert-space isomorphism for Lipschitz-transitive Banach spaces",
+  "description": "Every nonzero Λ-Lipschitz-transitive real Banach space (Λ ≥ 1) is smooth with a bi-Lipschitz duality map c‖x - y‖ ≤ ‖J(x) - J(y)‖ ≤ Λ‖x - y‖ (c = δ_X(1/(4Λ)) > 0, Theorem A), has a (Λ/c)-Lipschitz-transitive strong dual X* (Corollary B), and is linearly homeomorphic to a real Hilbert space (Corollary C), removing the prior Λ < 3 cap. Two unconditional discrete-orbit telescoping inequalities (Lemmas X1 and D) drive the lower bound without requiring power-type decay of δ_X, and a single-point Fréchet Hessian of (1/2)‖·‖² gives the Hilbert renorming. All 5 specification theorems and 11 supporting results are proved in Lean 4 + Mathlib (143 declarations, zero sorry, zero native_decide, standard axioms only); Theorem A and Corollaries B–C take arXiv:1906.09279v1 Cor. 2.13 (convexity half) as a single explicit proposition hypothesis. AI systems generated and checked the work; no human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/microtransitive-banach-spaces-are-hilbert",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "functional analysis"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/microtransitive-banach-spaces-are-hilbert",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Unrefereed AI-assisted Lean 4 formalization. No human mathematician has yet refereed the proof."
+}

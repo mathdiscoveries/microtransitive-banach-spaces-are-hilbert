@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MicrotransitiveBanachSpacesAreHilbert.spec_x1",
+    "MicrotransitiveBanachSpacesAreHilbert.spec_lemmaD",
+    "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA",
+    "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB",
+    "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryC"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
