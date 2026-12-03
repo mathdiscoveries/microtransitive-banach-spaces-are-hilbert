@@ -1,0 +1,30 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/fidelity.json",
+      "source_sha256": "006a97fe76bca48defbdd4701457d5090c5fbb0208085b79025dafd96855784c",
+      "source_lines": 241,
+      "reader_sha256": "1b471f36384d1cf8af3a9871ea91445a31f6d47520b94502ccbbf3464f1f3d9c",
+      "reader_lines": 165,
+      "summary": "8 excluded-module rows removed; 12 internal workflow fields removed"
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/receipt.json",
+      "source_sha256": "d7c657fdfb8af521c64e60f6a7ea97516ed053c90f092743914880cfc15e5aa3",
+      "source_lines": 2510,
+      "reader_sha256": "e93fb12ea4027a46c18b8efad1d533d1998bec42d17a820ebfab8ca3cb679fae",
+      "reader_lines": 2134,
+      "summary": "16 excluded-module rows removed; 9 internal workflow fields removed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "4a6fc34ed4a22a8e309dc8008a7313df27185ec82a86b3e82abf957432adb571",
+      "source_lines": 18,
+      "reader_sha256": "4de2d5b50db42f2c3c76c624e5b8a9a5a4782bb4612236d8af06d599c51a2e65",
+      "reader_lines": 20,
+      "summary": "reader checksum note added"
+    }
+  ]
+}

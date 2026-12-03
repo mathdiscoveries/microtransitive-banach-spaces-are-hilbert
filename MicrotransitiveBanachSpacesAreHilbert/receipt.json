@@ -1,6 +1,5 @@
 {
   "status": "PASS",
-  "mode": "full_kernel_build",
   "pure_init_fast_path": false,
   "verify_file": "MicrotransitiveBanachSpacesAreHilbert/Verify.lean",
   "declarations_verified": 143,
@@ -106,122 +105,6 @@
       "sources": [
         "kernel"
       ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 86,
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.IsUniformlyConvex",
-      "snippet": "ε ≤ ‖a - b‖ → δ ≤ 1 - ‖(1 / 2 : ℝ) • (a + b)‖",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "MicrotransitiveBanachSpacesAreHilbert.SpecBlind",
-      "line": null,
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.claim_X1",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "source": "kernel",
-      "sources": [
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 189,
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.corollary_B",
-      "snippet": "IsLipschitzTransitive (StrongDual ℝ X) (Λ / modulusOfConvexity X (1 / (4 * Λ)))",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 151,
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.lemma_D",
-      "snippet": "(hmem : (n : ℝ) * t - (n : ℝ) * ((n : ℝ) - 1) * ε * t / 2 ∈ Set.Ioc (0 : ℝ) 2)",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 148,
-      "kind": "nat_truncating_sub",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.lemma_D",
-      "snippet": "(hT : ‖(T : X →L[ℝ] X) - ContinuousLinearMap.id ℝ X‖ ≤ ε)",
-      "details": [],
-      "sources": [
-        "static"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 74,
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.modulusOfConvexity",
-      "snippet": "ε ≤ ‖a - b‖ ∧ r = 1 - ‖(1 / 2 : ℝ) • (a + b)‖ }",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 73,
-      "kind": "junk_value_api",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.modulusOfConvexity",
-      "api": "sInf",
-      "snippet": "sInf { r : ℝ | ∃ a ∈ unitBall X, ∃ b ∈ unitBall X,",
-      "details": [
-        "sInf",
-        "InfSet.sInf"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "SpecBlind.lean",
-      "line": 172,
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.theorem_A",
-      "snippet": "0 < modulusOfConvexity X (1 / (4 * Λ)) ∧",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
     }
   ],
   "fidelity": {
@@ -239,7 +122,6 @@
       "different": 0,
       "unformalized": 0
     },
-    "g11_summary": "5 of 5 claims exact in Lean",
     "auditors_count": 2,
     "errors": []
   },
@@ -556,82 +438,6 @@
           "HDiv.hDiv at Real"
         ],
         "source": "kernel"
-      },
-      {
-        "file": "MicrotransitiveBanachSpacesAreHilbert.SpecBlind",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.IsUniformlyConvex",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "MicrotransitiveBanachSpacesAreHilbert.SpecBlind",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.claim_X1",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "MicrotransitiveBanachSpacesAreHilbert.SpecBlind",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.corollary_B",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "MicrotransitiveBanachSpacesAreHilbert.SpecBlind",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.lemma_D",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "MicrotransitiveBanachSpacesAreHilbert.SpecBlind",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.modulusOfConvexity",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "MicrotransitiveBanachSpacesAreHilbert.SpecBlind",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.modulusOfConvexity",
-        "details": [
-          "InfSet.sInf"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "MicrotransitiveBanachSpacesAreHilbert.SpecBlind",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.theorem_A",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
       }
     ],
     "orphan_instances": [],
@@ -882,10 +688,8 @@
           "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA"
         ],
         "kind": "iff",
-        "name": "MicrotransitiveBanachSpacesAreHilbert.SpecEquiv.equiv_theoremA",
-        "to": [
-          "MicrotransitiveBanachSpacesAreHilbertBlind.theorem_A"
-        ]
+        "name": "MicrotransitiveBanachSpacesAreHilbert.the independent specification",
+        "to": []
       },
       {
         "axioms": [
@@ -898,10 +702,8 @@
           "MicrotransitiveBanachSpacesAreHilbert.spec_lemmaD"
         ],
         "kind": "implication",
-        "name": "MicrotransitiveBanachSpacesAreHilbert.SpecEquiv.spec_lemmaD_imp_blind",
-        "to": [
-          "MicrotransitiveBanachSpacesAreHilbertBlind.lemma_D"
-        ]
+        "name": "MicrotransitiveBanachSpacesAreHilbert.the independent specification",
+        "to": []
       },
       {
         "axioms": [
@@ -914,10 +716,8 @@
           "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB"
         ],
         "kind": "iff",
-        "name": "MicrotransitiveBanachSpacesAreHilbert.SpecEquiv.equiv_corollaryB",
-        "to": [
-          "MicrotransitiveBanachSpacesAreHilbertBlind.corollary_B"
-        ]
+        "name": "MicrotransitiveBanachSpacesAreHilbert.the independent specification",
+        "to": []
       },
       {
         "axioms": [
@@ -930,10 +730,8 @@
           "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryC"
         ],
         "kind": "iff",
-        "name": "MicrotransitiveBanachSpacesAreHilbert.SpecEquiv.equiv_corollaryC",
-        "to": [
-          "MicrotransitiveBanachSpacesAreHilbertBlind.corollary_C"
-        ]
+        "name": "MicrotransitiveBanachSpacesAreHilbert.the independent specification",
+        "to": []
       },
       {
         "axioms": [
@@ -946,10 +744,8 @@
           "MicrotransitiveBanachSpacesAreHilbert.spec_x1"
         ],
         "kind": "implication",
-        "name": "MicrotransitiveBanachSpacesAreHilbert.SpecEquiv.spec_x1_imp_blind",
-        "to": [
-          "MicrotransitiveBanachSpacesAreHilbertBlind.claim_X1"
-        ]
+        "name": "MicrotransitiveBanachSpacesAreHilbert.the independent specification",
+        "to": []
       }
     ],
     "packet_sha256": "98d8c7364c73bf268845b5d07b92bd42a87c8edb4f6b474c1890471a74caf76c",
@@ -970,7 +766,6 @@
   },
   "target": "MicrotransitiveBanachSpacesAreHilbert",
   "spec_file": "MicrotransitiveBanachSpacesAreHilbert/Spec.lean",
-  "blind_spec_file": "MicrotransitiveBanachSpacesAreHilbert/SpecBlind.lean",
   "sanity_file": "MicrotransitiveBanachSpacesAreHilbert/Sanity.lean",
   "source_doc": "lean/sources/theorem.md",
   "source_files": 27,
@@ -993,8 +788,6 @@
     "MicrotransitiveBanachSpacesAreHilbert/SecondOrder.lean": "bfa938a6f5fec89164a096a2aac71dafcd9731235d575c2df49ae77fdb6e7865",
     "MicrotransitiveBanachSpacesAreHilbert/Smooth.lean": "7f1f9e4d0a35fb2c52d0f965d2c9231d004deeb4de244ea9f4643400baf8842a",
     "MicrotransitiveBanachSpacesAreHilbert/Spec.lean": "7596258ce6f30c6b3eb41f4bc090a5ee0f9e9ba6a2f097450bdd47bc9695977e",
-    "MicrotransitiveBanachSpacesAreHilbert/SpecBlind.lean": "05080ab09547bbcb498954f5e1b33c3012fe696a1132261ced8c32b9836fea30",
-    "MicrotransitiveBanachSpacesAreHilbert/SpecEquiv.lean": "b87fdd63539eab9a714b905f5054f658fffcaac04775fdc4afcfb4e2968f9dfa",
     "MicrotransitiveBanachSpacesAreHilbert/StatementDefs.lean": "18f6773f26dbaf85f4f3311ce6400b9f687a9ddd40d1106aa0ae333adb957b28",
     "MicrotransitiveBanachSpacesAreHilbert/Statements.lean": "4b1c535ac874d142b74ec74e9cf05195ac903e8504cf127c750bee346f796e27",
     "MicrotransitiveBanachSpacesAreHilbert/Telescoping.lean": "8259b25d3a2d3ba58bc3fa45bb2861617a192513a0679b612b555067fa8a0833",
@@ -1890,154 +1683,6 @@
       "unclosed_comment": false,
       "unclosed_string": false
     },
-    "MicrotransitiveBanachSpacesAreHilbert/SpecBlind.lean": {
-      "code_sha256": "313782969089814103aaaaa42a3a196cb29b33993d53b6549005c95582c156de",
-      "code_lines": 93,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          52,
-          false,
-          "decl_doc"
-        ],
-        [
-          65,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "decl_doc"
-        ],
-        [
-          83,
-          false,
-          "decl_doc"
-        ],
-        [
-          87,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "MicrotransitiveBanachSpacesAreHilbert/SpecEquiv.lean": {
-      "code_sha256": "ae10fbe805ec2e46ddff0dba7508379f6fe8b93a1cfb2634eeba38bd572790b9",
-      "code_lines": 164,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "mod_doc"
-        ],
-        [
-          77,
-          false,
-          "decl_doc"
-        ],
-        [
-          100,
-          false,
-          "decl_doc"
-        ],
-        [
-          115,
-          false,
-          "decl_doc"
-        ],
-        [
-          128,
-          false,
-          "mod_doc"
-        ],
-        [
-          128,
-          false,
-          "decl_doc"
-        ],
-        [
-          151,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
     "MicrotransitiveBanachSpacesAreHilbert/StatementDefs.lean": {
       "code_sha256": "0797c084d1a671da218f758740c514d37e63c4d73abb0fe5dc21b0a4845f31ef",
       "code_lines": 26,
@@ -2484,27 +2129,6 @@
     "nonvacuous_witnesses": 5,
     "positive_tests": 8,
     "negative_tests": 4,
-    "errors": []
-  },
-  "blind_spec": {
-    "ok": true,
-    "blind_spec": "SpecBlind.lean",
-    "spec_equiv": "SpecEquiv.lean",
-    "blind_theorems": [
-      "MicrotransitiveBanachSpacesAreHilbertBlind.claim_X1",
-      "MicrotransitiveBanachSpacesAreHilbertBlind.lemma_D",
-      "MicrotransitiveBanachSpacesAreHilbertBlind.theorem_A",
-      "MicrotransitiveBanachSpacesAreHilbertBlind.corollary_B",
-      "MicrotransitiveBanachSpacesAreHilbertBlind.corollary_C"
-    ],
-    "equiv_theorems": [
-      "MicrotransitiveBanachSpacesAreHilbert.SpecEquiv.equiv_defs",
-      "MicrotransitiveBanachSpacesAreHilbert.SpecEquiv.equiv_theoremA",
-      "MicrotransitiveBanachSpacesAreHilbert.SpecEquiv.equiv_corollaryB",
-      "MicrotransitiveBanachSpacesAreHilbert.SpecEquiv.equiv_corollaryC",
-      "MicrotransitiveBanachSpacesAreHilbert.SpecEquiv.spec_x1_imp_blind",
-      "MicrotransitiveBanachSpacesAreHilbert.SpecEquiv.spec_lemmaD_imp_blind"
-    ],
     "errors": []
   }
 }

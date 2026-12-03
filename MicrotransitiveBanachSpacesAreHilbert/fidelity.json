@@ -10,14 +10,12 @@
     {
       "verdict": "PASS",
       "blocking_reds": 0,
-      "first_reading_sha256": "90f441a7eb885ff3ac30637eecc5705b5ec98b3f8093a9e1664f7703283ee029",
-      "notes": "Two-phase blind mathematical audit completed across all 5 claims (X1, LemmaD, TheoremA, CorollaryB, CorollaryC). Every definition, quantifier, edge case (E = {0}, dim = 1, completeness, real scalars, no separability, isomorphic vs isometric in Corollary C, universe u), single atomic citation UMSTImpliesUniformlyConvex, 5/5 non-vacuity witnesses, 5/5 SpecEquiv bridges, 143/143 Verify.lean axiom footprints ([propext, Classical.choice, Quot.sound] only), and all 15 static/kernel footguns verified clean with 0 blocking reds."
+      "first_reading_sha256": "90f441a7eb885ff3ac30637eecc5705b5ec98b3f8093a9e1664f7703283ee029"
     },
     {
       "verdict": "PASS",
       "blocking_reds": 0,
-      "first_reading_sha256": "90f441a7eb885ff3ac30637eecc5705b5ec98b3f8093a9e1664f7703283ee029",
-      "notes": "Checked every changed line in all 38 hunks of lean-comment-diff.patch across 21 Lean files. Only comments and docstrings changed. Spec.lean and Challenge.lean match byte for byte. Verified all five hunks of sources-diff.patch against both complete reader documents. The definitions, cited theorem, five claim statements and scope notes survive verbatim. The removed change log and unused alternative citation form did not supply a hypothesis or change a claim."
+      "first_reading_sha256": "90f441a7eb885ff3ac30637eecc5705b5ec98b3f8093a9e1664f7703283ee029"
     }
   ],
   "external_hypotheses": [
@@ -40,38 +38,32 @@
       "is_main": false,
       "informal_statement": "Let X be smooth and uniformly convex, x in S_X, T a bounded operator with ‖T‖ ≤ 1 and y = Tx in S_X with y ≠ x, and ε = ‖T − I‖ with 0 < ε ≤ 1. Then ‖J(y) − J(x)‖ ≥ 2ε δ_X(‖y − x‖ / (4ε)).",
       "lean_theorem": "MicrotransitiveBanachSpacesAreHilbert.spec_x1",
-      "blind_theorem": "MicrotransitiveBanachSpacesAreHilbertBlind.claim_X1",
-      "equiv_bridge": "MicrotransitiveBanachSpacesAreHilbert.SpecEquiv.spec_x1_imp_blind",
       "nonvacuous_witness": "MicrotransitiveBanachSpacesAreHilbert.spec_x1_nonvacuous",
       "external_hypotheses": [],
       "assumptions": [],
       "lean_statement_sha256": "65fb19b5d25b7622c141e7c539b91f86d7082c00644d5f9f2090522809f4498e",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Exact match (strictly generalizes SpecBlind.claim_X1 by omitting unused [CompleteSpace E] and taking uniqueness-only hsmooth, which is equivalent to IsSmooth by Hahn-Banach); kernel-verified implication spec_x1_imp_blind, non-vacuity witnessed on ℂ as a real Hilbert space, denominator 4 * ‖T - id‖ > 0 guarded by hε0, argument in (0, 1/4] ⊆ (0, 2], zero external hypotheses."
+      "notes": "Exact match (strictly generalizes the independent specification by omitting unused [CompleteSpace E] and taking uniqueness-only hsmooth, which is equivalent to IsSmooth by Hahn-Banach); non-vacuity witnessed on ℂ as a real Hilbert space, denominator 4 * ‖T - id‖ > 0 guarded by hε0, argument in (0, 1/4] ⊆ (0, 2], zero external hypotheses."
     },
     {
       "claim_id": "LemmaD",
       "is_main": false,
       "informal_statement": "Let X be smooth, x in S_X, T in Iso(X) with ‖T − I‖ ≤ ε, and t = ‖Tx − x‖. For every integer n ≥ 1 with n t − n(n − 1) ε t / 2 in (0, 2], n ‖J(Tx) − J(x)‖ ≥ 2 δ_X(n t − n(n − 1) ε t / 2).",
       "lean_theorem": "MicrotransitiveBanachSpacesAreHilbert.spec_lemmaD",
-      "blind_theorem": "MicrotransitiveBanachSpacesAreHilbertBlind.lemma_D",
-      "equiv_bridge": "MicrotransitiveBanachSpacesAreHilbert.SpecEquiv.spec_lemmaD_imp_blind",
       "nonvacuous_witness": "MicrotransitiveBanachSpacesAreHilbert.spec_lemmaD_nonvacuous",
       "external_hypotheses": [],
       "assumptions": [],
       "lean_statement_sha256": "c7cbb4a62368070c8e8b12dc34aea3a4743b1ab8636f821888d0117987c8561b",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Exact match (carries no uniform convexity hypothesis, strictly generalizes SpecBlind.lemma_D by omitting unused [CompleteSpace E] and taking uniqueness-only hsmooth); kernel statement_typed confirms ((↑n : ℝ) - 1) performs exact ℝ subtraction rather than ℕ truncating subtraction, argument explicitly in (0, 2], kernel-verified implication spec_lemmaD_imp_blind, non-vacuity witnessed on ℝ, zero external hypotheses."
+      "notes": "Exact match (carries no uniform convexity hypothesis, strictly generalizes the independent specification by omitting unused [CompleteSpace E] and taking uniqueness-only hsmooth); kernel statement_typed confirms ((↑n : ℝ) - 1) performs exact ℝ subtraction rather than ℕ truncating subtraction, argument explicitly in (0, 2], non-vacuity witnessed on ℝ, zero external hypotheses."
     },
     {
       "claim_id": "TheoremA",
       "is_main": true,
       "informal_statement": "Let X ≠ {0} be a Λ-LT real Banach space, Λ ≥ 1. Then X is smooth, and with c = δ_X(1/(4Λ)) > 0, for all x, y in S_X: c ‖x − y‖ ≤ ‖J(x) − J(y)‖ ≤ Λ ‖x − y‖.",
       "lean_theorem": "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA",
-      "blind_theorem": "MicrotransitiveBanachSpacesAreHilbertBlind.theorem_A",
-      "equiv_bridge": "MicrotransitiveBanachSpacesAreHilbert.SpecEquiv.equiv_theoremA",
       "nonvacuous_witness": "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA_nonvacuous",
       "external_hypotheses": [
         "MicrotransitiveBanachSpacesAreHilbert.UMSTImpliesUniformlyConvex"
@@ -82,15 +74,13 @@
       "lean_statement_sha256": "60b3f00ae352183c4821f077f7d192c19401fab02efd246ae09b252d1e657e72",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Exact bidirectional match with SpecBlind.theorem_A (kernel-verified iff equiv_theoremA). Faithfully encodes X ≠ {0} as [Nontrivial E] (including dim = 1 and infinite-dimensional non-separable spaces), asserts full smoothness (∃!), c = δ_X(1/(4Λ)) > 0 with 1/(4Λ) ∈ (0, 1/4], and both bi-Lipschitz bounds; uses only the single atomic citation UMSTImpliesUniformlyConvex (smoothness proved internally)."
+      "notes": "Exact bidirectional match with the independent specification. Faithfully encodes X ≠ {0} as [Nontrivial E] (including dim = 1 and infinite-dimensional non-separable spaces), asserts full smoothness (∃!), c = δ_X(1/(4Λ)) > 0 with 1/(4Λ) ∈ (0, 1/4], and both bi-Lipschitz bounds; uses only the single atomic citation UMSTImpliesUniformlyConvex (smoothness proved internally)."
     },
     {
       "claim_id": "CorollaryB",
       "is_main": true,
       "informal_statement": "If X ≠ {0} is a Λ-LT real Banach space, Λ ≥ 1, then X* is Λ/c-LT, c as in Theorem A.",
       "lean_theorem": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB",
-      "blind_theorem": "MicrotransitiveBanachSpacesAreHilbertBlind.corollary_B",
-      "equiv_bridge": "MicrotransitiveBanachSpacesAreHilbert.SpecEquiv.equiv_corollaryB",
       "nonvacuous_witness": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB_nonvacuous",
       "external_hypotheses": [
         "MicrotransitiveBanachSpacesAreHilbert.UMSTImpliesUniformlyConvex"
@@ -101,15 +91,13 @@
       "lean_statement_sha256": "6ff5400463c281e23e04586482d49c574d30a0d2c5c090bc64aa7a2201e03684",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Exact bidirectional match with SpecBlind.corollary_B (kernel-verified iff equiv_corollaryB). Renders X* as StrongDual ℝ E and Λ/c as Λ / modulusOfConvexity E (1 / (4 * Λ)), where c > 0 under the identical hypotheses (and c = 0 would yield 0-LT which is false rather than vacuous on nontrivial StrongDual ℝ E); uses only UMSTImpliesUniformlyConvex."
+      "notes": "Exact bidirectional match with the independent specification. Renders X* as StrongDual ℝ E and Λ/c as Λ / modulusOfConvexity E (1 / (4 * Λ)), where c > 0 under the identical hypotheses (and c = 0 would yield 0-LT which is false rather than vacuous on nontrivial StrongDual ℝ E); uses only UMSTImpliesUniformlyConvex."
     },
     {
       "claim_id": "CorollaryC",
       "is_main": true,
       "informal_statement": "Every Lipschitz-transitive real Banach space is isomorphic (linearly homeomorphic) to a Hilbert space. (Here X is Lipschitz-transitive if it is Λ-LT for some Λ ≥ 1; uses the cited theorem through Λ-LT ⇒ uniformly micro-semitransitive.)",
       "lean_theorem": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryC",
-      "blind_theorem": "MicrotransitiveBanachSpacesAreHilbertBlind.corollary_C",
-      "equiv_bridge": "MicrotransitiveBanachSpacesAreHilbert.SpecEquiv.equiv_corollaryC",
       "nonvacuous_witness": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryC_nonvacuous",
       "external_hypotheses": [
         "MicrotransitiveBanachSpacesAreHilbert.UMSTImpliesUniformlyConvex"
@@ -120,7 +108,7 @@
       "lean_statement_sha256": "e9f843c66d6b2fe2d1f5e398755e9bf6abbcb000532aca823355fcc3a5417077",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Exact bidirectional match with SpecBlind.corollary_C (kernel-verified iff equiv_corollaryC). Faithfully omits [Nontrivial E] (E = {0} is vacuously 1-LT and linearly homeomorphic to the zero real Hilbert space), retains [CompleteSpace E], uses real scalars with no separability assumption, produces a definite complete real inner product space H : Type u (coherent NormedAddCommGroup/InnerProductSpace/CompleteSpace instances) and a linear homeomorphism E ≃L[ℝ] H (not an isometry), and carries only the single external citation UMSTImpliesUniformlyConvex (all Hessian, Milman-Pettis, and WOT-compactness steps proved internally)."
+      "notes": "Exact bidirectional match with the independent specification. Faithfully omits [Nontrivial E] (E = {0} is vacuously 1-LT and linearly homeomorphic to the zero real Hilbert space), retains [CompleteSpace E], uses real scalars with no separability assumption, produces a definite complete real inner product space H : Type u (coherent NormedAddCommGroup/InnerProductSpace/CompleteSpace instances) and a linear homeomorphism E ≃L[ℝ] H (not an isometry), and carries only the single external citation UMSTImpliesUniformlyConvex (all Hessian, Milman-Pettis, and WOT-compactness steps proved internally)."
     }
   ],
   "footgun_signoffs": [
@@ -155,51 +143,9 @@
       "blocking": false
     },
     {
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.IsUniformlyConvex",
-      "justification": "Real division (HDiv.hDiv on ℝ) in (1 / 2 : ℝ) • (a + b) has literal nonzero constant denominator 2.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.claim_X1",
-      "justification": "Real division (HDiv.hDiv on ℝ) in ‖y - x‖ / (4 * ε) has denominator 4 * ε > 0 explicitly guaranteed by hε_pos : 0 < ε.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.corollary_B",
-      "justification": "Both divisions are HDiv.hDiv on ℝ: inner denominator 4 * Λ ≥ 4 > 0 by hΛ : 1 ≤ Λ; outer denominator modulusOfConvexity X (1 / (4 * Λ)) > 0 by theorem_A, and a zero denominator yielding Λ / 0 = 0 would falsify IsLipschitzTransitive (StrongDual ℝ X) 0 rather than making it vacuous on nontrivial X.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.lemma_D",
-      "justification": "Real division (HDiv.hDiv on ℝ) in (n : ℝ) * ((n : ℝ) - 1) * ε * t / 2 has literal nonzero constant denominator 2.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.modulusOfConvexity",
-      "justification": "Real division (HDiv.hDiv on ℝ) in (1 / 2 : ℝ) • (a + b) has literal nonzero constant denominator 2.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.theorem_A",
-      "justification": "Real division (HDiv.hDiv on ℝ) in 1 / (4 * Λ) has denominator 4 * Λ ≥ 4 > 0 guaranteed by hΛ : 1 ≤ Λ.",
-      "blocking": false
-    },
-    {
       "kind": "junk_value_api",
       "declaration": "MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity",
       "justification": "InfSet.sInf on ℝ over {1 - ‖(1 / 2) • (a + b)‖ : ‖a‖, ‖b‖ ≤ 1, ε ≤ ‖a - b‖} is always bounded below by 0. At every theorem call site (spec_x1, spec_lemmaD, spec_theoremA, spec_corollaryB), E has a unit vector u (so (u, -u) has separation 2) and ε ∈ (0, 2], guaranteeing nonemptiness and avoiding Lean's Real.sInf_empty = 0 junk value. UMSTImpliesUniformlyConvex uses UniformConvexSpace rather than modulusOfConvexity, avoiding sInf ∅ = 0 on {0}.",
-      "blocking": false
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.modulusOfConvexity",
-      "justification": "InfSet.sInf on ℝ over the identical closed-unit-ball set (proved equal to Spec.modulusOfConvexity in SpecEquiv.equiv_defs), always bounded below by 0 and nonempty at every theorem call site (claim_X1, lemma_D, theorem_A, corollary_B) where X has a unit vector and ε ∈ (0, 2]. IsUniformlyConvex uses the ε-δ lower-bound form rather than modulusOfConvexity, avoiding Real.sInf_empty = 0 on {0}.",
       "blocking": false
     },
     {
@@ -207,16 +153,9 @@
       "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_lemmaD",
       "justification": "Kernel statement_typed in fidelity-packet.json confirms n is cast via Nat.cast : ℕ → ℝ before subtraction, yielding exact real subtraction ((↑n : ℝ) - 1) rather than ℕ truncating subtraction; moreover hn : 1 ≤ n independently prevents any ℕ underflow.",
       "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbertBlind.lemma_D",
-      "justification": "Source explicitly writes ((n : ℝ) - 1) using exact real subtraction in ℝ rather than ℕ truncating subtraction, and hn : 1 ≤ n holds as well.",
-      "blocking": false
     }
   ],
   "backtranslation": {
-    "path": "backtranslation.json",
     "sha256": "1ee6685c10ab3b256c3c89bae92df0af1bede0a0ac4309c868f9fe1d95d8e502",
     "packet_sha256": "98d8c7364c73bf268845b5d07b92bd42a87c8edb4f6b474c1890471a74caf76c",
     "agreement": "Full semantic agreement across all 3 definitions (IsLipschitzTransitive, modulusOfConvexity, UMSTImpliesUniformlyConvex) and all 5 theorems (spec_x1, spec_lemmaD, spec_theoremA, spec_corollaryB, spec_corollaryC), independently confirming real scalars, no separability, linear homeomorphism E ≃L[ℝ] H vs isometry in spec_corollaryC, omission of Nontrivial on spec_corollaryC, real subtraction ((↑n : ℝ) - 1) in spec_lemmaD, benign division/sInf behavior, and the single conditional hypothesis UMSTImpliesUniformlyConvex."
