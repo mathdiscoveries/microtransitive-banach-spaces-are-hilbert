@@ -3,6 +3,14 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
   "files": [
     {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/fidelity-packet.json",
+      "source_sha256": "5726d434ad738afda109ecb97ff72c43adac67896c4c3864f5037c066bcc13b3",
+      "source_lines": 122,
+      "reader_sha256": "3bee6095c175266c9738abc579830f2ded459ac0a7625b6ed4e182ee1e4ba8e2",
+      "reader_lines": 122,
+      "summary": "1 internal workflow field removed"
+    },
+    {
       "path": "MicrotransitiveBanachSpacesAreHilbert/fidelity.json",
       "source_sha256": "006a97fe76bca48defbdd4701457d5090c5fbb0208085b79025dafd96855784c",
       "source_lines": 241,
@@ -25,6 +33,14 @@
       "reader_sha256": "4de2d5b50db42f2c3c76c624e5b8a9a5a4782bb4612236d8af06d599c51a2e65",
       "reader_lines": 20,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "9bf40215c60bb99f088fb0c29c4b12c67682539ee4d54f718caa0e2a3113029e",
+      "source_lines": 117,
+      "reader_sha256": "63474cd9c1058c85caded45fc5c471fed47e613f1804f4c01a75562151f05997",
+      "reader_lines": 117,
+      "summary": "1 internal workflow field removed"
     }
   ]
 }

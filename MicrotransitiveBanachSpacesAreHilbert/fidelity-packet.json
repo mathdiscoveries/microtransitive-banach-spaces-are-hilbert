@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "kind": "ourotrix-fidelity-packet",
+  "kind": "fidelity-packet",
   "spec_module": "MicrotransitiveBanachSpacesAreHilbert.Spec",
   "theorems": [
     {

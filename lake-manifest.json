@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "microtransitive_banach_spaces_are_hilbert",
+  "name": "MicrotransitiveBanachSpacesAreHilbert",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

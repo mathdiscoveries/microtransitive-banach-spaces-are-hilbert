@@ -38,6 +38,40 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Wheeling around Mazur rotations problem"
+    authors:
+      - "F. Cabello Sánchez"
+    id: "https://doi.org/10.1090/tran/8829"
+    type: paper
+    location: "Trans. Amer. Math. Soc. 376 (2023), no. 3, 2213-2235"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definition 2.1 (Lambda-LT, ); Theorem 2.2 (Lambda = 1, ); Lemma 2.3 (upper bound on J, ); Theorem 2.4 (analyticity, ); Corollary 2.8 (Lambda < 3, lines 734-735); dual-LT question with the Hilbert."
+  - title: "On Banach spaces whose group of isometries acts micro-transitively on the unit sphere"
+    authors:
+      - "F. Cabello Sánchez"
+      - "S. Dantas"
+      - "V. Kadets"
+      - "S. K. Kim"
+      - "H. J. Lee"
+      - "M. Martín"
+    id: "https://doi.org/10.1016/j.jmaa.2020.124046"
+    type: paper
+    location: "J. Math. Anal. Appl. 488 (2020), no. 1, 124046; arXiv:1906.09279"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definition 2.2 (UMST, ); Corollary 2.13 (UMST implies uniform convexity, statement lines 452-453, proof 454-462 — single atomic External Citation Hypothesis H1); Theorem 3.1 (L_p(mu), )."
+  - title: "On Mazur rotations problem and its multidimensional versions"
+    authors:
+      - "F. Cabello Sánchez"
+      - "V. Ferenczi"
+      - "B. Randrianantoanina"
+    id: "https://doi.org/10.1007/s40863-021-00234-3"
+    type: paper
+    location: "São Paulo J. Math. Sci. 16 (2022), no. 1, 406-458"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Abstract (Banach 1932 attribution, lines 7-8); citation of Becerra Guerrero & Rodríguez-Palacios (2019, JMAA 475, Thms. 3.11 & 3.14, lines 440-442, ref. [20] lines 2218-2219); Problem 1.5."
 
 related_formalizations: []
 
