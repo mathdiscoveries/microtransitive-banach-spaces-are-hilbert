@@ -24,8 +24,8 @@
   "target": "MicrotransitiveBanachSpacesAreHilbert",
   "sanity_file": "MicrotransitiveBanachSpacesAreHilbert/Sanity.lean",
   "source_doc": "lean/sources/theorem.md",
-  "source_files": 27,
-  "sources_sha256": "8e70517ab04d7320dfded6d8c454384430952dd357401d755b1540139a7aff19",
+  "source_files": 24,
+  "sources_sha256": "a905fa76401e287ae33d52f2f37e9e2922b081c5a545fb62427c080729898664",
   "per_file_sha256": {
     "MicrotransitiveBanachSpacesAreHilbert.lean": "29367b6f0163d870d7c05444a35e038554a175a55d567ded1c24d50d86f4166c",
     "MicrotransitiveBanachSpacesAreHilbert/Basic.lean": "281ca37af7d6e570e774db9df4ecc02632b27e77d153cfc29439d30fce4bf1da",
@@ -1829,5 +1829,6 @@
         "hcite"
       ]
     }
-  }
+  },
+  "omitted_internal_source_files": 3
 }

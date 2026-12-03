@@ -22,9 +22,9 @@
       "path": "MicrotransitiveBanachSpacesAreHilbert/receipt.json",
       "source_sha256": "06facfae624fc3bf4a83346f55ae0b8b6ecb182ddb84664eba3ece3538be5587",
       "source_lines": 2523,
-      "reader_sha256": "918d0cea7386190cb0e551dc6a4b3f9ecf0a01dd9a8a02092037e85a5d13b653",
-      "reader_lines": 1833,
-      "summary": "1 excluded-module row removed; 20 internal workflow fields removed"
+      "reader_sha256": "9231f41ac1c3a390457b8fe585204a5541cb5ccd2f0ba288bbbfdcaa0586b1b1",
+      "reader_lines": 1834,
+      "summary": "1 excluded-module row removed; 20 internal workflow fields removed; 2 shipped source digest/count fields recomputed"
     },
     {
       "path": "README.md",
