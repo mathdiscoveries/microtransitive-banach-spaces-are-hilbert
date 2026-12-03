@@ -14,9 +14,9 @@
       "path": "MicrotransitiveBanachSpacesAreHilbert/fidelity.json",
       "source_sha256": "006a97fe76bca48defbdd4701457d5090c5fbb0208085b79025dafd96855784c",
       "source_lines": 241,
-      "reader_sha256": "a459782ff407e77a7294bd0ad30421bde2e3886d6a66aef1b8ea29517a50014f",
-      "reader_lines": 151,
-      "summary": "8 excluded-module rows removed; 13 internal workflow fields removed"
+      "reader_sha256": "cd59d4a396feb31db0c4a1ea77bb82fb16176104bf9007435f5d295824339635",
+      "reader_lines": 153,
+      "summary": "8 excluded-module rows removed; 13 internal workflow fields removed; 1 shipped source digest/count field recomputed"
     },
     {
       "path": "MicrotransitiveBanachSpacesAreHilbert/receipt.json",

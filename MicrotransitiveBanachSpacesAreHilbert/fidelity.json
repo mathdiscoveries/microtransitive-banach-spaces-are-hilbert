@@ -3,7 +3,7 @@
   "target": "MicrotransitiveBanachSpacesAreHilbert",
   "pinned_commit": "58f0940",
   "spec_commit": "c93be03",
-  "sources_sha256": "025524d06e81def10949fdb9dc9aad7d07f9785a517634a384fd4a7264f76305",
+  "sources_sha256": "a905fa76401e287ae33d52f2f37e9e2922b081c5a545fb62427c080729898664",
   "auditors": [
     {
       "verdict": "PASS",
@@ -147,5 +147,7 @@
     }
   ],
   "verdict": "PASS",
-  "blocking_reds": 0
+  "blocking_reds": 0,
+  "shipped_source_files": 24,
+  "omitted_internal_source_files": 3
 }
