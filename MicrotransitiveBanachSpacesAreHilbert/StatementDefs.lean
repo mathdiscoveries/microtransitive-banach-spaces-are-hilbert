@@ -14,7 +14,7 @@ public import Mathlib.Analysis.Convex.Uniform
 # The definitions used by the headline statements
 
 `IsLipschitzTransitive`, `modulusOfConvexity` and `UMSTImpliesUniformlyConvex`, in the same
-module layout, order and imports as `Spec.lean`, so that the library constants match the
+module layout, order and imports as `Challenge.lean`, so that the library constants match the
 specification constants definitionally.
 
 Attribution: Generated and checked by AI systems.

@@ -14,7 +14,7 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Analysis.Normed.Operator.Mul
 
 /-!
-# Sanity tests of the `Spec.lean` definitions and claims
+# Sanity tests of the `Challenge.lean` definitions and claims
 
 * `IsLipschitzTransitive`: `ℝ` and `ℂ` (as a real Hilbert space) are `1`-LT; `ℝ` is not `(-1)`-LT
   or `0`-LT.

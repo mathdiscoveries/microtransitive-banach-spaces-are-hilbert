@@ -6,25 +6,25 @@
       "path": "MicrotransitiveBanachSpacesAreHilbert/fidelity-packet.json",
       "source_sha256": "5726d434ad738afda109ecb97ff72c43adac67896c4c3864f5037c066bcc13b3",
       "source_lines": 122,
-      "reader_sha256": "3bee6095c175266c9738abc579830f2ded459ac0a7625b6ed4e182ee1e4ba8e2",
-      "reader_lines": 122,
-      "summary": "1 internal workflow field removed"
+      "reader_sha256": "80d7506615c98b2c94c2fb8a8512ef30b37c14cebc9a8d79792b9bb038b1a795",
+      "reader_lines": 120,
+      "summary": "3 internal workflow fields removed"
     },
     {
       "path": "MicrotransitiveBanachSpacesAreHilbert/fidelity.json",
       "source_sha256": "006a97fe76bca48defbdd4701457d5090c5fbb0208085b79025dafd96855784c",
       "source_lines": 241,
-      "reader_sha256": "1b471f36384d1cf8af3a9871ea91445a31f6d47520b94502ccbbf3464f1f3d9c",
-      "reader_lines": 165,
-      "summary": "8 excluded-module rows removed; 12 internal workflow fields removed"
+      "reader_sha256": "b527b3a85edcee7736d9059564a56d3f42f87e42a572e4ca44f1ae4de0006318",
+      "reader_lines": 155,
+      "summary": "8 excluded-module rows removed; 16 internal workflow fields removed"
     },
     {
       "path": "MicrotransitiveBanachSpacesAreHilbert/receipt.json",
-      "source_sha256": "d7c657fdfb8af521c64e60f6a7ea97516ed053c90f092743914880cfc15e5aa3",
-      "source_lines": 2510,
-      "reader_sha256": "e93fb12ea4027a46c18b8efad1d533d1998bec42d17a820ebfab8ca3cb679fae",
-      "reader_lines": 2134,
-      "summary": "16 excluded-module rows removed; 9 internal workflow fields removed"
+      "source_sha256": "06facfae624fc3bf4a83346f55ae0b8b6ecb182ddb84664eba3ece3538be5587",
+      "source_lines": 2523,
+      "reader_sha256": "4c4f09748742ec7049ea1893d824d8117e6b2dcf3d5853415ea8c79a41873f47",
+      "reader_lines": 1904,
+      "summary": "1 excluded-module row removed; 20 internal workflow fields removed"
     },
     {
       "path": "README.md",

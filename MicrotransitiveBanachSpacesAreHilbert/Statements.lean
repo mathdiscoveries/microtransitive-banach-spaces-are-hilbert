@@ -15,7 +15,7 @@ public import MicrotransitiveBanachSpacesAreHilbert.Headline
 Headline statements for `Λ`-Lipschitz-transitive real Banach spaces (`X ≠ {0}`,
 completeness, `Λ ≥ 1`, `Λ`-LT, plus the one atomic external citation `UMSTImpliesUniformlyConvex`,
 arXiv:1906.09279 Cor. 2.13, as an explicit premise). All five are proved below (`solves_*`), via
-the `Headline.lean` theorems (whose statements match `Spec.lean`).
+the `Headline.lean` theorems (whose statements match `Challenge.lean`).
 The open problem `Problem_1_5` is in `Defs.lean`. Reference only (not asserted):
 formal-conjectures `Arxiv/math.0110202/BanachMazurRotation.lean` states Mazur verbatim as
 `∀ (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]

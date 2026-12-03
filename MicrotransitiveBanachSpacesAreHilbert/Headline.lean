@@ -13,7 +13,7 @@ public import MicrotransitiveBanachSpacesAreHilbert.HilbertIso
 # Headline: proofs of the main statements
 
 The theorems below carry the same names and the same statements as the self-contained
-specification (`Spec.lean`, not imported here).
+specification (`Challenge.lean`, not imported here).
 
 * `spec_x1` (X1, lemma), `spec_lemmaD` (Lemma D, lemma), `spec_theoremA` (Theorem A, main),
   `spec_corollaryB` (Corollary B, main), `spec_corollaryC` (Corollary C, main), with

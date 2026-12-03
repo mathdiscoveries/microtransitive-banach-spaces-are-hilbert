@@ -1,7 +1,6 @@
 {
   "schema_version": 1,
   "kind": "fidelity-packet",
-  "spec_module": "MicrotransitiveBanachSpacesAreHilbert.Spec",
   "theorems": [
     {
       "name": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB",
@@ -117,6 +116,5 @@
         "HDiv.hDiv at Real"
       ]
     }
-  ],
-  "packet_sha256": "98d8c7364c73bf268845b5d07b92bd42a87c8edb4f6b474c1890471a74caf76c"
+  ]
 }

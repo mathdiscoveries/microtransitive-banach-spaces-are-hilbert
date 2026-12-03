@@ -4,18 +4,14 @@
   "pinned_commit": "58f0940",
   "spec_commit": "c93be03",
   "sources_sha256": "025524d06e81def10949fdb9dc9aad7d07f9785a517634a384fd4a7264f76305",
-  "packet_sha256": "98d8c7364c73bf268845b5d07b92bd42a87c8edb4f6b474c1890471a74caf76c",
-  "first_reading_sha256": "90f441a7eb885ff3ac30637eecc5705b5ec98b3f8093a9e1664f7703283ee029",
   "auditors": [
     {
       "verdict": "PASS",
-      "blocking_reds": 0,
-      "first_reading_sha256": "90f441a7eb885ff3ac30637eecc5705b5ec98b3f8093a9e1664f7703283ee029"
+      "blocking_reds": 0
     },
     {
       "verdict": "PASS",
-      "blocking_reds": 0,
-      "first_reading_sha256": "90f441a7eb885ff3ac30637eecc5705b5ec98b3f8093a9e1664f7703283ee029"
+      "blocking_reds": 0
     }
   ],
   "external_hypotheses": [
@@ -43,8 +39,7 @@
       "assumptions": [],
       "lean_statement_sha256": "65fb19b5d25b7622c141e7c539b91f86d7082c00644d5f9f2090522809f4498e",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Exact match (strictly generalizes the independent specification by omitting unused [CompleteSpace E] and taking uniqueness-only hsmooth, which is equivalent to IsSmooth by Hahn-Banach); non-vacuity witnessed on ℂ as a real Hilbert space, denominator 4 * ‖T - id‖ > 0 guarded by hε0, argument in (0, 1/4] ⊆ (0, 2], zero external hypotheses."
+      "counts_as_lean": true
     },
     {
       "claim_id": "LemmaD",
@@ -56,8 +51,7 @@
       "assumptions": [],
       "lean_statement_sha256": "c7cbb4a62368070c8e8b12dc34aea3a4743b1ab8636f821888d0117987c8561b",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Exact match (carries no uniform convexity hypothesis, strictly generalizes the independent specification by omitting unused [CompleteSpace E] and taking uniqueness-only hsmooth); kernel statement_typed confirms ((↑n : ℝ) - 1) performs exact ℝ subtraction rather than ℕ truncating subtraction, argument explicitly in (0, 2], non-vacuity witnessed on ℝ, zero external hypotheses."
+      "counts_as_lean": true
     },
     {
       "claim_id": "TheoremA",
@@ -73,8 +67,7 @@
       ],
       "lean_statement_sha256": "60b3f00ae352183c4821f077f7d192c19401fab02efd246ae09b252d1e657e72",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Exact bidirectional match with the independent specification. Faithfully encodes X ≠ {0} as [Nontrivial E] (including dim = 1 and infinite-dimensional non-separable spaces), asserts full smoothness (∃!), c = δ_X(1/(4Λ)) > 0 with 1/(4Λ) ∈ (0, 1/4], and both bi-Lipschitz bounds; uses only the single atomic citation UMSTImpliesUniformlyConvex (smoothness proved internally)."
+      "counts_as_lean": true
     },
     {
       "claim_id": "CorollaryB",
@@ -90,8 +83,7 @@
       ],
       "lean_statement_sha256": "6ff5400463c281e23e04586482d49c574d30a0d2c5c090bc64aa7a2201e03684",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Exact bidirectional match with the independent specification. Renders X* as StrongDual ℝ E and Λ/c as Λ / modulusOfConvexity E (1 / (4 * Λ)), where c > 0 under the identical hypotheses (and c = 0 would yield 0-LT which is false rather than vacuous on nontrivial StrongDual ℝ E); uses only UMSTImpliesUniformlyConvex."
+      "counts_as_lean": true
     },
     {
       "claim_id": "CorollaryC",
@@ -107,8 +99,7 @@
       ],
       "lean_statement_sha256": "e9f843c66d6b2fe2d1f5e398755e9bf6abbcb000532aca823355fcc3a5417077",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Exact bidirectional match with the independent specification. Faithfully omits [Nontrivial E] (E = {0} is vacuously 1-LT and linearly homeomorphic to the zero real Hilbert space), retains [CompleteSpace E], uses real scalars with no separability assumption, produces a definite complete real inner product space H : Type u (coherent NormedAddCommGroup/InnerProductSpace/CompleteSpace instances) and a linear homeomorphism E ≃L[ℝ] H (not an isometry), and carries only the single external citation UMSTImpliesUniformlyConvex (all Hessian, Milman-Pettis, and WOT-compactness steps proved internally)."
+      "counts_as_lean": true
     }
   ],
   "footgun_signoffs": [
@@ -157,7 +148,6 @@
   ],
   "backtranslation": {
     "sha256": "1ee6685c10ab3b256c3c89bae92df0af1bede0a0ac4309c868f9fe1d95d8e502",
-    "packet_sha256": "98d8c7364c73bf268845b5d07b92bd42a87c8edb4f6b474c1890471a74caf76c",
     "agreement": "Full semantic agreement across all 3 definitions (IsLipschitzTransitive, modulusOfConvexity, UMSTImpliesUniformlyConvex) and all 5 theorems (spec_x1, spec_lemmaD, spec_theoremA, spec_corollaryB, spec_corollaryC), independently confirming real scalars, no separability, linear homeomorphism E ≃L[ℝ] H vs isometry in spec_corollaryC, omission of Nontrivial on spec_corollaryC, real subtraction ((↑n : ℝ) - 1) in spec_lemmaD, benign division/sInf behavior, and the single conditional hypothesis UMSTImpliesUniformlyConvex."
   },
   "verdict": "PASS",
