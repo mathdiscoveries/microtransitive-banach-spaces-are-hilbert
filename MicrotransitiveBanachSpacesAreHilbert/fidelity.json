@@ -146,10 +146,6 @@
       "blocking": false
     }
   ],
-  "backtranslation": {
-    "sha256": "1ee6685c10ab3b256c3c89bae92df0af1bede0a0ac4309c868f9fe1d95d8e502",
-    "agreement": "Full semantic agreement across all 3 definitions (IsLipschitzTransitive, modulusOfConvexity, UMSTImpliesUniformlyConvex) and all 5 theorems (spec_x1, spec_lemmaD, spec_theoremA, spec_corollaryB, spec_corollaryC), independently confirming real scalars, no separability, linear homeomorphism E ≃L[ℝ] H vs isometry in spec_corollaryC, omission of Nontrivial on spec_corollaryC, real subtraction ((↑n : ℝ) - 1) in spec_lemmaD, benign division/sInf behavior, and the single conditional hypothesis UMSTImpliesUniformlyConvex."
-  },
   "verdict": "PASS",
   "blocking_reds": 0
 }
