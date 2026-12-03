@@ -14,17 +14,17 @@
       "path": "MicrotransitiveBanachSpacesAreHilbert/fidelity.json",
       "source_sha256": "006a97fe76bca48defbdd4701457d5090c5fbb0208085b79025dafd96855784c",
       "source_lines": 241,
-      "reader_sha256": "cd59d4a396feb31db0c4a1ea77bb82fb16176104bf9007435f5d295824339635",
-      "reader_lines": 153,
+      "reader_sha256": "f82d9e032feeeec1ec5be6361298cfa3b9442d58588a910404d87030a1be5c6f",
+      "reader_lines": 154,
       "summary": "8 excluded-module rows removed; 13 internal workflow fields removed; 1 shipped source digest/count field recomputed"
     },
     {
       "path": "MicrotransitiveBanachSpacesAreHilbert/receipt.json",
       "source_sha256": "06facfae624fc3bf4a83346f55ae0b8b6ecb182ddb84664eba3ece3538be5587",
       "source_lines": 2523,
-      "reader_sha256": "9231f41ac1c3a390457b8fe585204a5541cb5ccd2f0ba288bbbfdcaa0586b1b1",
-      "reader_lines": 1834,
-      "summary": "1 excluded-module row removed; 20 internal workflow fields removed; 2 shipped source digest/count fields recomputed"
+      "reader_sha256": "d81797d3d3868034e2bb0999a6a56d307a4963abb7e75dd2fd6ded326c3b2cf5",
+      "reader_lines": 1832,
+      "summary": "21 internal workflow fields removed; 2 shipped source digest/count fields recomputed"
     },
     {
       "path": "README.md",

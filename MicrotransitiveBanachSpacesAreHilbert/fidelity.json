@@ -146,6 +146,7 @@
       "blocking": false
     }
   ],
+  "omitted_internal_footgun_signoffs": 8,
   "verdict": "PASS",
   "blocking_reds": 0,
   "shipped_source_files": 24,

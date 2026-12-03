@@ -1813,8 +1813,6 @@
         "statement": "¬MicrotransitiveBanachSpacesAreHilbert.IsLipschitzTransitive ℝ 0"
       }
     ],
-    "bridges": [],
-    "omitted_internal_bridges": 5,
     "cited_hypotheses": [
       "MicrotransitiveBanachSpacesAreHilbert.UMSTImpliesUniformlyConvex"
     ],
