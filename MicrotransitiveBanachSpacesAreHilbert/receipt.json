@@ -1814,78 +1814,8 @@
         "statement": "¬MicrotransitiveBanachSpacesAreHilbert.IsLipschitzTransitive ℝ 0"
       }
     ],
-    "bridges": [
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA"
-        ],
-        "kind": "iff",
-        "name": "MicrotransitiveBanachSpacesAreHilbert.the independent specification",
-        "to": []
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "MicrotransitiveBanachSpacesAreHilbert.spec_lemmaD"
-        ],
-        "kind": "implication",
-        "name": "MicrotransitiveBanachSpacesAreHilbert.the independent specification",
-        "to": []
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB"
-        ],
-        "kind": "iff",
-        "name": "MicrotransitiveBanachSpacesAreHilbert.the independent specification",
-        "to": []
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryC"
-        ],
-        "kind": "iff",
-        "name": "MicrotransitiveBanachSpacesAreHilbert.the independent specification",
-        "to": []
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "MicrotransitiveBanachSpacesAreHilbert.spec_x1"
-        ],
-        "kind": "implication",
-        "name": "MicrotransitiveBanachSpacesAreHilbert.the independent specification",
-        "to": []
-      }
-    ],
+    "bridges": [],
+    "omitted_internal_bridges": 5,
     "cited_hypotheses": [
       "MicrotransitiveBanachSpacesAreHilbert.UMSTImpliesUniformlyConvex"
     ],
