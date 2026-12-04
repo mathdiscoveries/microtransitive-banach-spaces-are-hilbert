@@ -104,8 +104,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI systems (automated review)"
-  notes: "Checked via MicrotransitiveBanachSpacesAreHilbert/Verify.lean and MicrotransitiveBanachSpacesAreHilbert/Problem15/Verify.lean (zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity review)"
+  notes: "Checked via MicrotransitiveBanachSpacesAreHilbert/Verify.lean and MicrotransitiveBanachSpacesAreHilbert/Problem15/Verify.lean (zero sorry, zero native_decide, standard axioms only). A separate automated statement-fidelity review recorded in MicrotransitiveBanachSpacesAreHilbert/fidelity.json independently inspected the 13 formal Lean theorem statements and shared definitions separately from proof generation, comparing each formal statement against its informal mathematical statement and checking non-vacuity witnesses and domain/quantifier signoffs (verdict PASS, 0 blocking issues). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "MicrotransitiveBanachSpacesAreHilbert"
