@@ -7,4 +7,7 @@ module
 
 public import MicrotransitiveBanachSpacesAreHilbert.Basic
 public import MicrotransitiveBanachSpacesAreHilbert.Sanity
+public import MicrotransitiveBanachSpacesAreHilbert.Problem15.Headline
+public import MicrotransitiveBanachSpacesAreHilbert.Problem15.SanityP15
 import MicrotransitiveBanachSpacesAreHilbert.Verify
+import MicrotransitiveBanachSpacesAreHilbert.Problem15.Verify

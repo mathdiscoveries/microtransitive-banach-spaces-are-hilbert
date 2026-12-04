@@ -22,11 +22,12 @@ on `[0, 2]` satisfying the modulus-of-convexity inequality on the unit ball, and
   `c ‖x - y‖ ≤ ‖J x - J y‖ ≤ Λ ‖x - y‖`, `c = min (2 Λ δ (1 / (4Λ))) (δ (1 / (2Λ)))`,
   and `0 < c` when `δ` is positive on `(0, 2]`.
 
-Not formalized here (external-citation barrier): Corollary B (LT passes to the dual)
-needs reflexivity / surjectivity of `J` (Milman-Pettis), and Corollary C (Hilbert
-isomorphism) needs type/cotype theory and Kwapień's theorem, none of which is in Mathlib.
-That an MT space is uniformly convex (so that `δ` may be taken positive) is
-arXiv:1906.09279 Cor. 2.13, also outside Mathlib; here it is the hypothesis on `δ`.
+Scope of this module: `TheoremA.lean` proves Lemma D and Theorem A directly given a positive
+modulus-of-convexity bound `δ`. The companion results are all proved unconditionally in pure-kernel
+Lean 4 in the accompanying modules of this release: Corollary B (`CorollaryB.lean`), Corollary C
+(Hilbert isomorphism via single-point Fréchet quadratic estimates in `CorollaryC.lean` and
+`HilbertIso.lean`), and UMST uniform convexity (`Problem15/UMSTConvexSmooth.lean`,
+`Problem15.umstImpliesUniformlyConvex_pure`, discharging arXiv:1906.09279 Cor. 2.13 internally).
 
 Attribution: Generated and checked by AI systems.
 -/

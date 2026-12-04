@@ -36,31 +36,12 @@ namespace MicrotransitiveBanachSpacesAreHilbert
 
 universe u
 
-variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-/-- Microtransitivity (arXiv:2012.08344v2, §1.6): for every `ε > 0` there is `δ > 0` so
-that if unit vectors `x, y` satisfy `‖y - x‖ < δ`, some surjective linear isometry `T`
-has `T x = y` and `‖T - I‖ < ε`. -/
-def IsMicrotransitive : Prop :=
-  ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ), ∀ x y : E, ‖x‖ = 1 → ‖y‖ = 1 → ‖x - y‖ < δ →
-    ∃ T : E ≃ₗᵢ[ℝ] E, T x = y ∧ ‖(T : E →L[ℝ] E) - ContinuousLinearMap.id ℝ E‖ < ε
-
-variable {E}
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- Zero numerical range (skew-Hermitian): `f (S x) = 0` for every state `(x, f)`, i.e.
 every unit vector `x` and every functional `f` with `‖f‖ ≤ 1` and `f x = 1`. The set of
 such operators is the real Lie algebra `Z(E)` of skew-Hermitian bounded operators on `E`. -/
 def IsSkewHermitian (S : E →L[ℝ] E) : Prop :=
   ∀ (x : E) (f : StrongDual ℝ E), ‖x‖ = 1 → ‖f‖ ≤ 1 → f x = 1 → f (S x) = 0
-
-/-- Problem 1.5 of Cabello Sánchez–Ferenczi–Randrianantoanina (arXiv:2012.08344v2):
-"Are the Hilbert spaces the only microtransitive Banach spaces?" The survey works with
-real Banach spaces; "is a Hilbert space" is rendered as `InnerProductSpaceable E` (the norm
-satisfies the parallelogram law, hence comes from an inner product). Every Hilbert space is
-MT with `δ = ε` (survey, §1.6), so the question is the implication below. This is the
-open problem, stated as a proposition; nothing here asserts it. -/
-def Problem_1_5 : Prop :=
-  ∀ (X : Type u) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X],
-    IsMicrotransitive X → InnerProductSpaceable X
 
 end MicrotransitiveBanachSpacesAreHilbert

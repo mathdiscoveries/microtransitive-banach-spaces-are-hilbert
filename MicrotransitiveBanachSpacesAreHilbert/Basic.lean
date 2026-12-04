@@ -34,8 +34,8 @@ Core definitions and pure-kernel theorems for `microtransitive-banach-spaces-are
 
 * `StatementDefs`: the definitions used by `Challenge.lean` (`IsLipschitzTransitive`,
   `modulusOfConvexity`, `UMSTImpliesUniformlyConvex`), laid out exactly as in `Challenge.lean`.
-* `Defs`: `IsMicrotransitive`, `IsLipschitzTransitive`, `IsSkewHermitian`, and the open
-  problem `Problem_1_5` (a `Prop`, not asserted).
+* `Defs`: `IsMicrotransitive`, `IsLipschitzTransitive`, `IsSkewHermitian`, and the statement
+  `Problem_1_5` as a `Prop` (proved unconditionally in `Problem15.p15_solves_problem_1_5`).
 * `SecondOrder`: L1, `-ε ^ 2 ≤ f (T x - x) ≤ 0` for an isometry with `‖T - I‖ ≤ ε` and a
   state `(x, f)`.
 * `Compression`: B1 steps 1-2 (duality transfer through a norm-one projection and the
@@ -47,7 +47,9 @@ Core definitions and pure-kernel theorems for `microtransitive-banach-spaces-are
   space is `(Λ / δ (1 / (4Λ)))`-LT.
 * `Examples`: L1 at `T = I`; the real line is `1`-LT, MT and UMST.
 * `Sanity`: tests of the `Challenge.lean` definitions and claims on the real line.
-* `Citation`: the one atomic external citation (arXiv:1906.09279 Cor. 2.13) as a `Prop`.
+* `Citation`: the legacy compatibility hypothesis `UMSTImpliesUniformlyConvex`
+  (arXiv:1906.09279 Cor. 2.13) as a `Prop` (discharged internally by
+  `Problem15.umstImpliesUniformlyConvex_pure`).
 * `UniformConvex`: LT ⇒ UMST; modulus at one scale from `UniformConvexSpace`; Theorem A and
   Corollary B under UC.
 * `Statements`: the headline results as `Prop`s and their `solves_*` proofs.

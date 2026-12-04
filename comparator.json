@@ -6,7 +6,15 @@
     "MicrotransitiveBanachSpacesAreHilbert.spec_lemmaD",
     "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA",
     "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB",
-    "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryC"
+    "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryC",
+    "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA_unconditional",
+    "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB_unconditional",
+    "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryC_unconditional",
+    "MicrotransitiveBanachSpacesAreHilbert.Problem15.p15_theorem1",
+    "MicrotransitiveBanachSpacesAreHilbert.Problem15.p15_theorem2",
+    "MicrotransitiveBanachSpacesAreHilbert.Problem15.p15_theorem3",
+    "MicrotransitiveBanachSpacesAreHilbert.Problem15.p15_main_theorem",
+    "MicrotransitiveBanachSpacesAreHilbert.Problem15.p15_solves_problem_1_5"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -1,14 +1,8 @@
 {
   "schema_version": 2,
   "target": "MicrotransitiveBanachSpacesAreHilbert",
-  "pinned_commit": "58f0940",
-  "spec_commit": "c93be03",
-  "sources_sha256": "a905fa76401e287ae33d52f2f37e9e2922b081c5a545fb62427c080729898664",
+  "sources_sha256": "81bafbd7ba19d136f22ff2cb50a5083ba41d14e70a3db2e6d3346a6b5c1aa3f0",
   "auditors": [
-    {
-      "verdict": "PASS",
-      "blocking_reds": 0
-    },
     {
       "verdict": "PASS",
       "blocking_reds": 0
@@ -20,7 +14,7 @@
       "class": "external_literature_not_in_mathlib",
       "atomic": true,
       "citation": "F. Cabello Sánchez, S. Dantas, V. Kadets, S. K. Kim, H. J. Lee, and M. Martín (2020), arXiv:1906.09279v1, Corollary 2.13 (convexity half).",
-      "barrier": "Mathlib lacks Banach-space ultrapowers, Bishop-Phelps-Bollobás / Lindenstrauss strongly-exposed-point geometry, and the resulting characterization of uniform convexity from uniform micro-semitransitivity.",
+      "barrier": "Retained solely on the 3 legacy backwards-compatible baseline signatures (spec_theoremA, spec_corollaryB, spec_corollaryC); proved unconditionally inside this package in pure-kernel Lean 4 by Problem15.umstImpliesUniformlyConvex_pure and omitted from all 10 unconditional theorems.",
       "used_by": [
         "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA",
         "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB",
@@ -31,124 +25,226 @@
   "claims": [
     {
       "claim_id": "X1",
-      "is_main": false,
-      "informal_statement": "Let X be smooth and uniformly convex, x in S_X, T a bounded operator with ‖T‖ ≤ 1 and y = Tx in S_X with y ≠ x, and ε = ‖T − I‖ with 0 < ε ≤ 1. Then ‖J(y) − J(x)‖ ≥ 2ε δ_X(‖y − x‖ / (4ε)).",
+      "informal_statement": "Let `E` be a uniformly convex real normed space that is smooth (every unit vector has at most one real norming functional), let `x ∈ S_E`, let `T ∈ B(E)` have `‖T‖ ≤ 1` with `y = T(x) ∈ S_E`, `y ≠ x`, and `ε = ‖T - I‖ ∈ (0, 1]`. For any real norming functionals `jx` of `x` and `jy` of `y`,\n   `2 ε δ_E(‖y - x‖ / (4 ε)) ≤ ‖jy - jx‖`.",
       "lean_theorem": "MicrotransitiveBanachSpacesAreHilbert.spec_x1",
+      "lean_statement_sha256": "65fb19b5d25b7622c141e7c539b91f86d7082c00644d5f9f2090522809f4498e",
       "nonvacuous_witness": "MicrotransitiveBanachSpacesAreHilbert.spec_x1_nonvacuous",
+      "is_main": false,
       "external_hypotheses": [],
       "assumptions": [],
-      "lean_statement_sha256": "65fb19b5d25b7622c141e7c539b91f86d7082c00644d5f9f2090522809f4498e",
       "fidelity": "exact",
       "counts_as_lean": true
     },
     {
       "claim_id": "LemmaD",
-      "is_main": false,
-      "informal_statement": "Let X be smooth, x in S_X, T in Iso(X) with ‖T − I‖ ≤ ε, and t = ‖Tx − x‖. For every integer n ≥ 1 with n t − n(n − 1) ε t / 2 in (0, 2], n ‖J(Tx) − J(x)‖ ≥ 2 δ_X(n t − n(n − 1) ε t / 2).",
+      "informal_statement": "Let `E` be a smooth real normed space, `x ∈ S_E`, `T ∈ Iso_ℝ(E)` with `‖T - I‖ ≤ ε`, and `t = ‖T(x) - x‖`. For any real norming functionals `jx` of `x` and `jTx` of `T(x)`, and every integer `n ≥ 1` with `0 < n t - n (n - 1) ε t / 2 ≤ 2`,\n   `2 δ_E(n t - n (n - 1) ε t / 2) ≤ n ‖jTx - jx‖`.",
       "lean_theorem": "MicrotransitiveBanachSpacesAreHilbert.spec_lemmaD",
+      "lean_statement_sha256": "c7cbb4a62368070c8e8b12dc34aea3a4743b1ab8636f821888d0117987c8561b",
       "nonvacuous_witness": "MicrotransitiveBanachSpacesAreHilbert.spec_lemmaD_nonvacuous",
+      "is_main": false,
       "external_hypotheses": [],
       "assumptions": [],
-      "lean_statement_sha256": "c7cbb4a62368070c8e8b12dc34aea3a4743b1ab8636f821888d0117987c8561b",
       "fidelity": "exact",
       "counts_as_lean": true
     },
     {
       "claim_id": "TheoremA",
-      "is_main": true,
-      "informal_statement": "Let X ≠ {0} be a Λ-LT real Banach space, Λ ≥ 1. Then X is smooth, and with c = δ_X(1/(4Λ)) > 0, for all x, y in S_X: c ‖x − y‖ ≤ ‖J(x) − J(y)‖ ≤ Λ ‖x − y‖.",
+      "informal_statement": "Assuming `UMSTImpliesUniformlyConvex`, let `E ≠ {0}` be a real Banach space and `Λ ≥ 1` such that `E` is `Λ`-Lipschitz-transitive over `ℝ`. Then:\n   - `E` is smooth (every unit vector has a unique real norming functional);\n   - `c := δ_E(1 / (4 Λ)) > 0`;\n   - for all `x, y ∈ S_E` and their real norming functionals `f, g`, `c ‖x - y‖ ≤ ‖f - g‖ ≤ Λ ‖x - y‖`.",
       "lean_theorem": "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA",
+      "lean_statement_sha256": "60b3f00ae352183c4821f077f7d192c19401fab02efd246ae09b252d1e657e72",
       "nonvacuous_witness": "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA_nonvacuous",
+      "is_main": true,
       "external_hypotheses": [
         "MicrotransitiveBanachSpacesAreHilbert.UMSTImpliesUniformlyConvex"
       ],
       "assumptions": [
         "MicrotransitiveBanachSpacesAreHilbert.UMSTImpliesUniformlyConvex"
       ],
-      "lean_statement_sha256": "60b3f00ae352183c4821f077f7d192c19401fab02efd246ae09b252d1e657e72",
       "fidelity": "exact",
       "counts_as_lean": true
     },
     {
       "claim_id": "CorollaryB",
-      "is_main": true,
-      "informal_statement": "If X ≠ {0} is a Λ-LT real Banach space, Λ ≥ 1, then X* is Λ/c-LT, c as in Theorem A.",
+      "informal_statement": "Assuming `UMSTImpliesUniformlyConvex`, let `E ≠ {0}` be a real Banach space and `Λ ≥ 1` such that `E` is `Λ`-Lipschitz-transitive over `ℝ`. Then the strong dual `E* = StrongDual ℝ E` is `(Λ / δ_E(1 / (4 Λ)))`-Lipschitz-transitive over `ℝ`.",
       "lean_theorem": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB",
+      "lean_statement_sha256": "6ff5400463c281e23e04586482d49c574d30a0d2c5c090bc64aa7a2201e03684",
       "nonvacuous_witness": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB_nonvacuous",
+      "is_main": true,
       "external_hypotheses": [
         "MicrotransitiveBanachSpacesAreHilbert.UMSTImpliesUniformlyConvex"
       ],
       "assumptions": [
         "MicrotransitiveBanachSpacesAreHilbert.UMSTImpliesUniformlyConvex"
       ],
-      "lean_statement_sha256": "6ff5400463c281e23e04586482d49c574d30a0d2c5c090bc64aa7a2201e03684",
       "fidelity": "exact",
       "counts_as_lean": true
     },
     {
       "claim_id": "CorollaryC",
-      "is_main": true,
-      "informal_statement": "Every Lipschitz-transitive real Banach space is isomorphic (linearly homeomorphic) to a Hilbert space. (Here X is Lipschitz-transitive if it is Λ-LT for some Λ ≥ 1; uses the cited theorem through Λ-LT ⇒ uniformly micro-semitransitive.)",
+      "informal_statement": "Assuming `UMSTImpliesUniformlyConvex`, let `E` be a real Banach space and `Λ ≥ 1` such that `E` is `Λ`-Lipschitz-transitive over `ℝ`. Then `E` is linearly homeomorphic to a real Hilbert space (there exists a complete real inner product space `H` in the same universe and a continuous linear equivalence `E ≃L[ℝ] H`).",
       "lean_theorem": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryC",
+      "lean_statement_sha256": "e9f843c66d6b2fe2d1f5e398755e9bf6abbcb000532aca823355fcc3a5417077",
       "nonvacuous_witness": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryC_nonvacuous",
+      "is_main": true,
       "external_hypotheses": [
         "MicrotransitiveBanachSpacesAreHilbert.UMSTImpliesUniformlyConvex"
       ],
       "assumptions": [
         "MicrotransitiveBanachSpacesAreHilbert.UMSTImpliesUniformlyConvex"
       ],
-      "lean_statement_sha256": "e9f843c66d6b2fe2d1f5e398755e9bf6abbcb000532aca823355fcc3a5417077",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "TheoremA_Unconditional",
+      "informal_statement": "Exact same statement as `spec_theoremA` without the `UMSTImpliesUniformlyConvex` hypothesis.",
+      "lean_theorem": "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA_unconditional",
+      "lean_statement_sha256": "cd3791b0a38c715d9ee8ccb6eb632aede7641d894ff5fff5f0f00de460bc3fdc",
+      "nonvacuous_witness": "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA_unconditional_nonvacuous",
+      "is_main": true,
+      "external_hypotheses": [],
+      "assumptions": [],
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "CorollaryB_Unconditional",
+      "informal_statement": "Exact same statement as `spec_corollaryB` without the `UMSTImpliesUniformlyConvex` hypothesis.",
+      "lean_theorem": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB_unconditional",
+      "lean_statement_sha256": "5ea3c08daf3b578d5f2b539a5be3a7f173fe5b165368545cb3b3991dbe8d7eed",
+      "nonvacuous_witness": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB_unconditional_nonvacuous",
+      "is_main": true,
+      "external_hypotheses": [],
+      "assumptions": [],
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "CorollaryC_Unconditional",
+      "informal_statement": "Exact same statement as `spec_corollaryC` without the `UMSTImpliesUniformlyConvex` hypothesis.",
+      "lean_theorem": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryC_unconditional",
+      "lean_statement_sha256": "ed33f5a9998d3a795fd7b4bd96a3f7034e779ee3498467f4eb510c667593630c",
+      "nonvacuous_witness": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryC_unconditional_nonvacuous",
+      "is_main": true,
+      "external_hypotheses": [],
+      "assumptions": [],
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "P15_Theorem1",
+      "informal_statement": "Let `W` be a real Banach space that is uniformly convex and uniformly smooth with `dim_ℝ W ≥ 2` (`2 ≤ Module.rank ℝ W`). Let `G ≤ Iso_ℝ(W)` be a microtransitive subgroup on `S_W`, and let `g ⊆ B(W)` be a norm-closed real Lie subalgebra consisting of exponentially skew-Hermitian operators and normalized by `G` (for all `T ∈ G` and `S ∈ g`, `T S T⁻¹ ∈ g`). Let `x₀ ∈ S_W` have nontrivial isotropy in `g` (`∃ K ∈ k_{x₀}(g), K ≠ 0`), and let `f₀ ∈ StrongDual ℝ W` be a real norming functional of `x₀` (`‖f₀‖ ≤ 1` and `f₀(x₀) = 1`). Then the closed infinitesimal orbit equals the kernel of `f₀`:\n   `orbitClosure g x₀ = { v ∈ W : f₀(v) = 0 }`.",
+      "lean_theorem": "MicrotransitiveBanachSpacesAreHilbert.Problem15.p15_theorem1",
+      "lean_statement_sha256": "477ebc05505c3b6db97e62004a6240feba14224597ddd2b734727642ba0cea7c",
+      "nonvacuous_witness": "MicrotransitiveBanachSpacesAreHilbert.p15_theorem1_nonvacuous",
+      "is_main": true,
+      "external_hypotheses": [],
+      "assumptions": [],
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "P15_Theorem2",
+      "informal_statement": "Let `𝕜 ∈ {ℝ, ℂ}` and let `Y` be a `𝕜`-Banach space (with its compatible real scalar structure) that is microtransitive over `𝕜`. Then all five conclusions hold:\n    - **(i)** There exists `Λ' ≥ 1` such that `Y` is `Λ'`-Lipschitz-transitive over `𝕜`;\n    - **(ii)** `Y` is linearly isomorphic to a `𝕜`-Hilbert space (`IsIsomorphicToHilbert 𝕜 Y`);\n    - **(iii)** The norm `y ↦ ‖y‖` is real-analytic (`AnalyticOnNhd ℝ`) on `Y \\ {0}`;\n    - **(iv)** There exist `c > 0` and `L > 0` such that every unit vector `y ∈ S_Y` has a unique real norming functional `f ∈ StrongDual ℝ Y` (`‖f‖ ≤ 1, f(y) = 1`), and for all unit `x, y ∈ S_Y` and their real norming functionals `fx, fy`, `c ‖x - y‖ ≤ ‖fx - fy‖ ≤ L ‖x - y‖`;\n    - **(v)** There exists `Λ* ≥ 1` such that the strong `𝕜`-dual `StrongDual 𝕜 Y` is `Λ*`-Lipschitz-transitive over `𝕜`.",
+      "lean_theorem": "MicrotransitiveBanachSpacesAreHilbert.Problem15.p15_theorem2",
+      "lean_statement_sha256": "c815c081f52adf6c8dec4dd3da9ebb5b9ff9d3c46174297bae2b9b5ac866bec4",
+      "nonvacuous_witness": "MicrotransitiveBanachSpacesAreHilbert.p15_theorem2_nonvacuous",
+      "is_main": true,
+      "external_hypotheses": [],
+      "assumptions": [],
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "P15_Theorem3",
+      "informal_statement": "Let `𝕜 ∈ {ℝ, ℂ}` and let `X` be an infinite-dimensional `𝕜`-Banach space (`¬ Module.Finite 𝕜 X`, with its compatible real scalar structure). If `X` is `Λ`-Lipschitz-transitive over `𝕜` for some `Λ > 0`, then `X` is isometric to a `𝕜`-Hilbert space (`IsIsometricToHilbert 𝕜 X`).",
+      "lean_theorem": "MicrotransitiveBanachSpacesAreHilbert.Problem15.p15_theorem3",
+      "lean_statement_sha256": "63cc1058b55a0ab019c6552882e68aae1f1c1f26a87ed3d46938ee368e69550f",
+      "nonvacuous_witness": "MicrotransitiveBanachSpacesAreHilbert.p15_theorem3_nonvacuous",
+      "is_main": true,
+      "external_hypotheses": [],
+      "assumptions": [],
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "P15_MainTheorem",
+      "informal_statement": "Let `𝕜 ∈ {ℝ, ℂ}` and let `Y` be a `𝕜`-Banach space (finite- or infinite-dimensional, with its compatible real scalar structure) that is microtransitive over `𝕜`. Then `Y` is isometric to a `𝕜`-Hilbert space (`IsIsometricToHilbert 𝕜 Y`).",
+      "lean_theorem": "MicrotransitiveBanachSpacesAreHilbert.Problem15.p15_main_theorem",
+      "lean_statement_sha256": "e156f9939d6c1f99dbe0583be0022711245ef41ce163f36f2f763511aa385257",
+      "nonvacuous_witness": "MicrotransitiveBanachSpacesAreHilbert.p15_main_theorem_nonvacuous",
+      "is_main": true,
+      "external_hypotheses": [],
+      "assumptions": [],
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "P15_SolvesProblem15",
+      "informal_statement": "`Problem_1_5` holds unconditionally: every real microtransitive Banach space admits an inner product inducing its norm (`InnerProductSpaceable`).",
+      "lean_theorem": "MicrotransitiveBanachSpacesAreHilbert.Problem15.p15_solves_problem_1_5",
+      "lean_statement_sha256": "3a6cde3176e4b3f0cb8d908f816f3677e24c8135cb837522898655d346ece470",
+      "nonvacuous_witness": "MicrotransitiveBanachSpacesAreHilbert.p15_solves_problem_1_5_nonvacuous",
+      "is_main": true,
+      "external_hypotheses": [],
+      "assumptions": [],
       "fidelity": "exact",
       "counts_as_lean": true
     }
   ],
   "footgun_signoffs": [
     {
+      "declaration": "MicrotransitiveBanachSpacesAreHilbert.Problem15.IsUniformlySmooth",
       "kind": "division_operator",
+      "justification": "The average divides a real sum by (2 : ℝ), strictly positive. The formula uses εt directly for t > 0."
+    },
+    {
       "declaration": "MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity",
-      "justification": "Real division (HDiv.hDiv on ℝ) in (1 / 2 : ℝ) • (a + b) has literal nonzero constant denominator 2.",
-      "blocking": false
-    },
-    {
       "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB",
-      "justification": "Both divisions are HDiv.hDiv on ℝ: inner denominator 4 * Λ ≥ 4 > 0 by hΛ : 1 ≤ Λ; outer denominator c = modulusOfConvexity E (1 / (4 * Λ)) is strictly positive by spec_theoremA under identical hypotheses, and even hypothetically if c = 0 then Λ / 0 = 0 would make IsLipschitzTransitive (StrongDual ℝ E) 0 false rather than vacuously true for nontrivial E.",
-      "blocking": false
+      "justification": "The factor acting on a+b is (1/2 : ℝ). No vector division or natural quotient occurs."
     },
     {
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_lemmaD",
-      "justification": "Real division (HDiv.hDiv on ℝ) in n * (n - 1) * ε * ‖T x - x‖ / 2 has literal nonzero constant denominator 2.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA",
-      "justification": "Real division (HDiv.hDiv on ℝ) in 1 / (4 * Λ) has denominator 4 * Λ ≥ 4 > 0 guaranteed by hΛ : 1 ≤ Λ.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_x1",
-      "justification": "Real division (HDiv.hDiv on ℝ) in ‖y - x‖ / (4 * ‖T - ContinuousLinearMap.id ℝ E‖) has denominator 4 * ‖T - id‖ > 0 explicitly guaranteed by hε0 : 0 < ‖T - ContinuousLinearMap.id ℝ E‖.",
-      "blocking": false
-    },
-    {
+      "declaration": "MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity",
       "kind": "junk_value_api",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity",
-      "justification": "InfSet.sInf on ℝ over {1 - ‖(1 / 2) • (a + b)‖ : ‖a‖, ‖b‖ ≤ 1, ε ≤ ‖a - b‖} is always bounded below by 0. At every theorem call site (spec_x1, spec_lemmaD, spec_theoremA, spec_corollaryB), E has a unit vector u (so (u, -u) has separation 2) and ε ∈ (0, 2], guaranteeing nonemptiness and avoiding Lean's Real.sInf_empty = 0 junk value. UMSTImpliesUniformlyConvex uses UniformConvexSpace rather than modulusOfConvexity, avoiding sInf ∅ = 0 on {0}.",
-      "blocking": false
+      "justification": "Real sInf ∅ = 0. Emptiness occurs for ε > 2 or for ε > 0 in the zero space. For a nontrivial real space and ε ≤ 2 antipodal unit vectors are admissible. A/B have nontrivial E and 0 < 1/(4Λ) ≤ 1/4. Lemma D has a unit x and q ≤ 2. X1 has ‖y−x‖=‖(T−I)x‖ ≤ ε, so its argument is positive and ≤ 1/4. Thus none of the compared bounds obtains strength from an empty admissible set."
     },
     {
-      "kind": "nat_truncating_sub",
+      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_x1",
+      "kind": "division_operator",
+      "justification": "ε is the operator norm itself. The explicit lower bound gives 4ε > 0. All products and the quotient are real."
+    },
+    {
       "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_lemmaD",
-      "justification": "Kernel statement_typed in fidelity-packet.json confirms n is cast via Nat.cast : ℕ → ℝ before subtraction, yielding exact real subtraction ((↑n : ℝ) - 1) rather than ℕ truncating subtraction; moreover hn : 1 ≤ n independently prevents any ℕ underflow.",
-      "blocking": false
+      "kind": "division_operator",
+      "justification": "The quadratic correction uses real division by 2 before subtraction from nt. The identical q occurs in both bounds and the result."
+    },
+    {
+      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_lemmaD",
+      "kind": "nat_truncating_sub",
+      "justification": "The extracted type prints ↑n * (↑n − 1), with subtraction after the cast to ℝ. n ≥ 1 includes n=1, at which the correction vanishes. The additional textual flag finds no truncated operation."
+    },
+    {
+      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA",
+      "kind": "division_operator",
+      "justification": "Λ ≥ 1 ensures 4Λ > 0. The identical modulus value is asserted positive and used in the lower Lipschitz estimate."
+    },
+    {
+      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB",
+      "kind": "division_operator",
+      "justification": "The inner denominator 4Λ is positive. Theorem A with these same hypotheses gives strict positivity of the outer denominator c."
+    },
+    {
+      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA_unconditional",
+      "kind": "division_operator",
+      "justification": "The same lower bound on Λ protects the inner quotient. The unconditional A explicitly proves c > 0."
+    },
+    {
+      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB_unconditional",
+      "kind": "division_operator",
+      "justification": "The unconditional A proves positivity of the exact modulus at 1/(4Λ) used as the outer denominator here."
     }
   ],
-  "omitted_internal_footgun_signoffs": 8,
-  "verdict": "PASS",
-  "blocking_reds": 0,
-  "shipped_source_files": 24,
+  "omitted_internal_footgun_signoffs": 11,
+  "shipped_source_files": 91,
   "omitted_internal_source_files": 3
 }

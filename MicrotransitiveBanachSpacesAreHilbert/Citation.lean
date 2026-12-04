@@ -10,12 +10,13 @@ public import MicrotransitiveBanachSpacesAreHilbert.StatementDefs
 public import Mathlib.Analysis.Convex.Uniform
 
 /-!
-# The one atomic external citation
+# Legacy compatibility hypothesis: UMST implies uniform convexity
 
 * `IsUMST`: uniform micro-semitransitivity (arXiv:1906.09279 Def. 2.2).
-* `UMSTImpliesUniformlyConvex` (declared in `StatementDefs.lean`): arXiv:1906.09279 Cor. 2.13 (UMST Banach spaces are
-  uniformly convex) as a `Prop`.
-  It is used only as a hypothesis (`hcite`) of the headline theorems (`Headline.lean`).
+* `UMSTImpliesUniformlyConvex` (declared in `StatementDefs.lean`): arXiv:1906.09279 Cor. 2.13
+  (UMST Banach spaces are uniformly convex) as a `Prop`. It is retained as the explicit hypothesis
+  (`hcite`) on the 3 backwards-compatible legacy signatures in `Headline.lean`, and is proved
+  unconditionally in pure-kernel Lean 4 by `Problem15.umstImpliesUniformlyConvex_pure`.
 
 Attribution: Generated and checked by AI systems.
 -/

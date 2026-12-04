@@ -4,43 +4,35 @@
   "files": [
     {
       "path": "MicrotransitiveBanachSpacesAreHilbert/fidelity-packet.json",
-      "source_sha256": "5726d434ad738afda109ecb97ff72c43adac67896c4c3864f5037c066bcc13b3",
-      "source_lines": 122,
-      "reader_sha256": "80d7506615c98b2c94c2fb8a8512ef30b37c14cebc9a8d79792b9bb038b1a795",
-      "reader_lines": 120,
-      "summary": "3 internal workflow fields removed"
+      "source_sha256": "a00e15207df2e0306554d2115476a3acb28908a52ae3b3ef6bdf9dfacfa91adb",
+      "source_lines": 291,
+      "reader_sha256": "6cc5aaca1b539580ddd259595b69265a3275bb73bda2c7bdfbc1021535cb9771",
+      "reader_lines": 290,
+      "summary": "1 internal workflow field removed"
     },
     {
       "path": "MicrotransitiveBanachSpacesAreHilbert/fidelity.json",
-      "source_sha256": "006a97fe76bca48defbdd4701457d5090c5fbb0208085b79025dafd96855784c",
-      "source_lines": 241,
-      "reader_sha256": "f82d9e032feeeec1ec5be6361298cfa3b9442d58588a910404d87030a1be5c6f",
-      "reader_lines": 154,
-      "summary": "8 excluded-module rows removed; 13 internal workflow fields removed; 1 shipped source digest/count field recomputed"
+      "source_sha256": "c76852a8c94d41d0da6c24349e2feac0fd6c4fd5d65dd09bb7e43c3fae3264d2",
+      "source_lines": 354,
+      "reader_sha256": "87e2694b12231392b16d9270de4734950001f2fb2345107f3030cd9809e4f537",
+      "reader_lines": 250,
+      "summary": "11 excluded-module rows removed; 12 internal workflow fields removed; 1 shipped source digest/count field recomputed"
     },
     {
       "path": "MicrotransitiveBanachSpacesAreHilbert/receipt.json",
-      "source_sha256": "06facfae624fc3bf4a83346f55ae0b8b6ecb182ddb84664eba3ece3538be5587",
-      "source_lines": 2523,
-      "reader_sha256": "466ee0ddb316f1e725460ad6e86b288a49a0684e1102019075fde9d435429e77",
-      "reader_lines": 1830,
-      "summary": "23 internal workflow fields removed; 2 shipped source digest/count fields recomputed"
+      "source_sha256": "ca23fc3de2ac8cdbf72e6f517bdbb09b3a0048c2aa42844237cc172092c99ba8",
+      "source_lines": 12205,
+      "reader_sha256": "3ce4ac5cbefb9d81e5ac89997828db13eea32fd67fb4f5a8ab3a9e8b67313ba7",
+      "reader_lines": 10958,
+      "summary": "24 internal workflow fields removed; 2 shipped source digest/count fields recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "4a6fc34ed4a22a8e309dc8008a7313df27185ec82a86b3e82abf957432adb571",
+      "source_sha256": "39fc8eed3d57bd0b3dd8d1299e4ba7f49be441844e88205ab4da3e3d528069c5",
       "source_lines": 18,
-      "reader_sha256": "4de2d5b50db42f2c3c76c624e5b8a9a5a4782bb4612236d8af06d599c51a2e65",
+      "reader_sha256": "409ef14e66905ef2b529271cad78141c063a7799ea37cd8eb90614cb757debea",
       "reader_lines": 20,
       "summary": "reader checksum note added"
-    },
-    {
-      "path": "lake-manifest.json",
-      "source_sha256": "9bf40215c60bb99f088fb0c29c4b12c67682539ee4d54f718caa0e2a3113029e",
-      "source_lines": 117,
-      "reader_sha256": "63474cd9c1058c85caded45fc5c471fed47e613f1804f4c01a75562151f05997",
-      "reader_lines": 117,
-      "summary": "1 internal workflow field removed"
     }
   ]
 }

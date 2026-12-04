@@ -1,11 +1,253 @@
 {
-  "schema_version": 1,
+  "definitions": [
+    {
+      "equations": [
+        {
+          "name": "MicrotransitiveBanachSpacesAreHilbert.IsLipschitzTransitive.eq_1",
+          "statement": "∀ (E : Type u_1) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (Λ : ℝ), MicrotransitiveBanachSpacesAreHilbert.IsLipschitzTransitive E Λ = ∀ (x y : E), ‖x‖ = 1 → ‖y‖ = 1 → ∃ (T : E ≃ₗᵢ[ℝ] E), (T : E → E) x = y ∧ ‖(↑(↑T : E ≃L[ℝ] E) : E →L[ℝ] E) - ContinuousLinearMap.id ℝ E‖ ≤ Λ * ‖x - y‖"
+        }
+      ],
+      "kind": "def",
+      "name": "MicrotransitiveBanachSpacesAreHilbert.IsLipschitzTransitive",
+      "type": "(E : Type u_1) → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → ℝ → Prop",
+      "value": "fun (E : Type u_1) [NormedAddCommGroup E] [NormedSpace ℝ E] (Λ : ℝ) =>\n  ∀ (x y : E), ‖x‖ = 1 → ‖y‖ = 1 → ∃ (T : E ≃ₗᵢ[ℝ] E), T x = y ∧ ‖↑↑T - ContinuousLinearMap.id ℝ E‖ ≤ Λ * ‖x - y‖",
+      "value_typed": "fun (E : Type u_1) [NormedAddCommGroup E] [NormedSpace ℝ E] (Λ : ℝ) =>\n  ∀ (x y : E),\n    ‖x‖ = 1 →\n      ‖y‖ = 1 →\n        ∃ (T : E ≃ₗᵢ[ℝ] E),\n          (T : E → E) x = y ∧ ‖(↑(↑T : E ≃L[ℝ] E) : E →L[ℝ] E) - ContinuousLinearMap.id ℝ E‖ ≤ Λ * ‖x - y‖"
+    },
+    {
+      "kind": "def",
+      "name": "MicrotransitiveBanachSpacesAreHilbert.IsMicrotransitive",
+      "type": "(E : Type u_1) → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → Prop",
+      "value": "fun (E : Type u_1) [NormedAddCommGroup E] [NormedSpace ℝ E] =>\n  ∀ ε > 0,\n    ∃ δ > 0,\n      ∀ (x y : E),\n        ‖x‖ = 1 → ‖y‖ = 1 → ‖x - y‖ < δ → ∃ (T : E ≃ₗᵢ[ℝ] E), T x = y ∧ ‖↑↑T - ContinuousLinearMap.id ℝ E‖ < ε",
+      "value_typed": "fun (E : Type u_1) [NormedAddCommGroup E] [NormedSpace ℝ E] =>\n  ∀ ε > 0,\n    ∃ δ > 0,\n      ∀ (x y : E),\n        ‖x‖ = 1 →\n          ‖y‖ = 1 →\n            ‖x - y‖ < δ →\n              ∃ (T : E ≃ₗᵢ[ℝ] E), (T : E → E) x = y ∧ ‖(↑(↑T : E ≃L[ℝ] E) : E →L[ℝ] E) - ContinuousLinearMap.id ℝ E‖ < ε"
+    },
+    {
+      "equations": [
+        {
+          "name": "MicrotransitiveBanachSpacesAreHilbert.Problem15.IsExpSkewHermitian.eq_1",
+          "statement": "∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (S : E →L[ℝ] E), MicrotransitiveBanachSpacesAreHilbert.Problem15.IsExpSkewHermitian S = ∀ (t : ℝ) (x : E), ‖(NormedSpace.exp (t • S) : E → E) x‖ = ‖x‖"
+        }
+      ],
+      "kind": "def",
+      "name": "MicrotransitiveBanachSpacesAreHilbert.Problem15.IsExpSkewHermitian",
+      "type": "{E : Type u} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → (E →L[ℝ] E) → Prop",
+      "value": "fun {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] (S : E →L[ℝ] E) =>\n  ∀ (t : ℝ) (x : E), ‖(NormedSpace.exp (t • S)) x‖ = ‖x‖",
+      "value_typed": "fun {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] (S : E →L[ℝ] E) =>\n  ∀ (t : ℝ) (x : E), ‖(NormedSpace.exp (t • S) : E → E) x‖ = ‖x‖"
+    },
+    {
+      "kind": "def",
+      "name": "MicrotransitiveBanachSpacesAreHilbert.Problem15.IsIsometricToHilbert",
+      "type": "(𝕜 : Type u_1) → [inst : RCLike 𝕜] → (E : Type u) → [inst_1 : NormedAddCommGroup E] → [NormedSpace 𝕜 E] → Prop",
+      "value": "fun (𝕜 : Type u_1) [RCLike 𝕜] (E : Type u) [NormedAddCommGroup E] [NormedSpace 𝕜 E] =>\n  ∃ (H : Type u) (x : NormedAddCommGroup H) (x_1 : InnerProductSpace 𝕜 H) (_ : CompleteSpace H), Nonempty (E ≃ₗᵢ[𝕜] H)"
+    },
+    {
+      "kind": "def",
+      "name": "MicrotransitiveBanachSpacesAreHilbert.Problem15.IsIsomorphicToHilbert",
+      "type": "(𝕜 : Type u_1) → [inst : RCLike 𝕜] → (E : Type u) → [inst_1 : NormedAddCommGroup E] → [NormedSpace 𝕜 E] → Prop",
+      "value": "fun (𝕜 : Type u_1) [RCLike 𝕜] (E : Type u) [NormedAddCommGroup E] [NormedSpace 𝕜 E] =>\n  ∃ (H : Type u) (x : NormedAddCommGroup H) (x_1 : InnerProductSpace 𝕜 H) (_ : CompleteSpace H), Nonempty (E ≃L[𝕜] H)"
+    },
+    {
+      "kind": "def",
+      "name": "MicrotransitiveBanachSpacesAreHilbert.Problem15.IsLipschitzTransitiveOver",
+      "type": "(𝕜 : Type u_1) → [inst : RCLike 𝕜] → (E : Type u_2) → [inst_1 : NormedAddCommGroup E] → [NormedSpace 𝕜 E] → ℝ → Prop",
+      "value": "fun (𝕜 : Type u_1) [RCLike 𝕜] (E : Type u_2) [NormedAddCommGroup E] [NormedSpace 𝕜 E] (Λ : ℝ) =>\n  ∀ (x y : E), ‖x‖ = 1 → ‖y‖ = 1 → ∃ (T : E ≃ₗᵢ[𝕜] E), T x = y ∧ ‖↑↑T - ContinuousLinearMap.id 𝕜 E‖ ≤ Λ * ‖x - y‖",
+      "value_typed": "fun (𝕜 : Type u_1) [RCLike 𝕜] (E : Type u_2) [NormedAddCommGroup E] [NormedSpace 𝕜 E] (Λ : ℝ) =>\n  ∀ (x y : E),\n    ‖x‖ = 1 →\n      ‖y‖ = 1 →\n        ∃ (T : E ≃ₗᵢ[𝕜] E),\n          (T : E → E) x = y ∧ ‖(↑(↑T : E ≃L[𝕜] E) : E →L[𝕜] E) - ContinuousLinearMap.id 𝕜 E‖ ≤ Λ * ‖x - y‖"
+    },
+    {
+      "equations": [
+        {
+          "name": "MicrotransitiveBanachSpacesAreHilbert.Problem15.IsMicrotransitiveOver.eq_1",
+          "statement": "∀ (𝕜 : Type u_1) [inst : RCLike 𝕜] (E : Type u_2) [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E], MicrotransitiveBanachSpacesAreHilbert.Problem15.IsMicrotransitiveOver 𝕜 E = ∀ ε > 0, ∃ δ > 0, ∀ (x y : E), ‖x‖ = 1 → ‖y‖ = 1 → ‖x - y‖ < δ → ∃ (T : E ≃ₗᵢ[𝕜] E), (T : E → E) x = y ∧ ‖(↑(↑T : E ≃L[𝕜] E) : E →L[𝕜] E) - ContinuousLinearMap.id 𝕜 E‖ < ε"
+        }
+      ],
+      "kind": "def",
+      "name": "MicrotransitiveBanachSpacesAreHilbert.Problem15.IsMicrotransitiveOver",
+      "type": "(𝕜 : Type u_1) → [inst : RCLike 𝕜] → (E : Type u_2) → [inst_1 : NormedAddCommGroup E] → [NormedSpace 𝕜 E] → Prop",
+      "value": "fun (𝕜 : Type u_1) [RCLike 𝕜] (E : Type u_2) [NormedAddCommGroup E] [NormedSpace 𝕜 E] =>\n  ∀ ε > 0,\n    ∃ δ > 0,\n      ∀ (x y : E),\n        ‖x‖ = 1 → ‖y‖ = 1 → ‖x - y‖ < δ → ∃ (T : E ≃ₗᵢ[𝕜] E), T x = y ∧ ‖↑↑T - ContinuousLinearMap.id 𝕜 E‖ < ε",
+      "value_typed": "fun (𝕜 : Type u_1) [RCLike 𝕜] (E : Type u_2) [NormedAddCommGroup E] [NormedSpace 𝕜 E] =>\n  ∀ ε > 0,\n    ∃ δ > 0,\n      ∀ (x y : E),\n        ‖x‖ = 1 →\n          ‖y‖ = 1 →\n            ‖x - y‖ < δ →\n              ∃ (T : E ≃ₗᵢ[𝕜] E), (T : E → E) x = y ∧ ‖(↑(↑T : E ≃L[𝕜] E) : E →L[𝕜] E) - ContinuousLinearMap.id 𝕜 E‖ < ε"
+    },
+    {
+      "equations": [
+        {
+          "name": "MicrotransitiveBanachSpacesAreHilbert.Problem15.IsNormClosedLieSubalgebra.eq_1",
+          "statement": "∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (g : Set (E →L[ℝ] E)), MicrotransitiveBanachSpacesAreHilbert.Problem15.IsNormClosedLieSubalgebra g = (IsClosed g ∧ 0 ∈ g ∧ (∀ A ∈ g, ∀ B ∈ g, A + B ∈ g) ∧ (∀ (c : ℝ), ∀ A ∈ g, c • A ∈ g) ∧ ∀ A ∈ g, ∀ B ∈ g, MicrotransitiveBanachSpacesAreHilbert.Problem15.opBracket A B ∈ g)"
+        }
+      ],
+      "kind": "def",
+      "name": "MicrotransitiveBanachSpacesAreHilbert.Problem15.IsNormClosedLieSubalgebra",
+      "type": "{E : Type u} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → Set (E →L[ℝ] E) → Prop",
+      "value": "fun {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] (g : Set (E →L[ℝ] E)) =>\n  IsClosed g ∧\n    0 ∈ g ∧\n      (∀ A ∈ g, ∀ B ∈ g, A + B ∈ g) ∧\n        (∀ (c : ℝ), ∀ A ∈ g, c • A ∈ g) ∧\n          ∀ A ∈ g, ∀ B ∈ g, MicrotransitiveBanachSpacesAreHilbert.Problem15.opBracket A B ∈ g"
+    },
+    {
+      "kind": "def",
+      "name": "MicrotransitiveBanachSpacesAreHilbert.Problem15.IsSubgroupMicrotransitive",
+      "type": "{E : Type u} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → Subgroup (E ≃ₗᵢ[ℝ] E) → Prop",
+      "value": "fun {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] (G : Subgroup (E ≃ₗᵢ[ℝ] E)) =>\n  ∀ ε > 0, ∃ δ > 0, ∀ (x y : E), ‖x‖ = 1 → ‖y‖ = 1 → ‖y - x‖ < δ → ∃ T ∈ G, T x = y ∧ ‖↑↑T - 1‖ < ε",
+      "value_typed": "fun {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] (G : Subgroup (E ≃ₗᵢ[ℝ] E)) =>\n  ∀ ε > 0,\n    ∃ δ > 0,\n      ∀ (x y : E),\n        ‖x‖ = 1 → ‖y‖ = 1 → ‖y - x‖ < δ → ∃ T ∈ G, (T : E → E) x = y ∧ ‖(↑(↑T : E ≃L[ℝ] E) : E →L[ℝ] E) - 1‖ < ε"
+    },
+    {
+      "kind": "def",
+      "name": "MicrotransitiveBanachSpacesAreHilbert.Problem15.IsUniformlySmooth",
+      "type": "(E : Type u_1) → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → Prop",
+      "value": "fun (E : Type u_1) [NormedAddCommGroup E] [NormedSpace ℝ E] =>\n  ∀ ε > 0,\n    ∃ δ > 0, ∀ (t : ℝ), 0 < t → t < δ → ∀ (x y : E), ‖x‖ = 1 → ‖y‖ = 1 → (‖x + t • y‖ + ‖x - t • y‖) / 2 - 1 ≤ ε * t"
+    },
+    {
+      "kind": "def",
+      "name": "MicrotransitiveBanachSpacesAreHilbert.Problem15.isotropySet",
+      "type": "{E : Type u} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → Set (E →L[ℝ] E) → E → Set (E →L[ℝ] E)",
+      "value": "fun {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] (g : Set (E →L[ℝ] E)) (x₀ : E) =>\n  {K : E →L[ℝ] E | K ∈ g ∧ K x₀ = 0}",
+      "value_typed": "fun {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] (g : Set (E →L[ℝ] E)) (x₀ : E) =>\n  {K : E →L[ℝ] E | K ∈ g ∧ (K : E → E) x₀ = 0}"
+    },
+    {
+      "kind": "def",
+      "name": "MicrotransitiveBanachSpacesAreHilbert.Problem15.opBracket",
+      "type": "{E : Type u} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → (E →L[ℝ] E) → (E →L[ℝ] E) → E →L[ℝ] E",
+      "value": "fun {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] (A B : E →L[ℝ] E) => A * B - B * A"
+    },
+    {
+      "kind": "def",
+      "name": "MicrotransitiveBanachSpacesAreHilbert.Problem15.orbitClosure",
+      "type": "{E : Type u} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → Set (E →L[ℝ] E) → E → Set E",
+      "value": "fun {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] (g : Set (E →L[ℝ] E)) (x₀ : E) =>\n  closure {v : E | ∃ S ∈ g, S x₀ = v}",
+      "value_typed": "fun {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] (g : Set (E →L[ℝ] E)) (x₀ : E) =>\n  closure {v : E | ∃ S ∈ g, (S : E → E) x₀ = v}"
+    },
+    {
+      "kind": "def",
+      "name": "MicrotransitiveBanachSpacesAreHilbert.Problem_1_5",
+      "type": "Prop",
+      "value": "∀ (X : Type u) [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [CompleteSpace X],\n  MicrotransitiveBanachSpacesAreHilbert.IsMicrotransitive X → InnerProductSpaceable X"
+    },
+    {
+      "kind": "def",
+      "name": "MicrotransitiveBanachSpacesAreHilbert.UMSTImpliesUniformlyConvex",
+      "type": "Prop",
+      "value": "∀ (Y : Type u) [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y] [CompleteSpace Y],\n  (∃ (β : ℝ → ℝ),\n      (∀ (ε : ℝ), 0 < ε → ε < 2 → 0 < β ε) ∧\n        ∀ (ε : ℝ),\n          0 < ε →\n            ε < 2 →\n              ∀ (x y : Y),\n                ‖x‖ = 1 →\n                  ‖y‖ = 1 →\n                    ‖x - y‖ < β ε → ∃ (T : Y →L[ℝ] Y), ‖T‖ = 1 ∧ T x = y ∧ ‖T - ContinuousLinearMap.id ℝ Y‖ < ε) →\n    UniformConvexSpace Y",
+      "value_typed": "∀ (Y : Type u) [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y] [CompleteSpace Y],\n  (∃ (β : ℝ → ℝ),\n      (∀ (ε : ℝ), 0 < ε → ε < 2 → 0 < β ε) ∧\n        ∀ (ε : ℝ),\n          0 < ε →\n            ε < 2 →\n              ∀ (x y : Y),\n                ‖x‖ = 1 →\n                  ‖y‖ = 1 →\n                    ‖x - y‖ < β ε →\n                      ∃ (T : Y →L[ℝ] Y), ‖T‖ = 1 ∧ (T : Y → Y) x = y ∧ ‖T - ContinuousLinearMap.id ℝ Y‖ < ε) →\n    UniformConvexSpace Y"
+    },
+    {
+      "equations": [
+        {
+          "name": "MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity.eq_1",
+          "statement": "∀ (E : Type u_1) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (ε : ℝ), MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity E ε = sInf {r : ℝ | ∃ (a : E) (b : E), ‖a‖ ≤ 1 ∧ ‖b‖ ≤ 1 ∧ ε ≤ ‖a - b‖ ∧ r = 1 - ‖(1 / 2) • (a + b)‖}"
+        }
+      ],
+      "kind": "def",
+      "name": "MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity",
+      "type": "(E : Type u_1) → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → ℝ → ℝ",
+      "value": "fun (E : Type u_1) [NormedAddCommGroup E] [NormedSpace ℝ E] (ε : ℝ) =>\n  sInf {r : ℝ | ∃ (a : E) (b : E), ‖a‖ ≤ 1 ∧ ‖b‖ ≤ 1 ∧ ε ≤ ‖a - b‖ ∧ r = 1 - ‖(1 / 2) • (a + b)‖}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "MicrotransitiveBanachSpacesAreHilbert.Problem15.IsUniformlySmooth",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB_unconditional",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_lemmaD",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA_unconditional",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_x1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
   "kind": "fidelity-packet",
+  "schema_version": 1,
   "theorems": [
+    {
+      "name": "MicrotransitiveBanachSpacesAreHilbert.Problem15.p15_main_theorem",
+      "statement": "∀ {𝕜 : Type} [inst : RCLike 𝕜] {Y : Type u} [inst_1 : NormedAddCommGroup Y] [inst_2 : NormedSpace ℝ Y] [inst_3 : NormedSpace 𝕜 Y] [IsScalarTower ℝ 𝕜 Y] [CompleteSpace Y], MicrotransitiveBanachSpacesAreHilbert.Problem15.IsMicrotransitiveOver 𝕜 Y → MicrotransitiveBanachSpacesAreHilbert.Problem15.IsIsometricToHilbert 𝕜 Y",
+      "statement_sha256": "e156f9939d6c1f99dbe0583be0022711245ef41ce163f36f2f763511aa385257"
+    },
+    {
+      "name": "MicrotransitiveBanachSpacesAreHilbert.Problem15.p15_solves_problem_1_5",
+      "statement": "MicrotransitiveBanachSpacesAreHilbert.Problem_1_5",
+      "statement_sha256": "3a6cde3176e4b3f0cb8d908f816f3677e24c8135cb837522898655d346ece470"
+    },
+    {
+      "name": "MicrotransitiveBanachSpacesAreHilbert.Problem15.p15_theorem1",
+      "statement": "∀ {W : Type u} [inst : NormedAddCommGroup W] [inst_1 : NormedSpace ℝ W] [CompleteSpace W] [UniformConvexSpace W], MicrotransitiveBanachSpacesAreHilbert.Problem15.IsUniformlySmooth W → 2 ≤ Module.rank ℝ W → ∀ (G : Subgroup (W ≃ₗᵢ[ℝ] W)), MicrotransitiveBanachSpacesAreHilbert.Problem15.IsSubgroupMicrotransitive G → ∀ (g : Set (W →L[ℝ] W)), MicrotransitiveBanachSpacesAreHilbert.Problem15.IsNormClosedLieSubalgebra g → (∀ S ∈ g, MicrotransitiveBanachSpacesAreHilbert.Problem15.IsExpSkewHermitian S) → (∀ T ∈ G, ∀ S ∈ g, ↑↑T * S * ↑↑T.symm ∈ g) → ∀ {x₀ : W}, ‖x₀‖ = 1 → (∃ K ∈ MicrotransitiveBanachSpacesAreHilbert.Problem15.isotropySet g x₀, K ≠ 0) → ∀ {f₀ : StrongDual ℝ W}, ‖f₀‖ ≤ 1 ∧ f₀ x₀ = 1 → MicrotransitiveBanachSpacesAreHilbert.Problem15.orbitClosure g x₀ = {v : W | f₀ v = 0}",
+      "statement_sha256": "477ebc05505c3b6db97e62004a6240feba14224597ddd2b734727642ba0cea7c",
+      "statement_typed": "∀ {W : Type u} [inst : NormedAddCommGroup W] [inst_1 : NormedSpace ℝ W] [CompleteSpace W] [UniformConvexSpace W], MicrotransitiveBanachSpacesAreHilbert.Problem15.IsUniformlySmooth W → 2 ≤ Module.rank ℝ W → ∀ (G : Subgroup (W ≃ₗᵢ[ℝ] W)), MicrotransitiveBanachSpacesAreHilbert.Problem15.IsSubgroupMicrotransitive G → ∀ (g : Set (W →L[ℝ] W)), MicrotransitiveBanachSpacesAreHilbert.Problem15.IsNormClosedLieSubalgebra g → (∀ S ∈ g, MicrotransitiveBanachSpacesAreHilbert.Problem15.IsExpSkewHermitian S) → (∀ T ∈ G, ∀ S ∈ g, (↑(↑T : W ≃L[ℝ] W) : W →L[ℝ] W) * S * (↑(↑T.symm : W ≃L[ℝ] W) : W →L[ℝ] W) ∈ g) → ∀ {x₀ : W}, ‖x₀‖ = 1 → (∃ K ∈ MicrotransitiveBanachSpacesAreHilbert.Problem15.isotropySet g x₀, K ≠ 0) → ∀ {f₀ : StrongDual ℝ W}, ‖f₀‖ ≤ 1 ∧ (f₀ : W → ℝ) x₀ = 1 → MicrotransitiveBanachSpacesAreHilbert.Problem15.orbitClosure g x₀ = {v : W | (f₀ : W → ℝ) v = 0}"
+    },
+    {
+      "name": "MicrotransitiveBanachSpacesAreHilbert.Problem15.p15_theorem2",
+      "statement": "∀ {𝕜 : Type} [inst : RCLike 𝕜] {Y : Type u} [inst_1 : NormedAddCommGroup Y] [inst_2 : NormedSpace ℝ Y] [inst_3 : NormedSpace 𝕜 Y] [IsScalarTower ℝ 𝕜 Y] [CompleteSpace Y], MicrotransitiveBanachSpacesAreHilbert.Problem15.IsMicrotransitiveOver 𝕜 Y → (∃ (Λ' : ℝ), 1 ≤ Λ' ∧ MicrotransitiveBanachSpacesAreHilbert.Problem15.IsLipschitzTransitiveOver 𝕜 Y Λ') ∧ MicrotransitiveBanachSpacesAreHilbert.Problem15.IsIsomorphicToHilbert 𝕜 Y ∧ AnalyticOnNhd ℝ (fun (y : Y) => ‖y‖) {y : Y | y ≠ 0} ∧ (∃ (c : ℝ) (L : ℝ), 0 < c ∧ 0 < L ∧ (∀ (y : Y), ‖y‖ = 1 → ∃! f : StrongDual ℝ Y, ‖f‖ ≤ 1 ∧ f y = 1) ∧ ∀ (x y : Y), ‖x‖ = 1 → ‖y‖ = 1 → ∀ (fx fy : StrongDual ℝ Y), ‖fx‖ ≤ 1 ∧ fx x = 1 → ‖fy‖ ≤ 1 ∧ fy y = 1 → c * ‖x - y‖ ≤ ‖fx - fy‖ ∧ ‖fx - fy‖ ≤ L * ‖x - y‖) ∧ ∃ (Λstar : ℝ), 1 ≤ Λstar ∧ MicrotransitiveBanachSpacesAreHilbert.Problem15.IsLipschitzTransitiveOver 𝕜 (StrongDual 𝕜 Y) Λstar",
+      "statement_sha256": "c815c081f52adf6c8dec4dd3da9ebb5b9ff9d3c46174297bae2b9b5ac866bec4",
+      "statement_typed": "∀ {𝕜 : Type} [inst : RCLike 𝕜] {Y : Type u} [inst_1 : NormedAddCommGroup Y] [inst_2 : NormedSpace ℝ Y] [inst_3 : NormedSpace 𝕜 Y] [IsScalarTower ℝ 𝕜 Y] [CompleteSpace Y], MicrotransitiveBanachSpacesAreHilbert.Problem15.IsMicrotransitiveOver 𝕜 Y → (∃ (Λ' : ℝ), 1 ≤ Λ' ∧ MicrotransitiveBanachSpacesAreHilbert.Problem15.IsLipschitzTransitiveOver 𝕜 Y Λ') ∧ MicrotransitiveBanachSpacesAreHilbert.Problem15.IsIsomorphicToHilbert 𝕜 Y ∧ AnalyticOnNhd ℝ (fun (y : Y) => ‖y‖) {y : Y | y ≠ 0} ∧ (∃ (c : ℝ) (L : ℝ), 0 < c ∧ 0 < L ∧ (∀ (y : Y), ‖y‖ = 1 → ∃! f : StrongDual ℝ Y, ‖f‖ ≤ 1 ∧ (f : Y → ℝ) y = 1) ∧ ∀ (x y : Y), ‖x‖ = 1 → ‖y‖ = 1 → ∀ (fx fy : StrongDual ℝ Y), ‖fx‖ ≤ 1 ∧ (fx : Y → ℝ) x = 1 → ‖fy‖ ≤ 1 ∧ (fy : Y → ℝ) y = 1 → c * ‖x - y‖ ≤ ‖fx - fy‖ ∧ ‖fx - fy‖ ≤ L * ‖x - y‖) ∧ ∃ (Λstar : ℝ), 1 ≤ Λstar ∧ MicrotransitiveBanachSpacesAreHilbert.Problem15.IsLipschitzTransitiveOver 𝕜 (StrongDual 𝕜 Y) Λstar"
+    },
+    {
+      "name": "MicrotransitiveBanachSpacesAreHilbert.Problem15.p15_theorem3",
+      "statement": "∀ {𝕜 : Type} [inst : RCLike 𝕜] {X : Type u} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace ℝ X] [inst_3 : NormedSpace 𝕜 X] [IsScalarTower ℝ 𝕜 X] [CompleteSpace X], ¬Module.Finite 𝕜 X → ∀ {Λ : ℝ}, 0 < Λ → MicrotransitiveBanachSpacesAreHilbert.Problem15.IsLipschitzTransitiveOver 𝕜 X Λ → MicrotransitiveBanachSpacesAreHilbert.Problem15.IsIsometricToHilbert 𝕜 X",
+      "statement_sha256": "63cc1058b55a0ab019c6552882e68aae1f1c1f26a87ed3d46938ee368e69550f"
+    },
     {
       "name": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB",
       "statement": "∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [Nontrivial E] [CompleteSpace E] {Λ : ℝ}, 1 ≤ Λ → MicrotransitiveBanachSpacesAreHilbert.IsLipschitzTransitive E Λ → MicrotransitiveBanachSpacesAreHilbert.UMSTImpliesUniformlyConvex → MicrotransitiveBanachSpacesAreHilbert.IsLipschitzTransitive (StrongDual ℝ E) (Λ / MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity E (1 / (4 * Λ)))",
       "statement_sha256": "6ff5400463c281e23e04586482d49c574d30a0d2c5c090bc64aa7a2201e03684"
+    },
+    {
+      "name": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB_unconditional",
+      "statement": "∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [Nontrivial E] [CompleteSpace E] {Λ : ℝ}, 1 ≤ Λ → MicrotransitiveBanachSpacesAreHilbert.IsLipschitzTransitive E Λ → MicrotransitiveBanachSpacesAreHilbert.IsLipschitzTransitive (StrongDual ℝ E) (Λ / MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity E (1 / (4 * Λ)))",
+      "statement_sha256": "5ea3c08daf3b578d5f2b539a5be3a7f173fe5b165368545cb3b3991dbe8d7eed"
     },
     {
       "name": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryC",
@@ -13,13 +255,18 @@
       "statement_sha256": "e9f843c66d6b2fe2d1f5e398755e9bf6abbcb000532aca823355fcc3a5417077"
     },
     {
+      "name": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryC_unconditional",
+      "statement": "∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [CompleteSpace E] {Λ : ℝ}, 1 ≤ Λ → MicrotransitiveBanachSpacesAreHilbert.IsLipschitzTransitive E Λ → ∃ (H : Type u) (x : NormedAddCommGroup H) (x_1 : InnerProductSpace ℝ H) (_ : CompleteSpace H), Nonempty (E ≃L[ℝ] H)",
+      "statement_sha256": "ed33f5a9998d3a795fd7b4bd96a3f7034e779ee3498467f4eb510c667593630c"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
       "name": "MicrotransitiveBanachSpacesAreHilbert.spec_lemmaD",
       "statement": "∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E], (∀ (z : E), ‖z‖ = 1 → ∀ (f g : StrongDual ℝ E), ‖f‖ ≤ 1 ∧ f z = 1 → ‖g‖ ≤ 1 ∧ g z = 1 → f = g) → ∀ {x : E}, ‖x‖ = 1 → ∀ (T : E ≃ₗᵢ[ℝ] E) {ε : ℝ}, ‖↑↑T - ContinuousLinearMap.id ℝ E‖ ≤ ε → ∀ {jx jTx : StrongDual ℝ E}, ‖jx‖ ≤ 1 ∧ jx x = 1 → ‖jTx‖ ≤ 1 ∧ jTx (T x) = 1 → ∀ (n : ℕ), 1 ≤ n → 0 < ↑n * ‖T x - x‖ - ↑n * (↑n - 1) * ε * ‖T x - x‖ / 2 → ↑n * ‖T x - x‖ - ↑n * (↑n - 1) * ε * ‖T x - x‖ / 2 ≤ 2 → 2 * MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity E (↑n * ‖T x - x‖ - ↑n * (↑n - 1) * ε * ‖T x - x‖ / 2) ≤ ↑n * ‖jTx - jx‖",
       "statement_sha256": "c7cbb4a62368070c8e8b12dc34aea3a4743b1ab8636f821888d0117987c8561b",
-      "statement_typed": "∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E], (∀ (z : E), ‖z‖ = 1 → ∀ (f g : StrongDual ℝ E), ‖f‖ ≤ 1 ∧ (f : E → ℝ) z = 1 → ‖g‖ ≤ 1 ∧ (g : E → ℝ) z = 1 → f = g) → ∀ {x : E}, ‖x‖ = 1 → ∀ (T : E ≃ₗᵢ[ℝ] E) {ε : ℝ}, ‖(↑(↑T : E ≃L[ℝ] E) : E →L[ℝ] E) - ContinuousLinearMap.id ℝ E‖ ≤ ε → ∀ {jx jTx : StrongDual ℝ E}, ‖jx‖ ≤ 1 ∧ (jx : E → ℝ) x = 1 → ‖jTx‖ ≤ 1 ∧ (jTx : E → ℝ) ((T : E → E) x) = 1 → ∀ (n : ℕ), 1 ≤ n → 0 < (↑n : ℝ) * ‖(T : E → E) x - x‖ - (↑n : ℝ) * ((↑n : ℝ) - 1) * ε * ‖(T : E → E) x - x‖ / 2 → (↑n : ℝ) * ‖(T : E → E) x - x‖ - (↑n : ℝ) * ((↑n : ℝ) - 1) * ε * ‖(T : E → E) x - x‖ / 2 ≤ 2 → 2 * MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity E ((↑n : ℝ) * ‖(T : E → E) x - x‖ - (↑n : ℝ) * ((↑n : ℝ) - 1) * ε * ‖(T : E → E) x - x‖ / 2) ≤ (↑n : ℝ) * ‖jTx - jx‖",
-      "cast_targets": [
-        "Nat.cast : ℕ → ℝ"
-      ]
+      "statement_typed": "∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E], (∀ (z : E), ‖z‖ = 1 → ∀ (f g : StrongDual ℝ E), ‖f‖ ≤ 1 ∧ (f : E → ℝ) z = 1 → ‖g‖ ≤ 1 ∧ (g : E → ℝ) z = 1 → f = g) → ∀ {x : E}, ‖x‖ = 1 → ∀ (T : E ≃ₗᵢ[ℝ] E) {ε : ℝ}, ‖(↑(↑T : E ≃L[ℝ] E) : E →L[ℝ] E) - ContinuousLinearMap.id ℝ E‖ ≤ ε → ∀ {jx jTx : StrongDual ℝ E}, ‖jx‖ ≤ 1 ∧ (jx : E → ℝ) x = 1 → ‖jTx‖ ≤ 1 ∧ (jTx : E → ℝ) ((T : E → E) x) = 1 → ∀ (n : ℕ), 1 ≤ n → 0 < (↑n : ℝ) * ‖(T : E → E) x - x‖ - (↑n : ℝ) * ((↑n : ℝ) - 1) * ε * ‖(T : E → E) x - x‖ / 2 → (↑n : ℝ) * ‖(T : E → E) x - x‖ - (↑n : ℝ) * ((↑n : ℝ) - 1) * ε * ‖(T : E → E) x - x‖ / 2 ≤ 2 → 2 * MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity E ((↑n : ℝ) * ‖(T : E → E) x - x‖ - (↑n : ℝ) * ((↑n : ℝ) - 1) * ε * ‖(T : E → E) x - x‖ / 2) ≤ (↑n : ℝ) * ‖jTx - jx‖"
     },
     {
       "name": "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA",
@@ -28,93 +275,16 @@
       "statement_typed": "∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [Nontrivial E] [CompleteSpace E] {Λ : ℝ}, 1 ≤ Λ → MicrotransitiveBanachSpacesAreHilbert.IsLipschitzTransitive E Λ → MicrotransitiveBanachSpacesAreHilbert.UMSTImpliesUniformlyConvex → (∀ (x : E), ‖x‖ = 1 → ∃! f : StrongDual ℝ E, ‖f‖ ≤ 1 ∧ (f : E → ℝ) x = 1) ∧ 0 < MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity E (1 / (4 * Λ)) ∧ ∀ (x y : E), ‖x‖ = 1 → ‖y‖ = 1 → ∀ (f g : StrongDual ℝ E), ‖f‖ ≤ 1 ∧ (f : E → ℝ) x = 1 → ‖g‖ ≤ 1 ∧ (g : E → ℝ) y = 1 → MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity E (1 / (4 * Λ)) * ‖x - y‖ ≤ ‖f - g‖ ∧ ‖f - g‖ ≤ Λ * ‖x - y‖"
     },
     {
+      "name": "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA_unconditional",
+      "statement": "∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [Nontrivial E] [CompleteSpace E] {Λ : ℝ}, 1 ≤ Λ → MicrotransitiveBanachSpacesAreHilbert.IsLipschitzTransitive E Λ → (∀ (x : E), ‖x‖ = 1 → ∃! f : StrongDual ℝ E, ‖f‖ ≤ 1 ∧ f x = 1) ∧ 0 < MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity E (1 / (4 * Λ)) ∧ ∀ (x y : E), ‖x‖ = 1 → ‖y‖ = 1 → ∀ (f g : StrongDual ℝ E), ‖f‖ ≤ 1 ∧ f x = 1 → ‖g‖ ≤ 1 ∧ g y = 1 → MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity E (1 / (4 * Λ)) * ‖x - y‖ ≤ ‖f - g‖ ∧ ‖f - g‖ ≤ Λ * ‖x - y‖",
+      "statement_sha256": "cd3791b0a38c715d9ee8ccb6eb632aede7641d894ff5fff5f0f00de460bc3fdc",
+      "statement_typed": "∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [Nontrivial E] [CompleteSpace E] {Λ : ℝ}, 1 ≤ Λ → MicrotransitiveBanachSpacesAreHilbert.IsLipschitzTransitive E Λ → (∀ (x : E), ‖x‖ = 1 → ∃! f : StrongDual ℝ E, ‖f‖ ≤ 1 ∧ (f : E → ℝ) x = 1) ∧ 0 < MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity E (1 / (4 * Λ)) ∧ ∀ (x y : E), ‖x‖ = 1 → ‖y‖ = 1 → ∀ (f g : StrongDual ℝ E), ‖f‖ ≤ 1 ∧ (f : E → ℝ) x = 1 → ‖g‖ ≤ 1 ∧ (g : E → ℝ) y = 1 → MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity E (1 / (4 * Λ)) * ‖x - y‖ ≤ ‖f - g‖ ∧ ‖f - g‖ ≤ Λ * ‖x - y‖"
+    },
+    {
       "name": "MicrotransitiveBanachSpacesAreHilbert.spec_x1",
       "statement": "∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [UniformConvexSpace E], (∀ (z : E), ‖z‖ = 1 → ∀ (f g : StrongDual ℝ E), ‖f‖ ≤ 1 ∧ f z = 1 → ‖g‖ ≤ 1 ∧ g z = 1 → f = g) → ∀ {x y : E}, ‖x‖ = 1 → ∀ {T : E →L[ℝ] E}, ‖T‖ ≤ 1 → T x = y → ‖y‖ = 1 → y ≠ x → 0 < ‖T - ContinuousLinearMap.id ℝ E‖ → ‖T - ContinuousLinearMap.id ℝ E‖ ≤ 1 → ∀ {jx jy : StrongDual ℝ E}, ‖jx‖ ≤ 1 ∧ jx x = 1 → ‖jy‖ ≤ 1 ∧ jy y = 1 → 2 * ‖T - ContinuousLinearMap.id ℝ E‖ * MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity E (‖y - x‖ / (4 * ‖T - ContinuousLinearMap.id ℝ E‖)) ≤ ‖jy - jx‖",
       "statement_sha256": "65fb19b5d25b7622c141e7c539b91f86d7082c00644d5f9f2090522809f4498e",
       "statement_typed": "∀ {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [UniformConvexSpace E], (∀ (z : E), ‖z‖ = 1 → ∀ (f g : StrongDual ℝ E), ‖f‖ ≤ 1 ∧ (f : E → ℝ) z = 1 → ‖g‖ ≤ 1 ∧ (g : E → ℝ) z = 1 → f = g) → ∀ {x y : E}, ‖x‖ = 1 → ∀ {T : E →L[ℝ] E}, ‖T‖ ≤ 1 → (T : E → E) x = y → ‖y‖ = 1 → y ≠ x → 0 < ‖T - ContinuousLinearMap.id ℝ E‖ → ‖T - ContinuousLinearMap.id ℝ E‖ ≤ 1 → ∀ {jx jy : StrongDual ℝ E}, ‖jx‖ ≤ 1 ∧ (jx : E → ℝ) x = 1 → ‖jy‖ ≤ 1 ∧ (jy : E → ℝ) y = 1 → 2 * ‖T - ContinuousLinearMap.id ℝ E‖ * MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity E (‖y - x‖ / (4 * ‖T - ContinuousLinearMap.id ℝ E‖)) ≤ ‖jy - jx‖"
-    }
-  ],
-  "definitions": [
-    {
-      "name": "MicrotransitiveBanachSpacesAreHilbert.IsLipschitzTransitive",
-      "kind": "def",
-      "type": "(E : Type u_1) → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → ℝ → Prop",
-      "value": "fun (E : Type u_1) [NormedAddCommGroup E] [NormedSpace ℝ E] (Λ : ℝ) =>\n  ∀ (x y : E), ‖x‖ = 1 → ‖y‖ = 1 → ∃ (T : E ≃ₗᵢ[ℝ] E), T x = y ∧ ‖↑↑T - ContinuousLinearMap.id ℝ E‖ ≤ Λ * ‖x - y‖",
-      "value_typed": "fun (E : Type u_1) [NormedAddCommGroup E] [NormedSpace ℝ E] (Λ : ℝ) =>\n  ∀ (x y : E),\n    ‖x‖ = 1 →\n      ‖y‖ = 1 →\n        ∃ (T : E ≃ₗᵢ[ℝ] E),\n          (T : E → E) x = y ∧ ‖(↑(↑T : E ≃L[ℝ] E) : E →L[ℝ] E) - ContinuousLinearMap.id ℝ E‖ ≤ Λ * ‖x - y‖",
-      "equations": [
-        {
-          "name": "MicrotransitiveBanachSpacesAreHilbert.IsLipschitzTransitive.eq_1",
-          "statement": "∀ (E : Type u_1) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (Λ : ℝ), MicrotransitiveBanachSpacesAreHilbert.IsLipschitzTransitive E Λ = ∀ (x y : E), ‖x‖ = 1 → ‖y‖ = 1 → ∃ (T : E ≃ₗᵢ[ℝ] E), (T : E → E) x = y ∧ ‖(↑(↑T : E ≃L[ℝ] E) : E →L[ℝ] E) - ContinuousLinearMap.id ℝ E‖ ≤ Λ * ‖x - y‖"
-        }
-      ]
-    },
-    {
-      "name": "MicrotransitiveBanachSpacesAreHilbert.UMSTImpliesUniformlyConvex",
-      "kind": "def",
-      "type": "Prop",
-      "value": "∀ (Y : Type u) [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y] [CompleteSpace Y],\n  (∃ (β : ℝ → ℝ),\n      (∀ (ε : ℝ), 0 < ε → ε < 2 → 0 < β ε) ∧\n        ∀ (ε : ℝ),\n          0 < ε →\n            ε < 2 →\n              ∀ (x y : Y),\n                ‖x‖ = 1 →\n                  ‖y‖ = 1 →\n                    ‖x - y‖ < β ε → ∃ (T : Y →L[ℝ] Y), ‖T‖ = 1 ∧ T x = y ∧ ‖T - ContinuousLinearMap.id ℝ Y‖ < ε) →\n    UniformConvexSpace Y",
-      "value_typed": "∀ (Y : Type u) [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y] [CompleteSpace Y],\n  (∃ (β : ℝ → ℝ),\n      (∀ (ε : ℝ), 0 < ε → ε < 2 → 0 < β ε) ∧\n        ∀ (ε : ℝ),\n          0 < ε →\n            ε < 2 →\n              ∀ (x y : Y),\n                ‖x‖ = 1 →\n                  ‖y‖ = 1 →\n                    ‖x - y‖ < β ε →\n                      ∃ (T : Y →L[ℝ] Y), ‖T‖ = 1 ∧ (T : Y → Y) x = y ∧ ‖T - ContinuousLinearMap.id ℝ Y‖ < ε) →\n    UniformConvexSpace Y"
-    },
-    {
-      "name": "MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity",
-      "kind": "def",
-      "type": "(E : Type u_1) → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → ℝ → ℝ",
-      "value": "fun (E : Type u_1) [NormedAddCommGroup E] [NormedSpace ℝ E] (ε : ℝ) =>\n  sInf {r : ℝ | ∃ (a : E) (b : E), ‖a‖ ≤ 1 ∧ ‖b‖ ≤ 1 ∧ ε ≤ ‖a - b‖ ∧ r = 1 - ‖(1 / 2) • (a + b)‖}",
-      "equations": [
-        {
-          "name": "MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity.eq_1",
-          "statement": "∀ (E : Type u_1) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (ε : ℝ), MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity E ε = sInf {r : ℝ | ∃ (a : E) (b : E), ‖a‖ ≤ 1 ∧ ‖b‖ ≤ 1 ∧ ε ≤ ‖a - b‖ ∧ r = 1 - ‖(1 / 2) • (a + b)‖}"
-        }
-      ]
-    }
-  ],
-  "footguns": [
-    {
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ]
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbert.modulusOfConvexity",
-      "details": [
-        "InfSet.sInf"
-      ]
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_corollaryB",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ]
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_lemmaD",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ]
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_theoremA",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ]
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "MicrotransitiveBanachSpacesAreHilbert.spec_x1",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ]
     }
   ]
 }

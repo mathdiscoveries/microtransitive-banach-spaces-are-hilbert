@@ -48,6 +48,8 @@ theorem spec_x1 [UniformConvexSpace E]
     2 * ‖T - ContinuousLinearMap.id ℝ E‖ *
         modulusOfConvexity E (‖y - x‖ / (4 * ‖T - ContinuousLinearMap.id ℝ E‖)) ≤
       ‖jy - jx‖ := by
+  have _ := hy1
+  have _ := hyx
   have hx0 : x ≠ 0 := by rintro rfl; simp at hx
   have : Nontrivial E := ⟨⟨x, 0, hx0⟩⟩
   exact two_mul_modulus_le_norm_sub modulusOfConvexity_monotoneOn modulusOfConvexity_ineq
@@ -68,6 +70,8 @@ theorem spec_lemmaD
     (hle : n * ‖T x - x‖ - n * (n - 1) * ε * ‖T x - x‖ / 2 ≤ 2) :
     2 * modulusOfConvexity E (n * ‖T x - x‖ - n * (n - 1) * ε * ‖T x - x‖ / 2) ≤
       n * ‖jTx - jx‖ := by
+  have _ := hn
+  have _ := hle
   have hx0 : x ≠ 0 := by rintro rfl; simp at hx
   have : Nontrivial E := ⟨⟨x, 0, hx0⟩⟩
   have hT1 : ‖(T : E →L[ℝ] E)‖ ≤ 1 := T.toLinearIsometry.norm_toContinuousLinearMap_le
@@ -117,7 +121,7 @@ theorem corollaryB_of_uniformConvex [Nontrivial E] [CompleteSpace E] [UniformCon
     {Λ : ℝ} (hLT : IsLipschitzTransitive E Λ) :
     IsLipschitzTransitive (StrongDual ℝ E) (Λ / modulusOfConvexity E (1 / (4 * Λ))) :=
   corollaryB_of_lt modulusOfConvexity_monotoneOn
-    (fun r hr hr2 => modulusOfConvexity_pos hr hr2) modulusOfConvexity_ineq hLT
+    (fun _ hr hr2 => modulusOfConvexity_pos hr hr2) modulusOfConvexity_ineq hLT
 
 /-- **Corollary B.** The dual of a nonzero `Λ`-Lipschitz-transitive real Banach space
 (`Λ ≥ 1`) is `(Λ / c)`-Lipschitz transitive, `c = δ_X(1 / (4Λ))`. -/

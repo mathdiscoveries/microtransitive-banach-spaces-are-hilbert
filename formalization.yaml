@@ -2,21 +2,24 @@
 version: "v0.4"
 
 project:
-  name: "Bi-Lipschitz duality and Hilbert-space isomorphism for Lipschitz-transitive Banach spaces"
+  name: "Microtransitive Banach spaces are Hilbert spaces"
   description: >-
-    Every nonzero Λ-Lipschitz-transitive real Banach space (Λ ≥ 1) is smooth
-    with a bi-Lipschitz duality map c‖x - y‖ ≤ ‖J(x) - J(y)‖ ≤ Λ‖x - y‖
-    (c = δ_X(1/(4Λ)) > 0, Theorem A), has a (Λ/c)-Lipschitz-transitive strong
-    dual X* (Corollary B), and is linearly homeomorphic to a real Hilbert space
-    (Corollary C), removing the prior Λ < 3 cap. Two unconditional
-    discrete-orbit telescoping inequalities (Lemmas X1 and D) drive the lower
-    bound without requiring power-type decay of δ_X, and a single-point Fréchet
-    Hessian of (1/2)‖·‖² gives the Hilbert renorming. All 5 specification
-    theorems and 11 supporting results are proved in Lean 4 + Mathlib (143
-    declarations, zero sorry, zero native_decide, standard axioms only);
-    Theorem A and Corollaries B–C take arXiv:1906.09279v1 Cor. 2.13 (convexity
-    half) as a single explicit proposition hypothesis. AI systems generated and
-    checked the work; no human mathematician has yet refereed the proof.
+    Every real or complex microtransitive Banach space is isometric to a
+    Hilbert space, solving Problem 1.5 of Cabello Sánchez, Ferenczi, and
+    Randrianantoanina (arXiv:2012.08344v2) and Question 4 of Cabello Sánchez
+    (arXiv:2109.01906) over both ℝ and ℂ. The proof first establishes
+    infinitesimal density rigidity (Theorem 1) and deduces Lipschitz
+    transitivity, Hilbert-space isomorphism, off-zero real-analyticity of the
+    norm, bi-Lipschitz duality, and dual Lipschitz transitivity (Theorem 2),
+    then proves isometric rigidity for every infinite-dimensional
+    Λ-Lipschitz-transitive space (Theorem 3), yielding isometric Hilbert
+    rigidity in all dimensions (Main Theorem and Problem_1_5). All 13 compared
+    theorems and all 17 supporting classical theorems are proved in Lean 4 +
+    Mathlib (zero sorry, zero native_decide, standard axioms only); 10 of 13
+    compared theorems carry zero external hypotheses, while 3 legacy baseline
+    signatures retain arXiv:1906.09279v1 Cor. 2.13 strictly for backwards
+    compatibility (itself proved internally). AI systems generated and checked
+    the work; no human mathematician has yet refereed the proof.
     https://mathdiscoveries.org/results/microtransitive-banach-spaces-are-hilbert
   authors:
     - "Tyler B. Hughes"
@@ -29,7 +32,7 @@ classification:
   msc2020: ["46B04", "46B20", "46C15"]
 
 sources:
-  - title: "Bi-Lipschitz duality and Hilbert-space isomorphism for Lipschitz-transitive Banach spaces"
+  - title: "Microtransitive Banach spaces are Hilbert spaces"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/microtransitive-banach-spaces-are-hilbert"
@@ -43,10 +46,10 @@ sources:
       - "F. Cabello Sánchez"
     id: "https://doi.org/10.1090/tran/8829"
     type: paper
-    location: "Trans. Amer. Math. Soc. 376 (2023), no. 3, 2213-2235"
+    location: "Trans. Amer. Math. Soc. 376 (2023), no. 3, 2213-2235; arXiv:2109.01906"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definition 2.1 (Lambda-LT, ); Theorem 2.2 (Lambda = 1, ); Lemma 2.3 (upper bound on J, ); Theorem 2.4 (analyticity, ); Corollary 2.8 (Lambda < 3, lines 734-735); dual-LT question with the Hilbert."
+    note: "Background source posing Question 4 and supplying Λ-Lipschitz transitivity definitions (Definition 2.1, Theorem 2.2, Lemma 2.3, Theorem 2.4, Corollary 2.8, §4, p. 23, Question 4). Theorem 2.4 (off-zero norm analyticity) is proved internally in pure-kernel Lean 4 (`Problem15.ltNormAnalytic_pure`)."
   - title: "On Banach spaces whose group of isometries acts micro-transitively on the unit sphere"
     authors:
       - "F. Cabello Sánchez"
@@ -60,7 +63,7 @@ sources:
     location: "J. Math. Anal. Appl. 488 (2020), no. 1, 124046; arXiv:1906.09279"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definition 2.2 (UMST, ); Corollary 2.13 (UMST implies uniform convexity, statement lines 452-453, proof 454-462 — single atomic External Citation Hypothesis H1); Theorem 3.1 (L_p(mu), )."
+    note: "Background source supplying Definition 2.2 (UMST) and Corollary 2.13 (UMST implies uniform convexity and uniform smoothness). Both halves of Corollary 2.13 are proved internally in pure-kernel Lean 4 (`Problem15.umstImpliesUniformlyConvex_pure` and `Problem15.umstImpliesUniformlySmooth_pure`); the `UMSTImpliesUniformlyConvex` binder is retained only on the 3 legacy baseline signatures for backwards compatibility."
   - title: "On Mazur rotations problem and its multidimensional versions"
     authors:
       - "F. Cabello Sánchez"
@@ -68,15 +71,15 @@ sources:
       - "B. Randrianantoanina"
     id: "https://doi.org/10.1007/s40863-021-00234-3"
     type: paper
-    location: "São Paulo J. Math. Sci. 16 (2022), no. 1, 406-458"
+    location: "São Paulo J. Math. Sci. 16 (2022), no. 1, 406-458; arXiv:2012.08344"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Abstract (Banach 1932 attribution, lines 7-8); citation of Becerra Guerrero & Rodríguez-Palacios (2019, JMAA 475, Thms. 3.11 & 3.14, lines 440-442, ref. [20] lines 2218-2219); Problem 1.5."
+    note: "Background source posing Problem 1.5 (§1.6): whether every microtransitive Banach space is isometric to a Hilbert space."
 
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only). Theorem A and Corollaries B–C are proved in Lean given arXiv:1906.09279v1 Cor. 2.13 (convexity half) as an explicit hypothesis."
+  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only). All 5 Problem 1.5 headline theorems, 3 unconditional baseline companions, and 2 baseline lemmas carry zero external citation hypotheses (all 17 supporting classical theorems are proved in pure-kernel Lean 4); 3 legacy baseline signatures (spec_theoremA, spec_corollaryB, spec_corollaryC) retain UMSTImpliesUniformlyConvex strictly for backwards compatibility, discharged internally by umstImpliesUniformlyConvex_pure."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -102,7 +105,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated review)"
-  notes: "Checked via MicrotransitiveBanachSpacesAreHilbert/Verify.lean (zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+  notes: "Checked via MicrotransitiveBanachSpacesAreHilbert/Verify.lean and MicrotransitiveBanachSpacesAreHilbert/Problem15/Verify.lean (zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "MicrotransitiveBanachSpacesAreHilbert"
@@ -112,8 +115,24 @@ alignment:
     - name: "spec_lemmaD"
       informal: "**Lemma D (discrete orbit).** `X` smooth, `x` unit, `T` a surjective isometry with `‖T - I‖ ≤ ε`, `t = ‖T x - x‖`; for every `n ≥ 1` with `n t - n (n - 1) ε t / 2 ∈ (0, 2]`: `2 δ_X(n t - n (n - 1) ε t / 2) ≤ n ‖J (T x) - J x‖`."
     - name: "spec_theoremA"
-      informal: "**Theorem A.** A nonzero `Λ`-Lipschitz-transitive real Banach space (`Λ ≥ 1`) is smooth, `c = δ_X(1 / (4Λ)) > 0`, and for unit `x, y` and their norming functionals `f`, `g`: `c ‖x - y‖ ≤ ‖f - g‖ ≤ Λ ‖x - y‖`."
+      informal: "**Theorem A (legacy baseline signature).** A nonzero `Λ`-Lipschitz-transitive real Banach space (`Λ ≥ 1`) is smooth, `c = δ_X(1 / (4Λ)) > 0`, and for unit `x, y` and their norming functionals `f`, `g`: `c ‖x - y‖ ≤ ‖f - g‖ ≤ Λ ‖x - y‖`, parameterized by `UMSTImpliesUniformlyConvex` for backwards compatibility."
     - name: "spec_corollaryB"
-      informal: "**Corollary B.** The dual of a nonzero `Λ`-Lipschitz-transitive real Banach space (`Λ ≥ 1`) is `(Λ / c)`-Lipschitz transitive, `c = δ_X(1 / (4Λ))`."
+      informal: "**Corollary B (legacy baseline signature).** The dual of a nonzero `Λ`-Lipschitz-transitive real Banach space (`Λ ≥ 1`) is `(Λ / c)`-Lipschitz transitive, `c = δ_X(1 / (4Λ))`, parameterized by `UMSTImpliesUniformlyConvex` for backwards compatibility."
     - name: "spec_corollaryC"
-      informal: "**Corollary C.** Every `Λ`-Lipschitz-transitive real Banach space (`Λ ≥ 1`) is isomorphic (linearly homeomorphic, not necessarily isometric) to a real Hilbert space: there is a complete real inner product space `H` and a continuous linear equivalence `E ≃L[ℝ] H`."
+      informal: "**Corollary C (legacy baseline signature).** Every `Λ`-Lipschitz-transitive real Banach space (`Λ ≥ 1`) is linearly homeomorphic to a real Hilbert space, parameterized by `UMSTImpliesUniformlyConvex` for backwards compatibility."
+    - name: "spec_theoremA_unconditional"
+      informal: "**Theorem A (unconditional, zero external citations).** Discharges `UMSTImpliesUniformlyConvex` via `Problem15.umstImpliesUniformlyConvex_pure`."
+    - name: "spec_corollaryB_unconditional"
+      informal: "**Corollary B (unconditional, zero external citations).** Discharges `UMSTImpliesUniformlyConvex` via `Problem15.umstImpliesUniformlyConvex_pure`."
+    - name: "spec_corollaryC_unconditional"
+      informal: "**Corollary C (unconditional, zero external citations).** Discharges `UMSTImpliesUniformlyConvex` via `Problem15.umstImpliesUniformlyConvex_pure`."
+    - name: "p15_theorem1"
+      informal: "**Problem 1.5 Theorem 1 (`Problem15.p15_theorem1`, Master Density Rigidity, zero external citations).** On a uniformly convex, uniformly smooth real Banach space `W` (`dim W ≥ 2`), if a microtransitive isometry subgroup `G` normalizes a norm-closed skew-Hermitian Lie subalgebra `g` with nontrivial isotropy at unit `x₀`, then `orbitClosure g x₀ = ker f₀`."
+    - name: "p15_theorem2"
+      informal: "**Problem 1.5 Theorem 2 (`Problem15.p15_theorem2`, zero external citations).** Every real or complex microtransitive Banach space `Y` is `Λ'`-Lipschitz-transitive (`Λ' ≥ 1`), linearly isomorphic to a `𝕜`-Hilbert space, has real-analytic norm away from `0`, has a bi-Lipschitz unique duality map on the unit sphere, and has a `Λ*`-Lipschitz-transitive strong dual."
+    - name: "p15_theorem3"
+      informal: "**Problem 1.5 Theorem 3 (`Problem15.p15_theorem3`, Isometric Rigidity, zero external citations).** Every infinite-dimensional real or complex `Λ`-Lipschitz-transitive Banach space (`Λ > 0`) is isometric to a `𝕜`-Hilbert space."
+    - name: "p15_main_theorem"
+      informal: "**Problem 1.5 Main Theorem (`Problem15.p15_main_theorem`, zero external citations).** Every real or complex microtransitive Banach space `Y` (finite- or infinite-dimensional) is isometric to a `𝕜`-Hilbert space."
+    - name: "p15_solves_problem_1_5"
+      informal: "**Direct Bridge to `Problem_1_5` (`Problem15.p15_solves_problem_1_5`, zero external citations).** Proves `MicrotransitiveBanachSpacesAreHilbert.Problem_1_5.{u}` unconditionally: every real microtransitive Banach space satisfies `InnerProductSpaceable`."
