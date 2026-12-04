@@ -13,6 +13,12 @@ Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 lake build
 ```
 
+## Prior Work and Antecedents
+
+- **F. Cabello Sánchez**, *"Wheeling around Mazur rotations problem"* (`https://doi.org/10.1090/tran/8829`) — Background source posing Question 4 and supplying Λ-Lipschitz transitivity definitions (Definition 2.1, Theorem 2.2, Lemma 2.3, Theorem 2.4, Corollary 2.8, §4, p. 23, Question 4). Theorem 2.4 (off-zero norm analyticity) is proved internally in pure-kernel...
+- **F. Cabello Sánchez, S. Dantas, V. Kadets, S. K. Kim, et al.**, *"On Banach spaces whose group of isometries acts micro-transitively on the unit sphere"* (`https://doi.org/10.1016/j.jmaa.2020.124046`) — Background source supplying Definition 2.2 (UMST) and Corollary 2.13 (UMST implies uniform convexity and uniform smoothness). Both halves of Corollary 2.13 are proved internally in pure-kernel Lean 4 (`Problem15.umstImpliesUniformlyConvex_pure` and...
+- **F. Cabello Sánchez, V. Ferenczi, and B. Randrianantoanina**, *"On Mazur rotations problem and its multidimensional versions"* (`https://doi.org/10.1007/s40863-021-00234-3`) — Background source posing Problem 1.5 (§1.6): whether every microtransitive Banach space is isometric to a Hilbert space.
+
 ## Provenance and Review Status
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof. Standalone package preflight and local comparator checks pass; submission to the Palomar registry is pending.
