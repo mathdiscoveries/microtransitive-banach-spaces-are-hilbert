@@ -8,29 +8,29 @@
       "source_lines": 291,
       "reader_sha256": "6cc5aaca1b539580ddd259595b69265a3275bb73bda2c7bdfbc1021535cb9771",
       "reader_lines": 290,
-      "summary": "1 internal workflow field removed"
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "MicrotransitiveBanachSpacesAreHilbert/fidelity.json",
       "source_sha256": "c76852a8c94d41d0da6c24349e2feac0fd6c4fd5d65dd09bb7e43c3fae3264d2",
       "source_lines": 354,
-      "reader_sha256": "87e2694b12231392b16d9270de4734950001f2fb2345107f3030cd9809e4f537",
-      "reader_lines": 250,
-      "summary": "11 excluded-module rows removed; 12 internal workflow fields removed; 1 shipped source digest/count field recomputed"
+      "reader_sha256": "d8bf8ddf22b1919fc3da30782fdba4db6eef0000f10483a28aac6cfc1e3ea181",
+      "reader_lines": 244,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "MicrotransitiveBanachSpacesAreHilbert/receipt.json",
       "source_sha256": "ca23fc3de2ac8cdbf72e6f517bdbb09b3a0048c2aa42844237cc172092c99ba8",
       "source_lines": 12205,
-      "reader_sha256": "3ce4ac5cbefb9d81e5ac89997828db13eea32fd67fb4f5a8ab3a9e8b67313ba7",
-      "reader_lines": 10958,
-      "summary": "24 internal workflow fields removed; 2 shipped source digest/count fields recomputed"
+      "reader_sha256": "d3bd99ce3ca27cdcfeaa15f5043194ff7b9ee077c3ce474d4cfab2bc60c0d411",
+      "reader_lines": 10957,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "00009b1dea56a9087a2f5e42df42589d0cd4c5898eb83bebfcdccce546348931",
+      "source_sha256": "135969c9e4edfd3db46e46e8af6ed0572d36d33cfc77e9e69f2fb1871efbe11f",
       "source_lines": 24,
-      "reader_sha256": "cf8a968bf80d2648e7591b21d680e7a2e9bcc921dbcc624c63e36abb5f983f3f",
+      "reader_sha256": "dd03f6436f8538fab0ee110645e0b3c28cb682f1d717f2895d8bc68d5e4dd644",
       "reader_lines": 26,
       "summary": "reader checksum note added"
     }

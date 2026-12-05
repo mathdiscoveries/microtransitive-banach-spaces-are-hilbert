@@ -2,12 +2,6 @@
   "schema_version": 2,
   "target": "MicrotransitiveBanachSpacesAreHilbert",
   "sources_sha256": "81bafbd7ba19d136f22ff2cb50a5083ba41d14e70a3db2e6d3346a6b5c1aa3f0",
-  "auditors": [
-    {
-      "verdict": "PASS",
-      "blocking_reds": 0
-    }
-  ],
   "external_hypotheses": [
     {
       "name": "MicrotransitiveBanachSpacesAreHilbert.UMSTImpliesUniformlyConvex",
