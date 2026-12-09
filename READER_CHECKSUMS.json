@@ -1,7 +1,16 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
+    {
+      "path": "Challenge.lean",
+      "source_sha256": "a61a41fbedfb9dd8576e45d4cd6f34c8deec82c379607991f00785f071fbce15",
+      "source_lines": 328,
+      "reader_sha256": "a61a41fbedfb9dd8576e45d4cd6f34c8deec82c379607991f00785f071fbce15",
+      "reader_lines": 328,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "c653688fa7c006abff91c55e38a7e83fa0c9d0b5a6336205e731e62a54973755"
+    },
     {
       "path": "MicrotransitiveBanachSpacesAreHilbert/fidelity-packet.json",
       "source_sha256": "a00e15207df2e0306554d2115476a3acb28908a52ae3b3ef6bdf9dfacfa91adb",
@@ -12,26 +21,26 @@
     },
     {
       "path": "MicrotransitiveBanachSpacesAreHilbert/fidelity.json",
-      "source_sha256": "c76852a8c94d41d0da6c24349e2feac0fd6c4fd5d65dd09bb7e43c3fae3264d2",
-      "source_lines": 354,
+      "source_sha256": "62f11db4553529a60acc6a53948df87e0f821df8ad955a2115578b2c8353dade",
+      "source_lines": 364,
       "reader_sha256": "d8bf8ddf22b1919fc3da30782fdba4db6eef0000f10483a28aac6cfc1e3ea181",
       "reader_lines": 244,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "MicrotransitiveBanachSpacesAreHilbert/receipt.json",
-      "source_sha256": "ca23fc3de2ac8cdbf72e6f517bdbb09b3a0048c2aa42844237cc172092c99ba8",
-      "source_lines": 12205,
-      "reader_sha256": "d3bd99ce3ca27cdcfeaa15f5043194ff7b9ee077c3ce474d4cfab2bc60c0d411",
-      "reader_lines": 10957,
+      "source_sha256": "1f0c8e9e288cf48d2e154738246edb2eb61db7875e02180c4ae3469571bdf027",
+      "source_lines": 12196,
+      "reader_sha256": "0be45fc3794c1b7a51e499b63b9c0437fa35035a08af1982af03b4f8676879e4",
+      "reader_lines": 10955,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "135969c9e4edfd3db46e46e8af6ed0572d36d33cfc77e9e69f2fb1871efbe11f",
-      "source_lines": 24,
-      "reader_sha256": "dd03f6436f8538fab0ee110645e0b3c28cb682f1d717f2895d8bc68d5e4dd644",
-      "reader_lines": 26,
+      "source_sha256": "735b65e216156adadbd73bd31d37ffa0ff4f26caf074a1b69607931e3f19384f",
+      "source_lines": 28,
+      "reader_sha256": "77a69dc88d8373102a875ff876f115b184808c992d6528d12bfa12be06eb3e83",
+      "reader_lines": 30,
       "summary": "reader checksum note added"
     }
   ]

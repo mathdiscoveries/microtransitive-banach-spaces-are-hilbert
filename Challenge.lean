@@ -260,7 +260,7 @@ end HeadlineDefsMirror
 
 section HeadlineClaims
 
-/-- **Theorem 1 (Master Density Rigidity — Part I, zero external citations).** -/
+/-- **Paper Theorem 3 (legacy package label Theorem 1; Master Density Rigidity — Part I, zero external citations).** -/
 theorem p15_theorem1
     {W : Type u} [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W]
     [UniformConvexSpace W] (hUS : IsUniformlySmooth W)
@@ -275,7 +275,7 @@ theorem p15_theorem1
     orbitClosure g x₀ = {v : W | f₀ v = 0} := by
   sorry
 
-/-- **Theorem 2 (Equivalence of Microtransitivity and Lipschitz-Transitivity, Dual LT, Hilbert
+/-- **Paper Theorem 4 (legacy package label Theorem 2; Microtransitivity to `Λ'`-LT, Dual LT, Hilbert
 Isomorphism, `C^ω` Norm, and Bi-Lipschitz Duality — Part I, zero external citations).** -/
 theorem p15_theorem2
     {𝕜 : Type} [RCLike 𝕜]
@@ -293,8 +293,8 @@ theorem p15_theorem2
     (∃ Λstar : ℝ, 1 ≤ Λstar ∧ IsLipschitzTransitiveOver 𝕜 (StrongDual 𝕜 Y) Λstar) := by
   sorry
 
-/-- **Theorem 3 (Isometric Rigidity of Infinite-Dimensional `Λ`-Lipschitz-Transitive Banach
-Spaces — Part II, zero external citations).** -/
+/-- **Paper Theorem 5 (legacy package label Theorem 3; Isometric Rigidity of Infinite-Dimensional
+`Λ`-Lipschitz-Transitive Banach Spaces — Part II, zero external citations).** -/
 theorem p15_theorem3
     {𝕜 : Type} [RCLike 𝕜]
     {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedSpace 𝕜 X]
@@ -304,7 +304,7 @@ theorem p15_theorem3
     IsIsometricToHilbert 𝕜 X := by
   sorry
 
-/-- **Main Theorem (Complete Solution of Problem 1.5, zero external citations).** Every real or
+/-- **Paper Theorem 1 / Main Theorem (Complete Solution of Problem 1.5, zero external citations).** Every real or
 complex microtransitive Banach space `Y` (finite- or infinite-dimensional) is isometric to a
 `𝕜`-Hilbert space. -/
 theorem p15_main_theorem
@@ -315,7 +315,7 @@ theorem p15_main_theorem
     IsIsometricToHilbert 𝕜 Y := by
   sorry
 
-/-- **Direct Bridge to Baseline `Defs.lean` (zero external citations).** Resolves
+/-- **Paper Corollary 2 / Direct Bridge to Baseline `Defs.lean` (zero external citations).** Resolves
 `MicrotransitiveBanachSpacesAreHilbert.Problem_1_5.{u}` unconditionally. -/
 theorem p15_solves_problem_1_5 :
     MicrotransitiveBanachSpacesAreHilbert.Problem_1_5.{u} := by

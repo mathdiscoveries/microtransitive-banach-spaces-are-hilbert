@@ -8,12 +8,13 @@ project:
     Hilbert space, solving Problem 1.5 of Cabello Sánchez, Ferenczi, and
     Randrianantoanina (arXiv:2012.08344v2) and Question 4 of Cabello Sánchez
     (arXiv:2109.01906) over both ℝ and ℂ. The proof first establishes
-    infinitesimal density rigidity (Theorem 1) and deduces Lipschitz
-    transitivity, Hilbert-space isomorphism, off-zero real-analyticity of the
-    norm, bi-Lipschitz duality, and dual Lipschitz transitivity (Theorem 2),
-    then proves isometric rigidity for every infinite-dimensional
-    Λ-Lipschitz-transitive space (Theorem 3), yielding isometric Hilbert
-    rigidity in all dimensions (Main Theorem and Problem_1_5). All 13 compared
+    infinitesimal density rigidity (Paper Theorem 3, p15_theorem1) and deduces
+    Lipschitz transitivity, Hilbert-space isomorphism, off-zero real-analyticity
+    of the norm, bi-Lipschitz duality, and dual Lipschitz transitivity (Paper
+    Theorem 4, p15_theorem2), then proves isometric rigidity for every
+    infinite-dimensional Λ-Lipschitz-transitive space (Paper Theorem 5,
+    p15_theorem3), yielding isometric Hilbert rigidity in all dimensions (Paper
+    Theorem 1 / Main Theorem and Corollary 2 / Problem_1_5). All 13 compared
     theorems and all 17 supporting classical theorems are proved in Lean 4 +
     Mathlib (zero sorry, zero native_decide, standard axioms only); 10 of 13
     compared theorems carry zero external hypotheses, while 3 legacy baseline
@@ -40,7 +41,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.24846735"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/microtransitive-banach-spaces-are-hilbert."
+    note: "The companion paper (https://mathdiscoveries.org/results/microtransitive-banach-spaces-are-hilbert). It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Wheeling around Mazur rotations problem"
     authors:
       - "F. Cabello Sánchez"
@@ -49,7 +50,7 @@ sources:
     location: "Trans. Amer. Math. Soc. 376 (2023), no. 3, 2213-2235; arXiv:2109.01906"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source posing Question 4 and supplying Λ-Lipschitz transitivity definitions (Definition 2.1, Theorem 2.2, Lemma 2.3, Theorem 2.4, Corollary 2.8, §4, p. 23, Question 4). Theorem 2.4 (off-zero norm analyticity) is proved internally in pure-kernel Lean 4 (`Problem15.ltNormAnalytic_pure`)."
+    note: "Background source posing Question 4 (§4, p. 23), introducing Λ-Lipschitz transitivity (Definition 2.1), proving off-zero norm real-analyticity (Theorem 2.4; proved internally here in pure-kernel Lean 4 via `Problem15.ltNormAnalytic_pure`), and establishing Hilbert-space isomorphism for Λ-Lipschitz-transitive Banach spaces with Λ < 3 (Corollary 2.8, and isometry for Λ = 1). In this package, `spec_corollaryC` / `spec_corollaryC_unconditional` extend that Hilbert-space isomorphism antecedent to all Λ >= 1, `Problem15.p15_theorem2` proves the new implication from microtransitivity to Λ'-Lipschitz transitivity, and `Problem15.p15_theorem3` / `Problem15.p15_main_theorem` / `Problem15.p15_solves_problem_1_5` upgrade isomorphism to full isometric Hilbert rigidity."
   - title: "On Banach spaces whose group of isometries acts micro-transitively on the unit sphere"
     authors:
       - "F. Cabello Sánchez"
@@ -89,14 +90,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and local comparator tooling; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel and local comparator tooling (independent mechanical verification takes place through the Palomar submission pipeline)."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and local comparator tooling performed local mechanical proof checking (independent mechanical verification takes place through the Palomar submission pipeline). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None."
@@ -105,34 +106,34 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked via MicrotransitiveBanachSpacesAreHilbert/Verify.lean and MicrotransitiveBanachSpacesAreHilbert/Problem15/Verify.lean (zero sorry, zero native_decide, standard axioms only). An automated statement-fidelity assessment recorded in MicrotransitiveBanachSpacesAreHilbert/fidelity.json documents the 13 formal Lean theorem statements mapped against their informal mathematical statements, together with non-vacuity witness references and domain/quantifier signoffs (verdict PASS, 0 blocking issues). No human mathematician has yet refereed the proof."
+  notes: "Checked via MicrotransitiveBanachSpacesAreHilbert/Verify.lean and MicrotransitiveBanachSpacesAreHilbert/Problem15/Verify.lean (zero sorry, zero native_decide, standard axioms only). An automated statement-fidelity assessment mapped the 13 formal Lean theorem statements against their informal mathematical statements; the pinned MicrotransitiveBanachSpacesAreHilbert/fidelity.json records the claim-mapping ledger, non-vacuity witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "MicrotransitiveBanachSpacesAreHilbert"
   theorems:
     - name: "spec_x1"
-      informal: "**X1 (telescoping bound).** `X` smooth and uniformly convex, `x` unit, `‖T‖ ≤ 1`, `y = T x` unit, `y ≠ x`, `ε = ‖T - I‖ ∈ (0, 1]`: `2 ε δ_X(‖y - x‖ / (4ε)) ≤ ‖J y - J x‖`."
+      informal: "**Paper Lemma 6 / Lemma X1 (telescoping bound).** `X` smooth and uniformly convex, `x` unit, `‖T‖ ≤ 1`, `y = T x` unit, `y ≠ x`, `ε = ‖T - I‖ ∈ (0, 1]`: `2 ε δ_X(‖y - x‖ / (4ε)) ≤ ‖J y - J x‖`."
     - name: "spec_lemmaD"
-      informal: "**Lemma D (discrete orbit).** `X` smooth, `x` unit, `T` a surjective isometry with `‖T - I‖ ≤ ε`, `t = ‖T x - x‖`; for every `n ≥ 1` with `n t - n (n - 1) ε t / 2 ∈ (0, 2]`: `2 δ_X(n t - n (n - 1) ε t / 2) ≤ n ‖J (T x) - J x‖`."
+      informal: "**Paper Lemma 7 / Lemma D (discrete orbit).** `X` smooth, `x` unit, `T` a surjective isometry with `‖T - I‖ ≤ ε`, `t = ‖T x - x‖`; for every `n ≥ 1` with `n t - n (n - 1) ε t / 2 ∈ (0, 2]`: `2 δ_X(n t - n (n - 1) ε t / 2) ≤ n ‖J (T x) - J x‖`."
     - name: "spec_theoremA"
-      informal: "**Theorem A (legacy baseline signature).** A nonzero `Λ`-Lipschitz-transitive real Banach space (`Λ ≥ 1`) is smooth, `c = δ_X(1 / (4Λ)) > 0`, and for unit `x, y` and their norming functionals `f`, `g`: `c ‖x - y‖ ≤ ‖f - g‖ ≤ Λ ‖x - y‖`, parameterized by `UMSTImpliesUniformlyConvex` for backwards compatibility."
+      informal: "**Paper Corollary 15 / Legacy Theorem A signature.** A nonzero `Λ`-Lipschitz-transitive real Banach space (`Λ ≥ 1`) is smooth, `c = δ_X(1 / (4Λ)) > 0`, and for unit `x, y` and their norming functionals `f`, `g`: `c ‖x - y‖ ≤ ‖f - g‖ ≤ Λ ‖x - y‖`, parameterized by `UMSTImpliesUniformlyConvex` for backwards compatibility."
     - name: "spec_corollaryB"
-      informal: "**Corollary B (legacy baseline signature).** The dual of a nonzero `Λ`-Lipschitz-transitive real Banach space (`Λ ≥ 1`) is `(Λ / c)`-Lipschitz transitive, `c = δ_X(1 / (4Λ))`, parameterized by `UMSTImpliesUniformlyConvex` for backwards compatibility."
+      informal: "**Paper Corollary 16 / Legacy Corollary B signature.** The dual of a nonzero `Λ`-Lipschitz-transitive real Banach space (`Λ ≥ 1`) is `(Λ / c)`-Lipschitz transitive, `c = δ_X(1 / (4Λ))`, parameterized by `UMSTImpliesUniformlyConvex` for backwards compatibility."
     - name: "spec_corollaryC"
-      informal: "**Corollary C (legacy baseline signature).** Every `Λ`-Lipschitz-transitive real Banach space (`Λ ≥ 1`) is linearly homeomorphic to a real Hilbert space, parameterized by `UMSTImpliesUniformlyConvex` for backwards compatibility."
+      informal: "**Paper Corollary 17 / Legacy Corollary C signature.** Every `Λ`-Lipschitz-transitive real Banach space (`Λ ≥ 1`) is linearly homeomorphic to a real Hilbert space (extending Cabello Sánchez `arXiv:2109.01906` Cor. 2.8 from `Λ < 3` to all `Λ ≥ 1`; distinct from the stronger isometric rigidity proved in `p15_theorem3`/`p15_main_theorem`), parameterized by `UMSTImpliesUniformlyConvex` for backwards compatibility."
     - name: "spec_theoremA_unconditional"
-      informal: "**Theorem A (unconditional, zero external citations).** Discharges `UMSTImpliesUniformlyConvex` via `Problem15.umstImpliesUniformlyConvex_pure`."
+      informal: "**Paper Theorem 8 / Theorem A (unconditional, zero external citations).** Discharges `UMSTImpliesUniformlyConvex` via `Problem15.umstImpliesUniformlyConvex_pure`."
     - name: "spec_corollaryB_unconditional"
-      informal: "**Corollary B (unconditional, zero external citations).** Discharges `UMSTImpliesUniformlyConvex` via `Problem15.umstImpliesUniformlyConvex_pure`."
+      informal: "**Paper Corollary 9 / Corollary B (unconditional, zero external citations).** Discharges `UMSTImpliesUniformlyConvex` via `Problem15.umstImpliesUniformlyConvex_pure`."
     - name: "spec_corollaryC_unconditional"
-      informal: "**Corollary C (unconditional, zero external citations).** Discharges `UMSTImpliesUniformlyConvex` via `Problem15.umstImpliesUniformlyConvex_pure`."
-    - name: "p15_theorem1"
-      informal: "**Problem 1.5 Theorem 1 (`Problem15.p15_theorem1`, Master Density Rigidity, zero external citations).** On a uniformly convex, uniformly smooth real Banach space `W` (`dim W ≥ 2`), if a microtransitive isometry subgroup `G` normalizes a norm-closed skew-Hermitian Lie subalgebra `g` with nontrivial isotropy at unit `x₀`, then `orbitClosure g x₀ = ker f₀`."
-    - name: "p15_theorem2"
-      informal: "**Problem 1.5 Theorem 2 (`Problem15.p15_theorem2`, zero external citations).** Every real or complex microtransitive Banach space `Y` is `Λ'`-Lipschitz-transitive (`Λ' ≥ 1`), linearly isomorphic to a `𝕜`-Hilbert space, has real-analytic norm away from `0`, has a bi-Lipschitz unique duality map on the unit sphere, and has a `Λ*`-Lipschitz-transitive strong dual."
-    - name: "p15_theorem3"
-      informal: "**Problem 1.5 Theorem 3 (`Problem15.p15_theorem3`, Isometric Rigidity, zero external citations).** Every infinite-dimensional real or complex `Λ`-Lipschitz-transitive Banach space (`Λ > 0`) is isometric to a `𝕜`-Hilbert space."
-    - name: "p15_main_theorem"
-      informal: "**Problem 1.5 Main Theorem (`Problem15.p15_main_theorem`, zero external citations).** Every real or complex microtransitive Banach space `Y` (finite- or infinite-dimensional) is isometric to a `𝕜`-Hilbert space."
-    - name: "p15_solves_problem_1_5"
-      informal: "**Direct Bridge to `Problem_1_5` (`Problem15.p15_solves_problem_1_5`, zero external citations).** Proves `MicrotransitiveBanachSpacesAreHilbert.Problem_1_5.{u}` unconditionally: every real microtransitive Banach space satisfies `InnerProductSpaceable`."
+      informal: "**Paper Corollary 10 / Corollary C (unconditional, zero external citations).** Discharges `UMSTImpliesUniformlyConvex` via `Problem15.umstImpliesUniformlyConvex_pure` to prove Hilbert-space isomorphism for all `Λ ≥ 1` (removing the `Λ < 3` threshold of Cabello Sánchez `arXiv:2109.01906` Cor. 2.8; distinct from the stronger isometric rigidity in `p15_theorem3`/`p15_main_theorem`)."
+    - name: "Problem15.p15_theorem1"
+      informal: "**Paper Theorem 3 (`Problem15.p15_theorem1`, Master Density Rigidity, zero external citations).** On a uniformly convex, uniformly smooth real Banach space `W` (`dim W ≥ 2`), if a microtransitive isometry subgroup `G` normalizes a norm-closed skew-Hermitian Lie subalgebra `g` with nontrivial isotropy at unit `x₀`, then `orbitClosure g x₀ = ker f₀`."
+    - name: "Problem15.p15_theorem2"
+      informal: "**Paper Theorem 4 (`Problem15.p15_theorem2`, Microtransitivity to `Λ'`-LT, zero external citations).** Every real or complex microtransitive Banach space `Y` is `Λ'`-Lipschitz-transitive (`Λ' ≥ 1`), linearly isomorphic to a `𝕜`-Hilbert space, has real-analytic norm away from `0`, has a bi-Lipschitz unique duality map on the unit sphere, and has a `Λ*`-Lipschitz-transitive strong dual."
+    - name: "Problem15.p15_theorem3"
+      informal: "**Paper Theorem 5 (`Problem15.p15_theorem3`, Isometric Rigidity, zero external citations).** Every infinite-dimensional real or complex `Λ`-Lipschitz-transitive Banach space (`Λ > 0`) is isometric to a `𝕜`-Hilbert space."
+    - name: "Problem15.p15_main_theorem"
+      informal: "**Paper Theorem 1 / Main Theorem (`Problem15.p15_main_theorem`, zero external citations).** Every real or complex microtransitive Banach space `Y` (finite- or infinite-dimensional) is isometric to a `𝕜`-Hilbert space."
+    - name: "Problem15.p15_solves_problem_1_5"
+      informal: "**Paper Corollary 2 / Direct Bridge to `Problem_1_5` (`Problem15.p15_solves_problem_1_5`, zero external citations).** Proves `MicrotransitiveBanachSpacesAreHilbert.Problem_1_5.{u}` unconditionally: every real microtransitive Banach space satisfies `InnerProductSpaceable`."
