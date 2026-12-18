@@ -92,7 +92,7 @@ public import MicrotransitiveBanachSpacesAreHilbert.Transitivity
 public import MicrotransitiveBanachSpacesAreHilbert.UniformConvex
 public import MicrotransitiveBanachSpacesAreHilbert.WOTCompact
 
-/-! Axiom footprint of every public theorem of `MicrotransitiveBanachSpacesAreHilbert` (including `Problem15` and `Sanity`). -/
+/-! Axiom footprint of each explicitly listed public theorem of `MicrotransitiveBanachSpacesAreHilbert` (including `Problem15` and `Sanity`; the 24 public auxiliary sanity theorems in `Problem15/SanityHelpers.lean` are queried separately in `Problem15/Verify.lean`, and compiler-generated auxiliary theorems such as `*.eq_1` are not separately queried). -/
 
 #print axioms MicrotransitiveBanachSpacesAreHilbert.HasZeroNumericalRange.apply_nonzero
 #print axioms MicrotransitiveBanachSpacesAreHilbert.HilbertRenorm.ext

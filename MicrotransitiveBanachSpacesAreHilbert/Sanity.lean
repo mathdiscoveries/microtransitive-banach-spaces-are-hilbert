@@ -27,7 +27,7 @@ public import Mathlib.Analysis.Normed.Operator.Mul
   only on the three backwards-compatible baseline signatures).
 * Positive and negative tests for all 14 parameterized definitions in `Challenge.lean`
   (baseline and Problem 1.5 definitions via `Problem15.SanityP15` forwarders).
-* Non-vacuity witnesses (`∃ hypotheses, True`) for all 13 compared theorems in `Challenge.lean`:
+* Hypothesis-satisfiability witnesses (`∃ hypotheses, True`) for all 13 compared theorems in `Challenge.lean`:
   the 5 baseline theorems (`spec_x1`, `spec_lemmaD`, `spec_theoremA`, `spec_corollaryB`,
   `spec_corollaryC`), the 3 unconditional baseline companions (`spec_theoremA_unconditional`,
   `spec_corollaryB_unconditional`, `spec_corollaryC_unconditional`), and the 5 Problem 1.5
@@ -153,7 +153,7 @@ theorem sanity_not_modulus_sup_plane_pos : ¬ (0 < modulusOfConvexity (ℝ × �
 theorem sanity_citation_real : UMSTImpliesUniformlyConvex.{0} → UniformConvexSpace ℝ :=
   fun h => h ℝ isUMST_real
 
-/-! ### Non-vacuity witnesses (`∃ hypotheses, True`) for all five Spec theorems -/
+/-! ### Hypothesis-satisfiability witnesses (`∃ hypotheses, True`) for all five Spec theorems -/
 
 /-- `ℂ` (as a real Hilbert space), `x = 1`, `y = 3/5 + (4/5)i`, and multiplication by `y`
 satisfy every hypothesis of `spec_x1`. -/
@@ -298,7 +298,7 @@ theorem sanity_corollaryC_real :
         Nonempty (ℝ ≃L[ℝ] H) :=
   ⟨isLipschitzTransitive_real, corollaryC_of_uniformConvex le_rfl isLipschitzTransitive_real⟩
 
-/-! ### Unconditional Baseline Non-Vacuity Witnesses (0 External Citations) -/
+/-! ### Unconditional Baseline Hypothesis-Satisfiability Witnesses (0 External Citations) -/
 
 /-- `ℝ` with `Λ = 1` witnesses every hypothesis of `spec_theoremA_unconditional`. -/
 theorem spec_theoremA_unconditional_nonvacuous :
@@ -321,7 +321,7 @@ theorem spec_corollaryC_unconditional_nonvacuous :
       (_ : CompleteSpace E) (Λ : ℝ) (_ : 1 ≤ Λ) (_ : IsLipschitzTransitive E Λ), True :=
   spec_corollaryC_nonvacuous
 
-/-! ### Direct Top-Level Forwarders for Problem 1.5 Sanity & Non-Vacuity Witnesses -/
+/-! ### Direct Top-Level Forwarders for Problem 1.5 Sanity & Hypothesis-Satisfiability Witnesses -/
 
 section Problem15SanityForwarders
 

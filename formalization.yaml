@@ -85,6 +85,346 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Read in full (Internet Archive open-access scan; Anhang II, Satz 7*-10*, pp. 114-115). Classical historical source for spectral projections of bounded self-adjoint operators cited alongside Teschl (2014) in sources/problem15-citations.md (C12, proved internally in Problem15/SpectralProjection.lean)."
+  - title: "On groups of automorphisms of operator algebras"
+    authors:
+      - "W. Arveson"
+    id: "https://doi.org/10.1016/0022-1236(74)90034-2"
+    type: paper
+    location: "J. Funct. Anal. 15 (1974), 217-243"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Arveson spectral subspaces and spectral additivity (proved internally in pure-kernel Lean 4)."
+  - title: "Sur les groupes linéaires bornés (I)"
+    authors:
+      - "H. Auerbach"
+    id: "https://doi.org/10.4064/sm-4-1-113-127"
+    type: paper
+    location: "Studia Math. 4 (1933), 113-127"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Compact-group averaging and Euclidean rigidity of finite-dimensional transitive norms (proved internally in pure-kernel Lean 4)."
+  - title: "Über Abbildung von Mannigfaltigkeiten"
+    authors:
+      - "L. E. J. Brouwer"
+    id: "https://doi.org/10.1007/BF01456931"
+    type: paper
+    location: "Math. Ann. 71 (1911), 97-115"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Non-null-homotopy of the identity map on S^3 (proved internally in pure-kernel Lean 4)."
+  - title: "Dynamics of the semigroup of contractive automorphisms of Banach spaces"
+    authors:
+      - "F. Cabello Sánchez"
+      - "J. Cabello Sánchez"
+    id: "https://doi.org/10.1016/j.jmaa.2023.127233"
+    type: paper
+    location: "J. Math. Anal. Appl. 526 (2023), no. 2, 127233; arXiv:2209.04652"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Contractive automorphism semigroup dynamics and smooth planar non-Euclidean UMST norms."
+  - title: "On various types of density of numerical radius attaining operators"
+    authors:
+      - "S. Dantas"
+      - "S. K. Kim"
+      - "H. J. Lee"
+      - "M. Mazzitelli"
+    id: "https://doi.org/10.1080/03081087.2023.2176413"
+    type: paper
+    location: "Linear Multilinear Algebra 72 (2024), no. 8, 1221-1238; arXiv:2010.00280"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Numerical-radius Bishop-Phelps-Bollobás point property for microtransitive Banach spaces."
+  - title: "Envelopes in Banach spaces"
+    authors:
+      - "V. Ferenczi"
+      - "J. López-Abad"
+    id: "https://doi.org/10.1007/s43037-024-00346-w"
+    type: paper
+    location: "Banach J. Math. Anal. 18 (2024), no. 3, Paper No. 59; arXiv:2112.11795"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Separable Fraïssé Lipschitz-transitive spaces are isomorphic to Hilbert spaces (Prop. 4.12)."
+  - title: "Ultraproducts in Banach space theory"
+    authors:
+      - "S. Heinrich"
+    id: "https://doi.org/10.1515/crll.1980.313.72"
+    type: paper
+    location: "J. Reine Angew. Math. 313 (1980), 72-104"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Banach ultrapower duality for uniformly convex and uniformly smooth spaces (proved internally in pure-kernel Lean 4)."
+  - title: "Über die Abbildungen der dreidimensionalen Sphäre auf die Kugelfläche"
+    authors:
+      - "H. Hopf"
+    id: "https://doi.org/10.1007/BF01457962"
+    type: paper
+    location: "Math. Ann. 104 (1931), 637-665"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Non-null-homotopy of the Hopf map S^3 -> S^2 (proved internally in pure-kernel Lean 4)."
+  - title: "Means of iterated transformations in reflexive vector spaces"
+    authors:
+      - "E. R. Lorch"
+    id: "https://doi.org/10.1090/S0002-9904-1939-07122-X"
+    type: paper
+    location: "Bull. Amer. Math. Soc. 45 (1939), no. 12, 945-947"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Mean ergodic theorem for power-bounded operators on reflexive Banach spaces (proved internally in pure-kernel Lean 4)."
+  - title: "Die Vollständigkeit der primitiven Darstellungen einer geschlossenen kontinuierlichen Gruppe"
+    authors:
+      - "F. Peter"
+      - "H. Weyl"
+    id: "https://doi.org/10.1007/BF01447892"
+    type: paper
+    location: "Math. Ann. 97 (1927), 737-755"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Isotypic decomposition of compact-group and su(2) representations (proved internally in pure-kernel Lean 4)."
+  - title: "Functional Hilbertian sums"
+    authors:
+      - "H. P. Rosenthal"
+    id: "https://doi.org/10.2140/pjm.1986.124.417"
+    type: paper
+    location: "Pacific J. Math. 124 (1986), no. 2, 417-467"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Skew-Hermitian Lie-algebra characterizations of Hilbertian structure."
+  - title: "Mathematical Methods in Quantum Mechanics"
+    authors:
+      - "G. Teschl"
+    id: "https://doi.org/10.1090/gsm/157"
+    type: paper
+    location: "2nd ed., Grad. Stud. Math. 157, Amer. Math. Soc. (2014)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Spectral projections of bounded self-adjoint operators (proved internally in pure-kernel Lean 4)."
+  - title: "Orthonormal systems in Banach spaces and their applications"
+    authors:
+      - "N. J. Kalton"
+      - "G. V. Wood"
+    id: "https://doi.org/10.1017/S0305004100052506"
+    type: paper
+    location: "Math. Proc. Cambridge Philos. Soc. 79 (1976), 493-510"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "The Lie algebra of a Banach space"
+    authors:
+      - "H. P. Rosenthal"
+    id: "https://doi.org/10.1007/BFb0074702"
+    type: paper
+    location: "Lecture Notes in Math. 1166 (1985), 129-157"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "A note on Banach-Mazur problem"
+    authors:
+      - "B. Randrianantoanina"
+    id: "https://arxiv.org/abs/math/0110202"
+    type: paper
+    location: "arXiv:math/0110202 (2001); Glasgow Math. J. 44 (2002)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "On Asymptotic Transitivity in Banach Spaces"
+    authors:
+      - "J. Talponen"
+    id: "https://arxiv.org/abs/math/0610547"
+    type: paper
+    location: "arXiv:math/0610547 (2006)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "Convex-transitive characterizations of Hilbert spaces"
+    authors:
+      - "J. Talponen"
+    id: "https://arxiv.org/abs/0705.2526"
+    type: paper
+    location: "arXiv:0705.2526 (2007)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "The group of isometries of a Banach space and duality"
+    authors:
+      - "M. Martín"
+    id: "https://arxiv.org/abs/0809.3644"
+    type: paper
+    location: "arXiv:0809.3644 (2008); J. Funct. Anal. 255 (2008)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "Directionally Euclidean Structures of Banach Spaces"
+    authors:
+      - "J. Talponen"
+    id: "https://arxiv.org/abs/1005.2737"
+    type: paper
+    location: "arXiv:1005.2737 (2010)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "On isometry groups and maximal symmetry"
+    authors:
+      - "V. Ferenczi"
+      - "C. Rosendal"
+    id: "https://arxiv.org/abs/1106.5020"
+    type: paper
+    location: "arXiv:1106.5020 (2011); Duke Math. J. 162 (2013)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "Displaying Polish groups on separable Banach spaces"
+    authors:
+      - "V. Ferenczi"
+      - "C. Rosendal"
+    id: "https://arxiv.org/abs/1110.2970"
+    type: paper
+    location: "arXiv:1110.2970 (2011); Extracta Math. 26 (2011)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "On an isomorphic Banach-Mazur rotation problem and maximal norms in Banach spaces"
+    authors:
+      - "S. J. Dilworth"
+      - "B. Randrianantoanina"
+    id: "https://arxiv.org/abs/1310.7139"
+    type: paper
+    location: "arXiv:1310.7139 (2013); J. Funct. Anal. 268 (2015)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "Non-unitarisable representations and maximal symmetry"
+    authors:
+      - "V. Ferenczi"
+      - "C. Rosendal"
+    id: "https://arxiv.org/abs/1409.0141"
+    type: paper
+    location: "arXiv:1409.0141 (2014); J. Inst. Math. Jussieu 16 (2017)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "Banach spaces with a large semigroup of contractive automorphisms"
+    authors:
+      - "J. Becerra Guerrero"
+      - "A. Rodríguez-Palacios"
+    id: "https://doi.org/10.1016/j.jmaa.2019.02.061"
+    type: paper
+    location: "J. Math. Anal. Appl. 475 (2019), 642-667"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "The Bishop-Phelps-Bollobás property on the space of c_0-sum"
+    authors:
+      - "G. Choi"
+      - "S. K. Kim"
+    id: "https://doi.org/10.1007/s00009-022-02007-4"
+    type: paper
+    location: "Mediterr. J. Math. 19 (2022)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "Almost Fraïssé Banach spaces"
+    authors:
+      - "V. Ferenczi"
+      - "M. A. Rincón-Villamizar"
+    id: "https://doi.org/10.1007/s11856-025-2800-8"
+    type: paper
+    location: "Israel J. Math. (2025/2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "A remark on characterizing inner product spaces via strong three-point homogeneity"
+    authors:
+      - "S. S. Damase"
+      - "A. Khare"
+    id: "https://doi.org/10.4153/S0008439525101379"
+    type: paper
+    location: "Canad. Math. Bull. (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "A group action approach to the Daugavet property"
+    authors:
+      - "S. Dantas"
+      - "H. del Río"
+      - "T. Raunig"
+    id: "https://arxiv.org/abs/2606.20429"
+    type: paper
+    location: "arXiv:2606.20429 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "A solution to Banach's isometric conjecture"
+    authors:
+      - "X. Lu"
+      - "K. Yang"
+    id: "https://arxiv.org/abs/2608.13536"
+    type: paper
+    location: "arXiv:2608.13536 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "Banach's Isometric Conjecture over the Complex Field"
+    authors:
+      - "A. Acuaviva"
+      - "T. Kania"
+    id: "https://arxiv.org/abs/2608.18257"
+    type: paper
+    location: "arXiv:2608.18257 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "OpenFrontiers: A Collection of Open Research Problems and a Benchmark for Scientific Rediscovery"
+    authors:
+      - "J. Yao"
+      - "R. Wang"
+      - "T. Zhang"
+    id: "https://arxiv.org/abs/2610.37739"
+    type: paper
+    location: "arXiv:2610.37739 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "A martingale proof of simultaneous convex and smooth renorming"
+    authors:
+      - "Z. Fang"
+      - "T. Hu"
+      - "M. Bao"
+      - "Q. Liu"
+    id: "https://arxiv.org/abs/2611.30792"
+    type: paper
+    location: "arXiv:2611.30792 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background literature checked during prior-work search."
+  - title: "Invariant means in semigroups and their applications"
+    authors:
+      - "J. Dixmier"
+    id: "https://zbmath.org/?q=an:0037.15501"
+    type: paper
+    location: "Acta Sci. Math. (Szeged) 12 (1950), Pars A, 213-227 (French original: Les moyennes invariantes dans les semi-groupes et leurs applications; Thm. 6 p. 221)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Unitarization of bounded representations of abelian groups, proved internally in pure-kernel Lean 4."
+  - title: "An elementary introduction to modern convex geometry"
+    authors:
+      - "K. Ball"
+    id: "https://zbmath.org/?q=an:0901.52002"
+    type: paper
+    location: "Flavors of Geometry, MSRI Publ. 31 (1997), 1-58"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "John ellipsoid contact-point decomposition (Thm. 3.1, pp. 13-14), proved internally in pure-kernel Lean 4."
+  - title: "Transitivity of the norm on Banach spaces"
+    authors:
+      - "J. Becerra Guerrero"
+      - "A. Rodríguez-Palacios"
+    id: "https://zbmath.org/?q=an:1006.46007"
+    type: paper
+    location: "Extracta Math. 17 (2002), no. 1, 1-58"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Survey of Mazur's rotations problem and transitivity of the norm on Banach spaces."
 
 related_formalizations: []
 
@@ -146,4 +486,4 @@ alignment:
     - name: "Problem15.p15_solves_problem_1_5"
       informal: "**Paper Corollary 2 / Direct Bridge to `Problem_1_5` (`Problem15.p15_solves_problem_1_5`, zero external citations).** Proves `MicrotransitiveBanachSpacesAreHilbert.Problem_1_5.{u}` unconditionally: every real microtransitive Banach space satisfies `InnerProductSpaceable`."
 
-acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to F. Cabello Sánchez and cited authors in sources."
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to F. Cabello Sánchez and all cited authors in sources."
