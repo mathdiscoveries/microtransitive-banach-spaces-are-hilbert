@@ -46,6 +46,178 @@
       ]
     },
     {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/HeadlineDefs.lean",
+      "source_sha256": "9505940e2dc6ebbd4a751049758616e51e60e14338b4e7a98d67a832bfc3d1bf",
+      "source_lines": 705,
+      "reader_sha256": "9505940e2dc6ebbd4a751049758616e51e60e14338b4e7a98d67a832bfc3d1bf",
+      "reader_lines": 705,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "52a947267676dc910d10ed27817dcb03d0fc30accdbe2eb90b993258d4bb4648",
+      "dossier_code_sha256": "247074abc5cc3321c49e6126d1873ab4384c79b373e05db185415da2bc82198d",
+      "dossier_doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          368,
+          false,
+          "mod_doc"
+        ],
+        [
+          369,
+          false,
+          "decl_doc"
+        ],
+        [
+          373,
+          false,
+          "decl_doc"
+        ],
+        [
+          379,
+          false,
+          "decl_doc"
+        ],
+        [
+          381,
+          false,
+          "decl_doc"
+        ],
+        [
+          383,
+          false,
+          "decl_doc"
+        ],
+        [
+          388,
+          false,
+          "decl_doc"
+        ],
+        [
+          419,
+          false,
+          "mod_doc"
+        ],
+        [
+          420,
+          false,
+          "decl_doc"
+        ],
+        [
+          426,
+          false,
+          "decl_doc"
+        ],
+        [
+          430,
+          false,
+          "decl_doc"
+        ],
+        [
+          433,
+          false,
+          "decl_doc"
+        ],
+        [
+          438,
+          false,
+          "decl_doc"
+        ],
+        [
+          442,
+          false,
+          "decl_doc"
+        ],
+        [
+          447,
+          false,
+          "decl_doc"
+        ],
+        [
+          457,
+          false,
+          "decl_doc"
+        ],
+        [
+          468,
+          false,
+          "decl_doc"
+        ],
+        [
+          473,
+          false,
+          "decl_doc"
+        ],
+        [
+          478,
+          false,
+          "decl_doc"
+        ],
+        [
+          484,
+          false,
+          "decl_doc"
+        ],
+        [
+          497,
+          false,
+          "decl_doc"
+        ],
+        [
+          506,
+          false,
+          "decl_doc"
+        ],
+        [
+          511,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "MicrotransitiveBanachSpacesAreHilbert/Statements.lean",
       "source_sha256": "c562209ea7221668d5a6174cf4417cf36ebf059fb32985d74b05330e0a02cba7",
       "source_lines": 116,
@@ -180,15 +352,15 @@
       "path": "MicrotransitiveBanachSpacesAreHilbert/fidelity.json",
       "source_sha256": "62f11db4553529a60acc6a53948df87e0f821df8ad955a2115578b2c8353dade",
       "source_lines": 364,
-      "reader_sha256": "87cb66fc53853346ea8c21d0e6c90326b653a6c0f1646ea03a6f5c9ea5b0da43",
+      "reader_sha256": "89d88ecfbd36f693beb636c46921a8a1571e9b34ccb4b2b05a86ba7d83694fd9",
       "reader_lines": 244,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "MicrotransitiveBanachSpacesAreHilbert/receipt.json",
-      "source_sha256": "fd431fa098a9216e90e03efce1a1e9cbae156b63a4316ab0e8e498b8a12b2831",
+      "source_sha256": "eb7d8c05a4beb6913360fa32c93751543d4804277e4dcdae42b2ed9aa7aa91a1",
       "source_lines": 12397,
-      "reader_sha256": "8e4dd5dc54e31cc9427de0cf961e12068b159e471ad7d5492919b48321eb3ec0",
+      "reader_sha256": "658f374355c9019a9a9f612aa423e4f23b2bbf142b5c286a6e3be1ac119ca7dc",
       "reader_lines": 10956,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },

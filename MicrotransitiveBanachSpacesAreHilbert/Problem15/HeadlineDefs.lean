@@ -584,11 +584,13 @@ def AuerbachMazurFiniteDimMT : Prop :=
     IsIsometricToHilbert 𝕜 E
 
 /-- **C8b** (John 1948, *Studies and Essays Presented to R. Courant*, pp. 187–204; Ball 1997,
-*MSRI Publ.* **31**, Thm. 3.1, p. 13, symmetric maximal-volume inscribed ellipsoid form):
-Every compact centrally symmetric convex body `K ⊂ ℝ^d` with nonempty interior admits a linear
-automorphism `M ∈ GL(d, ℝ)` mapping its unique maximal-volume inscribed ellipsoid to `B₂^d`
-(`B₂^d ⊆ M(K)`), with unit contact points `u₁, ..., u_N ∈ ∂(M(K)) ∩ S^{d-1}` and weights
-`c₁, ..., c_N > 0` satisfying `∑ cᵢ uᵢ = 0` and `∑ cᵢ ⟨uᵢ, x⟩ uᵢ = x`. -/
+*MSRI Publ.* **31**, Thm. 3.1, p. 13, origin-symmetric contact-point form):
+Every compact origin-symmetric (`∀ x ∈ K, -x ∈ K`) convex body `K ⊂ ℝ^d` with nonempty interior
+admits a linear automorphism `M ∈ GL(d, ℝ)` satisfying `B₂^d ⊆ M(K)` together with unit contact
+points `u₁, ..., u_N ∈ ∂(M(K)) ∩ S^{d-1}` and weights `c₁, ..., c_N > 0` satisfying
+`∑ cᵢ uᵢ = 0` and `∑ cᵢ ⟨uᵢ, x⟩ uᵢ = x` (the exported interface records this linear
+normalization and contact-point decomposition without asserting uniqueness of the maximal-volume
+inscribed ellipsoid). -/
 def JohnEllipsoidContact : Prop :=
   ∀ (d : ℕ) (K : Set (EuclideanSpace ℝ (Fin d))),
     IsCompact K → Convex ℝ K → (∀ x ∈ K, -x ∈ K) → (interior K).Nonempty →
