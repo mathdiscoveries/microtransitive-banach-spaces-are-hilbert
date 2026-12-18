@@ -93,7 +93,7 @@ sources:
     location: "J. Funct. Anal. 15 (1974), 217-243"
     relationship: background
     author_endorsement: not-contacted
-    note: "Arveson spectral subspaces and spectral additivity (proved internally in pure-kernel Lean 4)."
+    note: "Background source for general Arveson spectral subspaces and spectral additivity; ArvesonSpectralSubspaceAdditivity proves the supporting spectral-block vanishing result for bounded self-adjoint dynamics on complex Hilbert spaces in pure-kernel Lean 4."
   - title: "Sur les groupes linéaires bornés (I)"
     authors:
       - "H. Auerbach"
@@ -180,7 +180,7 @@ sources:
     location: "Math. Ann. 97 (1927), 737-755"
     relationship: background
     author_endorsement: not-contacted
-    note: "Isotypic decomposition of compact-group and su(2) representations (proved internally in pure-kernel Lean 4)."
+    note: "Background source for the general compact-group Peter-Weyl theorem; PeterWeylSU2CasimirDensity proves density of Casimir eigenspaces for bounded skew-adjoint su(2) representations on real Hilbert spaces in pure-kernel Lean 4."
   - title: "Functional Hilbertian sums"
     authors:
       - "H. P. Rosenthal"
