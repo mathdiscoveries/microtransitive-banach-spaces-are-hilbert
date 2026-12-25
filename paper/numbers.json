@@ -1,0 +1,295 @@
+{
+  "checks": [
+    {
+      "detail": "50 matrices, 0 failures",
+      "name": "l1_identity_exact",
+      "ok": true
+    },
+    {
+      "detail": "118 pairs, 0 failures",
+      "name": "l1_state_bounds",
+      "ok": true
+    },
+    {
+      "detail": "824 rows, 0 fail",
+      "name": "lemmaD_all",
+      "ok": true
+    },
+    {
+      "detail": "109 rows, 0 fail",
+      "name": "lemmaX1_all",
+      "ok": true
+    },
+    {
+      "detail": "56 pairs, 0 fail",
+      "name": "orbit_amplification_exact",
+      "ok": true
+    },
+    {
+      "detail": "132 rows, 0 fail",
+      "name": "p15_dyadic_plateau_exact",
+      "ok": true
+    },
+    {
+      "detail": "12 checks, 0 fail",
+      "name": "p15_newton_bch_exact",
+      "ok": true
+    },
+    {
+      "detail": "48 checks, 0 fail",
+      "name": "p15_slice_kill_exact",
+      "ok": true
+    },
+    {
+      "detail": "144 checks, 0 fail",
+      "name": "p15_flow_and_spin_exact",
+      "ok": true
+    },
+    {
+      "detail": "34 checks, 0 fail",
+      "name": "p15_quaternionic_closure_exact",
+      "ok": true
+    },
+    {
+      "detail": "1648 checks, 0 fail",
+      "name": "r_modulus_exact",
+      "ok": true
+    },
+    {
+      "detail": "189 rows, 0 fail",
+      "name": "corollaryC_equivalence_exact",
+      "ok": true
+    },
+    {
+      "detail": "7 Lambdas, 28 pairs",
+      "name": "r_theoremA_corollaryB",
+      "ok": true
+    },
+    {
+      "detail": "10/10 mutants refuted",
+      "name": "all_mutants_caught",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "auxScalarChecks": {
+      "auxiliary": false,
+      "key": "auxScalarChecks",
+      "note": "Auxiliary scalar evaluations verifying delta_R(eps) = eps/2 and Corollary C equivalence constants",
+      "ratio": null,
+      "raw": "1837",
+      "tex": "1837",
+      "word": "one thousand eight hundred thirty-seven"
+    },
+    "checkCount": {
+      "auxiliary": false,
+      "key": "checkCount",
+      "note": "Number of distinct exact verification assertions executed by compute.py",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "corCEquivRows": {
+      "auxiliary": false,
+      "key": "corCEquivRows",
+      "note": "Exact rational evaluations of Corollary C quadratic-norm and bilinear equivalence bounds",
+      "ratio": null,
+      "raw": "189",
+      "tex": "189",
+      "word": "one hundred eighty-nine"
+    },
+    "dTotalRows": {
+      "auxiliary": false,
+      "key": "dTotalRows",
+      "note": "Total exact Lemma D evaluations across Euclidean, Clarkson, and R orbits",
+      "ratio": null,
+      "raw": "824",
+      "tex": "824",
+      "word": "eight hundred twenty-four"
+    },
+    "dyadicChecks": {
+      "auxiliary": false,
+      "key": "dyadicChecks",
+      "note": "Exact checks of C^1 plateau F(omega), integral 5/4, symmetry/monotonicity, and 4^{-n} contraction",
+      "ratio": null,
+      "raw": "132",
+      "tex": "132",
+      "word": "one hundred thirty-two"
+    },
+    "flowAndSpinChecks": {
+      "auxiliary": false,
+      "key": "flowAndSpinChecks",
+      "note": "Exact checks of parabola weights (r=1..12), Lie Newton-Schulz in Q(sqrt(2)), and spin-j spectral gaps (j=3/2..15/2)",
+      "ratio": null,
+      "raw": "144",
+      "tex": "144",
+      "word": "one hundred forty-four"
+    },
+    "l1IdentityCount": {
+      "auxiliary": false,
+      "key": "l1IdentityCount",
+      "note": "Rational orthogonal matrices in l_2^2, l_2^3, l_2^4 tested for T + T^{-1} - 2I = (T - I)^2 T^{-1}",
+      "ratio": null,
+      "raw": "50",
+      "tex": "50",
+      "word": "fifty"
+    },
+    "l1StateCount": {
+      "auxiliary": false,
+      "key": "l1StateCount",
+      "note": "Unit-vector/isometry pairs tested for -||T - I||^2 <= f((T - I)x) <= 0",
+      "ratio": null,
+      "raw": "118",
+      "tex": "118",
+      "word": "one hundred eighteen"
+    },
+    "mutantConstFourFailCount": {
+      "auxiliary": false,
+      "key": "mutantConstFourFailCount",
+      "note": "Exact Euclidean rows refuting Lemma D with coefficient 2 doubled to 4",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "mutantCount": {
+      "auxiliary": false,
+      "key": "mutantCount",
+      "note": "Total planted mutants refuted across baseline and Problem 1.5 suites (including fixed scalar parabola control)",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "mutantDropFailCount": {
+      "auxiliary": false,
+      "key": "mutantDropFailCount",
+      "note": "Exact l_2^2 (+)_4 l_2^2 rows refuting Lemma D without drift correction",
+      "ratio": null,
+      "raw": "365",
+      "tex": "365",
+      "word": "three hundred sixty-five"
+    },
+    "mutantPlusFailCount": {
+      "auxiliary": false,
+      "key": "mutantPlusFailCount",
+      "note": "Exact Euclidean rows refuting Lemma D with flipped drift sign",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "mutantTotalCount": {
+      "auxiliary": false,
+      "key": "mutantTotalCount",
+      "note": "Total planted mutants configured in the refutation suite",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "mutantXOneEpsFailCount": {
+      "auxiliary": false,
+      "key": "mutantXOneEpsFailCount",
+      "note": "Exact l_2^2 (+)_4 l_2^2 rows refuting Lemma X1 with ||T-I|| replaced by ||Tx-x||",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "nMaxOrbit": {
+      "auxiliary": false,
+      "key": "nMaxOrbit",
+      "note": "Maximum discrete-orbit step count n reached across valid Lemma D evaluations",
+      "ratio": null,
+      "raw": "40",
+      "tex": "40",
+      "word": "forty"
+    },
+    "newtonBchChecks": {
+      "auxiliary": false,
+      "key": "newtonBchChecks",
+      "note": "Exact rational Newton-BCH contraction and Dynkin convergence-radius verifications",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "orbitAmpPairs": {
+      "auxiliary": false,
+      "key": "orbitAmpPairs",
+      "note": "Exact (Lambda, t) orbit-amplification pairs verified for a_n >= 1/(4 Lambda)",
+      "ratio": null,
+      "raw": "56",
+      "tex": "56",
+      "word": "fifty-six"
+    },
+    "quaternionicChecks": {
+      "auxiliary": false,
+      "key": "quaternionicChecks",
+      "note": "Exact checks of 4x4 quaternion units, Casimir P_s, cross-product rank, Hopf formula on S^3, and Dynkin cocycle bounds",
+      "ratio": null,
+      "raw": "34",
+      "tex": "34",
+      "word": "thirty-four"
+    },
+    "rModulusRows": {
+      "auxiliary": false,
+      "key": "rModulusRows",
+      "note": "Exact rational grid pairs and attaining witnesses verifying delta_R(eps) = eps/2",
+      "ratio": null,
+      "raw": "1648",
+      "tex": "1648",
+      "word": "one thousand six hundred forty-eight"
+    },
+    "rThmAPairs": {
+      "auxiliary": false,
+      "key": "rThmAPairs",
+      "note": "Total (Lambda, x, y) pairs verified on R for Theorem A and Corollary B",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "sliceKillChecks": {
+      "auxiliary": false,
+      "key": "sliceKillChecks",
+      "note": "Exact Q(sqrt(3)) tensor commutator/curvature LHS-vs-RHS checks of the fourth-order quartic identity and antipodal slice contradiction",
+      "ratio": null,
+      "raw": "48",
+      "tex": "48",
+      "word": "forty-eight"
+    },
+    "theoremEvalCount": {
+      "auxiliary": false,
+      "key": "theoremEvalCount",
+      "note": "Total exact theorem and proof-step evaluations across baseline and Problem 1.5 suites",
+      "ratio": null,
+      "raw": "1555",
+      "tex": "1555",
+      "word": "one thousand five hundred fifty-five"
+    },
+    "totalExactChecks": {
+      "auxiliary": false,
+      "key": "totalExactChecks",
+      "note": "Total exact rational and quadratic-field evaluations across all suites",
+      "ratio": null,
+      "raw": "3392",
+      "tex": "3392",
+      "word": "three thousand three hundred ninety-two"
+    },
+    "x1TotalRows": {
+      "auxiliary": false,
+      "key": "x1TotalRows",
+      "note": "Total exact Lemma X1 evaluations across Euclidean contractions and Clarkson rotations",
+      "ratio": null,
+      "raw": "109",
+      "tex": "109",
+      "word": "one hundred nine"
+    }
+  }
+}
