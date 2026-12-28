@@ -21,7 +21,7 @@ Verifies over exact rationals (Fraction) and real quadratic fields Q(sqrt(q))
     7. Euclidean-Slice Kill fourth-order eigenpair formula and contradiction
        20 <A_e q, q> = -mu*(mu^2 + 4) < 0 in Q(sqrt(3)).
     8. Graded Lie gradient flow parabola identity 2 p_k - p_{k-1} - p_{k+1} = 1,
-       ODE barrier gap, Lie Newton-Schulz p(r) = 3r/2 - r^3 in Q(sqrt(2)),
+       (the discrete barrier test; no ODE is solved), Lie Newton-Schulz p(r) = 3r/2 - r^3 in Q(sqrt(2)),
        and half-integer spin-j spectral gap for j = 3/2..15/2.
     9. Quaternionic Branch-B closure: 4x4 quaternion units, Casimir projection
        P_s(T) = -(1/8) sum [[T, j_a], j_a], 3D cross-product rank (Case d=2),
@@ -75,7 +75,7 @@ def sqrt_upper(x: Fraction | int, k: int = 1000) -> Fraction:
 
 
 def exp_upper(x: Fraction, terms: int = 12) -> Fraction:
-    """Strict rational upper bound on exp(x) for 0 <= x < 1 via geometric tail."""
+    """Rational upper bound on exp(x) for 0 <= x < 1 (strict for x > 0) via geometric tail."""
     assert F(0) <= x < F(1)
     s = sum((x**k * qdiv(1, factorial(k)) for k in range(terms)), F(0))
     tail = x**terms * qdiv(1, factorial(terms)) * qdiv(1, F(1) - qdiv(x, terms + 1))
@@ -83,7 +83,7 @@ def exp_upper(x: Fraction, terms: int = 12) -> Fraction:
 
 
 def neg_log_one_minus_upper(x: Fraction, terms: int = 14) -> Fraction:
-    """Strict rational upper bound on -log(1 - x) for 0 <= x < 1."""
+    """Rational upper bound on -log(1 - x) for 0 <= x < 1 (equal at 0)."""
     assert F(0) <= x < F(1)
     s = sum((x**k * qdiv(1, k) for k in range(1, terms + 1)), F(0))
     tail = x ** (terms + 1) * qdiv(1, terms + 1) * qdiv(1, F(1) - x)
