@@ -262,7 +262,7 @@ theorem exp_sub_one_le_cubic {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
   linarith
 
 /-- Helper: `cocyclePathProd` for `n + 1` steps split at the last step is already the definition;
-this helper proves `m × n` grid cell-flip cocycle invariance by induction on `m` and `n`. -/
+this helper proves the identity between two adjacent rows by induction on `n`. -/
 theorem cocycle_grid_row_step {X G : Type*} [Monoid G]
     (n : ℕ) (top bot : Fin (n + 1) → X) (q : X → X → G)
     (hcell : ∀ j : Fin n,

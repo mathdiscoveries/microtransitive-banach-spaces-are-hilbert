@@ -11,20 +11,27 @@ public import MicrotransitiveBanachSpacesAreHilbert.Problem15.W2BB3FlowAndLadder
 public import MicrotransitiveBanachSpacesAreHilbert.Problem15.W2BInvolutionIdeals
 
 /-!
-# Section B3(3)–(4): Universal `su(2)` Extraction and Unconditional Pure-Spin-1/2 Splitting
+# Section B3(3)–(4): Universal `su(2)` Extraction and Conditional Pure-Spin-1/2 Splitting
 
 Provides:
-* `spectralProjLt`: left-continuous spectral projection `E_H((-∞, a))` via Vigier SOT limit of
-  `E_H(≤ a - 1/(n+1))`, satisfying `E_H((-∞, a)) * Z = Z * E_H((-∞, a - 1))` whenever
-  `[H, Z] = Z`, and producing exact `+1`-superdiagonal `OrthoGrading`s for Stage 0 and the
-  `r → r - 1` peeling step.
-* `wot_mean_ergodic_projection`: real-preserving WOT-ultrafilter Cesàro projection onto
-  `ker (ad_{H'} - 1)` fixing every already-peeled exact `su(2)` summand.
-* `universal_su2_extraction` (**Theorem B3(3)**): strong induction on `m ≥ 1` extracting an
-  exact nonzero `su(2)`-triple `(J₁, J₂, J₃)` inside at most `m(m + 1)/2` prescribed
-  ultrapower extensions of any non-abelian WOT-closed `k ⊆ so(H)`.
-* `su2_in_isotropy_of_nonEuclidean` and `pure_spin_half_of_no_int_spin` (**Theorem B3(4)**):
-  unconditional finite-step ultrapower extraction of `su(2) ⊆ k_x(Z(Y))` and pure spin-`1/2`
+* `exists_spectralProjLt` uses the spectral projection premise and a Vigier strong limit
+  to construct the left cut for self-adjoint `H`. With the Arveson premise and `[H, Z] = Z`,
+  `spectralProjLt_intertwine_of_bracket_eq` relates cuts one unit apart. The grading
+  construction in `exists_orthoGrading_of_bracket_eq` also takes upper and lower cut bounds.
+* `wot_mean_ergodic_projection` uses WOT-ultrafilter Cesàro averaging in the complexified
+  algebra. Both real components stay in `k`, the resulting operator lies in
+  `ker (ad_{H'} - 1)`, and multiplication by the specified `P` on either side gives the
+  same result as for the original operator.
+* `universal_su2_extraction` (**Theorem B3(3)**): assuming the Sinclair, Arveson and
+  spectral projection results, strong induction on `m ≥ 1` extracts an
+  exact nonzero `su(2)`-triple `(J₁, J₂, J₃)` in some member of a family closed under the
+  prescribed ultrapower extensions of WOT-closed `k ⊆ so(H)`, assuming some initial `A, B` satisfy
+  `‖[A, B]‖ > 2 ‖A‖ ‖B‖ / (m + 1)`. The exported bound is `‖J₃‖ ≤ m / 2`.
+* In `BandFilterAndUniversalSU2.lean`, `su2_in_isotropy_of_ultra_wot_family` and
+  `pure_spin_half_of_no_int_spin` (**Theorem B3(4)**):
+  the first uses twelve auxiliary results to extract a triple in the isotropy of an iterated
+  ultrapower under the stated family hypotheses. The second uses nine auxiliary results and
+  the geometric and isotropy hypotheses of B3(4) for pure spin-`1/2`
   quaternionic splitting when no integer spin `j ≥ 1` occurs.
 
 Attribution: Generated and checked by AI systems.
@@ -621,7 +628,7 @@ theorem hilbert_inclusionInDoubleDual_surjective :
   have h2 := InnerProductSpace.toDual_symm_apply (𝕜 := ℝ) (E := H) (y := φ) (x := x)
   exact h2.symm
 
-/-- **Real-preserving WOT mean-ergodic projection (B3(3) step `r → r - 1`):**
+/-- **WOT mean-ergodic projection preserving the complexified algebra (B3(3) step `r → r - 1`):**
 Given an ultrafilter-WOT-closed real Lie subalgebra `k ⊆ so(H)`, `X', Y', H_real ∈ k` with
 `Z' := (1/2) (opC X' - i • opC Y')`, `H' := -i • opC H_real`, and an orthogonal projection `P`
 commuting with `H'` and `Z'` such that `[H', P * Z'] = P * Z'`, there exist `X_erg, Y_erg ∈ k`
@@ -4256,7 +4263,7 @@ private theorem universal_su2_peel_ergodic
   have hPp_new_ne : Pp_new * Z₁ ≠ 0 := by
     intro h0; rw [h0, show opBracketC (0 : Hc H →L[ℂ] Hc H) (0†) = 0 by simp [opBracketC],
       norm_zero] at hPp_new_norm; linarith
-  -- **Real-preserving WOT mean-ergodic projection (`r' + 1 → r'`):**
+  -- **WOT mean-ergodic projection preserving the complexified algebra (`r' + 1 → r'`):**
   obtain ⟨X₁, hX₁, Y₁, hY₁, hZ₁_form⟩ := complexifyLieSubmodule_real_form hZ₁_kC
   obtain ⟨H₁_real, hH₁_real_k, hH₁_real_eq⟩ := commutator_real_part_mem (hk_skew) (hk_lie) hZ₁_kC
   have hPp_new_eig : opBracketC H₁ (Pp_new * Z₁) = Pp_new * Z₁ := by
@@ -5084,8 +5091,8 @@ set_option maxHeartbeats 1600000 in
 /-- **Theorem B3(3) (Universal `su(2)` extraction for non-abelian WOT-closed `k ⊆ so(H)`):**
 Given any family of real Hilbert spaces `H s` with ultrafilter-WOT-closed real Lie subalgebras
 `k s ⊆ so(H s)` closed under prescribed nonprincipal ultrapower extensions `hExt`, if `s₀`
-satisfies `∃ A B ∈ k s₀, (2 / (m + 1)) * ‖A‖ * ‖B‖ < ‖[A, B]‖` (`m ≥ 1`), then a finite chain of
-prescribed extensions reaches a state `sN` containing an exact nonzero `su(2)`-triple
+satisfies `∃ A B ∈ k s₀, (2 / (m + 1)) * ‖A‖ * ‖B‖ < ‖[A, B]‖` (`m ≥ 1`), then some member `sN`
+of the family contains an exact nonzero `su(2)`-triple
 `(J₁, J₂, J₃) ∈ k sN` with `[J₁, J₂] = J₃` cyclically and `‖J₃‖ ≤ m / 2`. -/
 theorem universal_su2_extraction
     (hSinclair : SinclairSpectralRadius.{u})

@@ -530,7 +530,7 @@ private theorem newton_bch_numerics :
     have h2 : -Real.log (1 - (151 : ℝ) / 1000) = Real.log ((1000 : ℝ) / 849) := by
       rw [show (1 : ℝ) - 151 / 1000 = ((1000 : ℝ) / 849)⁻¹ by norm_num, Real.log_inv, neg_neg]
     linarith
-  -- 3. a0 := 2 * (9/128 + 1637/10000) = 150009 / 320000 ≈ 0.468778 < log 2, and exp(a0) < 7/4
+  -- 3. a0 := 2 * (9/128 + 1637/10000) = 18721 / 40000 = 0.468025 < log 2, and exp(a0) < 7/4
   set a0 : ℝ := (2 : ℝ) * ((9 : ℝ) / 128 + (1637 : ℝ) / 10000)
   have hexp_a0 : Real.exp a0 < 7 / 4 := by
     have hb := Real.exp_bound (x := a0) (by dsimp [a0]; norm_num) (n := 5) (by norm_num)

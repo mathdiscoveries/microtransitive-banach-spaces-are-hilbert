@@ -521,9 +521,9 @@ private theorem const_on_ne_zero_of_fderiv_zero
     exact (hnot_span (c • x₀) w hy hw_y).symm.trans (hnot_span x₀ w hx₀0 hw)
   · exact hnot_span x₀ y hx₀0 hyS
 
-/-- **Proposition A1.1(3) (Euclidean iff `C_x ≡ 0`).** If `D³F(x₀)` vanishes on `(ker DF(x₀))³`
-at a single unit vector `x₀` in a `Λ`-LT space of dimension `≥ 2`, then `E` is isometric to a
-Hilbert space. -/
+/-- **Proposition A1.1(3).** Let `E` be a real `Λ`-LT Banach space of dimension `≥ 2`
+with `F = halfSq E` smooth off zero. If `D³F(x₀)` vanishes on `(ker DF(x₀))³` at a
+single unit vector `x₀`, then `E` is isometric to a Hilbert space. -/
 theorem isIsometricToHilbert_of_d3F_zero [CompleteSpace E]
     (hdim : 1 < Module.rank ℝ E) {Λ : ℝ} (hLT : IsLipschitzTransitive E Λ)
     (hF : ContDiffOn ℝ ⊤ (halfSq E) {y : E | y ≠ 0})

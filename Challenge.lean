@@ -276,7 +276,7 @@ theorem p15_theorem1
   sorry
 
 /-- **Paper Theorem 4 (legacy package label Theorem 2; Microtransitivity to `Λ'`-LT, Dual LT, Hilbert
-Isomorphism, `C^ω` Norm, and Bi-Lipschitz Duality — Part I, zero external citations).** -/
+Isomorphism, `C^ω` Norm off Zero, and Bi-Lipschitz Duality — Part I, zero external citations).** -/
 theorem p15_theorem2
     {𝕜 : Type} [RCLike 𝕜]
     {Y : Type u} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedSpace 𝕜 Y]

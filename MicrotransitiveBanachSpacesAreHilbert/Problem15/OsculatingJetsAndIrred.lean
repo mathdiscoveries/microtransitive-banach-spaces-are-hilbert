@@ -14,7 +14,7 @@ public import MicrotransitiveBanachSpacesAreHilbert.Problem15.W2BOrbitTransitive
 Binder-free steps of the proof, Section A1:
 
 * `isLipschitzTransitive_of_local` (Lemma A1.2, last sentence): a subgroup of `Iso(X)` that
-  joins unit vectors at distance `≤ r₀` with `‖T - I‖ ≤ C ‖y - x‖` makes `X`
+  joins unit vectors at distance `≤ r₀` for a fixed `r₀ > 0` with `‖T - I‖ ≤ C ‖y - x‖` makes `X`
   `max(C, 2 / r₀)`-Lipschitz transitive (`dim X ≥ 2`).
 
 Attribution: Generated and checked by AI systems.

@@ -12,12 +12,12 @@ public import MicrotransitiveBanachSpacesAreHilbert.Headline
 /-!
 # Statements: headline results as propositions
 
-Headline statements for `Λ`-Lipschitz-transitive real Banach spaces (`X ≠ {0}`,
-completeness, `Λ ≥ 1`, `Λ`-LT, plus the retained legacy compatibility premise
-`UMSTImpliesUniformlyConvex`, arXiv:1906.09279 Cor. 2.13, proved unconditionally in
-`Problem15.umstImpliesUniformlyConvex_pure`). All five are proved below (`solves_*`), via
-the `Headline.lean` theorems (whose statements match `Challenge.lean`).
-The microtransitive problem `Problem_1_5` is declared in `Defs.lean` and proved unconditionally in
+Theorem A and Corollaries B and C assume a real `Λ`-LT Banach space with `Λ ≥ 1` and
+the legacy premise `UMSTImpliesUniformlyConvex`, proved by
+`Problem15.umstImpliesUniformlyConvex_pure`. Only A and B require nontriviality.
+Their three `solves_*` proofs use `Headline.lean`. The proofs for `L1`, `LTSmooth` and
+`LTDualUpper` use the state estimate, smoothness and upper bound lemmas directly.
+The microtransitive problem `Problem_1_5` is declared in `StatementDefs.lean` and proved unconditionally in
 `Problem15.p15_solves_problem_1_5`. For comparison, the separable-transitivity Mazur rotation
 statement in formal-conjectures `Arxiv/math.0110202/BanachMazurRotation.lean` reads:
 `∀ (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]

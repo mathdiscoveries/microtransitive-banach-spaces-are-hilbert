@@ -14,13 +14,13 @@ The paper's list of its claims ties no statement to a program.
 ## How to run
 
 Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
-They need Python 3 and no other package.
+The Python import scan found no third-party imports.
 
 These files belong to the edition 2026-12-28-v10 of the paper.
 
 ## Checksums
 
-`SHA256SUMS` lists every file here; check with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
+`SHA256SUMS` covers the files in this folder and its subfolders except this `README.md` and `SHA256SUMS` itself. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
 - `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `5f29d8bf2ba5c102f0fadf6e0c18f71547efc1acd0630211a29275f7a5c022c4`; of this copy: `a11df7670efe89c95065380261a83c27385f00c64b5eec25c42afb4b16c53305`.
 - `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `eb930f908f5ac2b28978030152e251e5b270416c2df1a30eddac3854d9bc9d9b`; of this copy: `470d14876363070b8dbb145f3ce13268080150ff41876dc2376baa0468cdce28`.

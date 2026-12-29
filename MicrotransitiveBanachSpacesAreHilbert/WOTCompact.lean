@@ -18,7 +18,7 @@ discharged for uniformly convex Banach spaces by `inclusionInDoubleDual_surjecti
 `MilmanPettis`), a family of operators `S k` with `‖S k‖ ≤ R` eventually along an ultrafilter `U`
 has a limit `T` with `‖T‖ ≤ R` and `φ (T z) = lim_U φ (S k z)` for every `z : E` and `φ : E*`.
 
-Proof: every `φ (S k z)` is bounded, so it converges along `U` (compactness of a closed ball
+Proof: every `φ (S k z)` is bounded on a set in U, so it converges along `U` (compactness of a closed ball
 in `ℝ`); the limits form a bounded bilinear form `b` on `E × E*`; for fixed `z`, `φ ↦ b z φ`
 lies in the bidual and reflexivity puts it back in `E`. No Banach–Alaoglu, Tychonoff or
 Goldstine theorem is needed.
@@ -30,7 +30,7 @@ Main results:
 * `exists_tendsto_ultrafilter_apply`: the ultrafilter limit (used in `HessianAtPoint` with
   `U = Filter.hyperfilter ℕ`, see `hyperfilter_le_atTop`).
 * `norm_le_of_tendsto_apply`, `norm_le_of_tendsto_apply_of_forall_pos`,
-  `apply_eq_of_tendsto_apply`: properties that pass to such a limit along any filter.
+  `apply_eq_of_tendsto_apply`: properties that pass to such a limit along any nontrivial filter.
 * `isCompact_ofCLM_closedBall`: closed operator balls are compact in the weak operator
   topology `E →WOT[ℝ] E`; `exists_mapClusterPt_ofCLM`: WOT cluster points of bounded
   families.
@@ -196,9 +196,8 @@ theorem isCompact_ofCLM_closedBall
   exact ⟨ContinuousLinearMapWOT.ofCLM T, ⟨T, mem_closedBall_zero_iff.2 hT, rfl⟩,
     ContinuousLinearMapWOT.le_nhds_iff_forall_dual_apply_le_nhds.2 hlim⟩
 
-/-- **WOT cluster points of bounded families**: along any filter on which
-`‖S k‖ ≤ R` eventually, `S` has a WOT cluster point `T` with `‖T‖ ≤ R`, and it is the
-pointwise-weak limit of `S` along an ultrafilter finer than the filter. -/
+/-- On a reflexive real normed space, if `‖S k‖ ≤ R` eventually along a nontrivial
+filter, then `S` has a WOT cluster point `T` with `‖T‖ ≤ R`. -/
 theorem exists_mapClusterPt_ofCLM
     (hJ : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ E))
     {ι : Type*} {l : Filter ι} [l.NeBot] {S : ι → E →L[ℝ] E} {R : ℝ}

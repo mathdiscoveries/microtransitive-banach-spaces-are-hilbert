@@ -16,9 +16,9 @@ project:
     p15_theorem3), yielding isometric Hilbert rigidity in all dimensions (Paper
     Theorem 1 / Main Theorem and Corollary 2 / Problem_1_5). All 13 compared
     theorems and all 17 supporting classical theorems are proved in Lean 4 +
-    Mathlib (zero sorry, zero native_decide, standard axioms only); 10 of 13
+    Mathlib (zero sorry in the proved library, zero native_decide, standard axioms only); 10 of 13
     compared theorems carry zero external hypotheses, while 3 legacy baseline
-    signatures retain arXiv:1906.09279v1 Cor. 2.13 strictly for backwards
+    signatures retain the uniform convexity half of arXiv:1906.09279v1 Cor. 2.13 strictly for backwards
     compatibility (itself proved internally). AI systems generated and checked
     the work; no human mathematician has yet refereed the proof.
     https://mathdiscoveries.org/results/microtransitive-banach-spaces-are-hilbert
@@ -48,9 +48,9 @@ sources:
     id: "https://doi.org/10.1090/tran/8829"
     type: paper
     location: "Trans. Amer. Math. Soc. 376 (2023), no. 3, 2213-2235; arXiv:2109.01906"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source posing Question 4 (§4, p. 23), introducing Λ-Lipschitz transitivity (Definition 2.1), proving off-zero norm real-analyticity (Theorem 2.4; proved internally here in pure-kernel Lean 4 via `Problem15.ltNormAnalytic_pure`), and establishing Hilbert-space isomorphism for Λ-Lipschitz-transitive Banach spaces with Λ < 3 (Corollary 2.8, and isometry for Λ = 1). In this package, `spec_corollaryC` / `spec_corollaryC_unconditional` extend that Hilbert-space isomorphism antecedent to all Λ >= 1, `Problem15.p15_theorem2` proves the new implication from microtransitivity to Λ'-Lipschitz transitivity, and `Problem15.p15_theorem3` / `Problem15.p15_main_theorem` / `Problem15.p15_solves_problem_1_5` upgrade isomorphism to full isometric Hilbert rigidity."
+    note: "The paper poses Question 4 (§4, p. 23), defines Λ-Lipschitz transitivity (Definition 2.1) and credits the notion to Wojtyński in §4. `Problem15.ltNormAnalytic_pure` follows the argument of Theorem 2.4 for real analyticity of the norm off zero. For real Λ-Lipschitz-transitive Banach spaces, `spec_corollaryC` and `spec_corollaryC_unconditional` extend the Hilbert-space isomorphism of Corollary 2.8 from Λ < 3 to all Λ ≥ 1. Theorem 2.2 gives isometry for Λ = 1."
   - title: "On Banach spaces whose group of isometries acts micro-transitively on the unit sphere"
     authors:
       - "F. Cabello Sánchez"
@@ -62,9 +62,9 @@ sources:
     id: "https://doi.org/10.1016/j.jmaa.2020.124046"
     type: paper
     location: "J. Math. Anal. Appl. 488 (2020), no. 1, 124046; arXiv:1906.09279"
-    relationship: background
+    relationship: formalizes
     author_endorsement: not-contacted
-    note: "Background source supplying Definition 2.2 (UMST) and Corollary 2.13 (UMST implies uniform convexity and uniform smoothness). Both halves of Corollary 2.13 are proved internally in pure-kernel Lean 4 (`Problem15.umstImpliesUniformlyConvex_pure` and `Problem15.umstImpliesUniformlySmooth_pure`); the `UMSTImpliesUniformlyConvex` binder is retained only on the 3 legacy baseline signatures for backwards compatibility."
+    note: "Formalizes Corollary 2.13. `Problem15.umstImpliesUniformlyConvex_pure` and `Problem15.umstImpliesUniformlySmooth_pure` prove both of its conclusions for real Banach spaces with UMST as in Definition 2.2. The smoothness proof follows Propositions 2.12 and 2.11(a). `Problem15.BanachUltrapower.isMicrotransitiveOver_ultrapower` proves the microtransitivity part of Lemma 2.7 for ultrapowers indexed by ℕ. The three legacy signatures retain only the uniform convexity premise."
   - title: "On Mazur rotations problem and its multidimensional versions"
     authors:
       - "F. Cabello Sánchez"
@@ -82,36 +82,36 @@ sources:
     id: "https://doi.org/10.1007/BF01782338"
     type: paper
     location: "Math. Ann. 102 (1930), 49-131"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Read in full (Internet Archive open-access scan; Anhang II, Satz 7*-10*, pp. 114-115). Classical historical source for spectral projections of bounded self-adjoint operators cited alongside Teschl (2014) in sources/problem15-citations.md (C12, proved internally in Problem15/SpectralProjection.lean)."
+    note: "`Problem15.spectralProjectionSelfAdjoint_pure` gives the single-cut projection consequence of the spectral resolution in Anhang II, Sätze 7*–10*, for bounded self-adjoint operators on real or complex Hilbert spaces. Lean constructs the projection directly."
   - title: "On groups of automorphisms of operator algebras"
     authors:
       - "W. Arveson"
     id: "https://doi.org/10.1016/0022-1236(74)90034-2"
     type: paper
     location: "J. Funct. Anal. 15 (1974), 217-243"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source for general Arveson spectral subspaces and spectral additivity; ArvesonSpectralSubspaceAdditivity proves the supporting spectral-block vanishing result for bounded self-adjoint dynamics on complex Hilbert spaces in pure-kernel Lean 4."
+    note: "`Problem15.arvesonSpectralSubspaceAdditivity_pure` proves the spectral block vanishing consequence of Theorem 2.3 and its Corollary 2 for bounded self-adjoint dynamics on complex Hilbert spaces. `Problem15.paleyWienerBoundedGroupIdentity_pure` proves the related convolution identity of §§2 and 4 for bounded generators of isometric groups on real Banach spaces. Lean gives direct proofs of both."
   - title: "Sur les groupes linéaires bornés (I)"
     authors:
       - "H. Auerbach"
     id: "https://doi.org/10.4064/sm-4-1-113-127"
     type: paper
     location: "Studia Math. 4 (1933), 113-127"
-    relationship: background
+    relationship: formalizes
     author_endorsement: not-contacted
-    note: "Compact-group averaging and Euclidean rigidity of finite-dimensional transitive norms (proved internally in pure-kernel Lean 4)."
+    note: "`Problem15.auerbachMazurFiniteDimMT_pure` uses compact-group averaging to prove the finite-dimensional result of Part I, p. 113. A real or complex finite-dimensional normed space whose linear isometry group acts transitively on its unit sphere is linearly isometric to a Hilbert space."
   - title: "Über Abbildung von Mannigfaltigkeiten"
     authors:
       - "L. E. J. Brouwer"
     id: "https://doi.org/10.1007/BF01456931"
     type: paper
     location: "Math. Ann. 71 (1911), 97-115"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Non-null-homotopy of the identity map on S^3 (proved internally in pure-kernel Lean 4)."
+    note: "`Problem15.idS3NotNullHomotopic_pure` proves the S³ identity case of §1 Satz 1 by an analytic Jacobian argument following Milnor."
   - title: "Dynamics of the semigroup of contractive automorphisms of Banach spaces"
     authors:
       - "F. Cabello Sánchez"
@@ -133,7 +133,7 @@ sources:
     location: "Linear Multilinear Algebra 72 (2024), no. 8, 1221-1238; arXiv:2010.00280"
     relationship: background
     author_endorsement: not-contacted
-    note: "Numerical-radius Bishop-Phelps-Bollobás point property for microtransitive Banach spaces."
+    note: "Theorem 2 gives the numerical-radius Bishop-Phelps-Bollobás point property for microtransitive Banach spaces with strictly positive second numerical index."
   - title: "Envelopes in Banach spaces"
     authors:
       - "V. Ferenczi"
@@ -150,27 +150,27 @@ sources:
     id: "https://doi.org/10.1515/crll.1980.313.72"
     type: paper
     location: "J. Reine Angew. Math. 313 (1980), 72-104"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Banach ultrapower duality for uniformly convex and uniformly smooth spaces (proved internally in pure-kernel Lean 4)."
+    note: "`Problem15.heinrichUltrapowerDuality_pure` proves surjectivity of the canonical dual embedding for uniformly convex and uniformly smooth real Banach spaces and ultrafilters on ℕ, the specialization of Heinrich’s ultrapower duality in Proposition 7.1 and Corollary 7.2. Lean uses norm attainment and uniqueness of supporting functionals."
   - title: "Über die Abbildungen der dreidimensionalen Sphäre auf die Kugelfläche"
     authors:
       - "H. Hopf"
     id: "https://doi.org/10.1007/BF01457962"
     type: paper
     location: "Math. Ann. 104 (1931), 637-665"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Non-null-homotopy of the Hopf map S^3 -> S^2 (proved internally in pure-kernel Lean 4)."
+    note: "`Problem15.hopfFibrationNotNullHomotopic_pure` proves non-null-homotopy of the Hopf map S³ → S² (Satz I and §5) via a Whitehead integral on the four-dimensional cube."
   - title: "Means of iterated transformations in reflexive vector spaces"
     authors:
       - "E. R. Lorch"
     id: "https://doi.org/10.1090/S0002-9904-1939-07122-X"
     type: paper
     location: "Bull. Amer. Math. Soc. 45 (1939), no. 12, 945-947"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Mean ergodic theorem for power-bounded operators on reflexive Banach spaces (proved internally in pure-kernel Lean 4)."
+    note: "`Problem15.lorchReflexiveMeanErgodic_pure` proves the real Banach space form of Theorem 2, norm convergence of Cesàro averages of power-bounded operators on reflexive spaces, using a weak ultrafilter limit and separation."
   - title: "Die Vollständigkeit der primitiven Darstellungen einer geschlossenen kontinuierlichen Gruppe"
     authors:
       - "F. Peter"
@@ -178,9 +178,9 @@ sources:
     id: "https://doi.org/10.1007/BF01447892"
     type: paper
     location: "Math. Ann. 97 (1927), 737-755"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source for the general compact-group Peter-Weyl theorem; PeterWeylSU2CasimirDensity proves density of Casimir eigenspaces for bounded skew-adjoint su(2) representations on real Hilbert spaces in pure-kernel Lean 4."
+    note: "`Problem15.peterWeylSU2CasimirDensity_pure` proves the Peter–Weyl density conclusion for Casimir eigenspaces of bounded skew-adjoint su(2) representations on real Hilbert spaces. Lean proves density of their linear span directly using spectral projections and ladder operators."
   - title: "Functional Hilbertian sums"
     authors:
       - "H. P. Rosenthal"
@@ -196,9 +196,9 @@ sources:
     id: "https://doi.org/10.1090/gsm/157"
     type: paper
     location: "2nd ed., Grad. Stud. Math. 157, Amer. Math. Soc. (2014)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Spectral projections of bounded self-adjoint operators (proved internally in pure-kernel Lean 4)."
+    note: "`Problem15.spectralProjectionSelfAdjoint_pure` proves the spectral cut consequence of Theorem 3.6, Lemma 4.5 and Corollary 4.7 for bounded self-adjoint operators, covering both real and complex Hilbert spaces by a direct construction."
   - title: "Orthonormal systems in Banach spaces and their applications"
     authors:
       - "N. J. Kalton"
@@ -358,9 +358,9 @@ sources:
     authors:
       - "X. Lu"
       - "K. Yang"
-    id: "https://arxiv.org/abs/2608.13536"
+    id: "https://arxiv.org/abs/2608.13536v1"
     type: paper
-    location: "arXiv:2608.13536 (2026)"
+    location: "arXiv:2608.13536v1 (2026)"
     relationship: background
     author_endorsement: not-contacted
     note: "Related background literature checked during prior-work search."
@@ -403,18 +403,18 @@ sources:
     id: "https://zbmath.org/?q=an:0037.15501"
     type: paper
     location: "Acta Sci. Math. (Szeged) 12 (1950), Pars A, 213-227 (French original: Les moyennes invariantes dans les semi-groupes et leurs applications; Thm. 6 p. 221)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Unitarization of bounded representations of abelian groups, proved internally in pure-kernel Lean 4."
+    note: "`Problem15.dixmierAbelianUnitarization_pure` proves the abelian real Hilbert space case of Théorème 6 using invariant means. Every such uniformly bounded representation is similar to an orthogonal one."
   - title: "An elementary introduction to modern convex geometry"
     authors:
       - "K. Ball"
     id: "https://zbmath.org/?q=an:0901.52002"
     type: paper
     location: "Flavors of Geometry, MSRI Publ. 31 (1997), 1-58"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "John ellipsoid contact-point decomposition (Thm. 3.1, pp. 13-14), proved internally in pure-kernel Lean 4."
+    note: "`Problem15.johnEllipsoidContact_pure` follows Theorem 3.1 for compact convex bodies symmetric about the origin with nonempty interior. It gives a linear normalization containing the unit ball and a contact decomposition of the identity with positive weights and zero weighted sum of the contact points."
   - title: "Transitivity of the norm on Banach spaces"
     authors:
       - "J. Becerra Guerrero"
@@ -439,14 +439,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel and local comparator tooling (independent mechanical verification takes place through the Palomar submission pipeline)."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: "None."
 
@@ -476,9 +476,9 @@ alignment:
     - name: "spec_corollaryC_unconditional"
       informal: "**Paper Corollary 10 / Corollary C (unconditional, zero external citations).** Discharges `UMSTImpliesUniformlyConvex` via `Problem15.umstImpliesUniformlyConvex_pure` to prove Hilbert-space isomorphism for all `Λ ≥ 1` (removing the `Λ < 3` threshold of Cabello Sánchez `arXiv:2109.01906` Cor. 2.8; distinct from the stronger isometric rigidity in `p15_theorem3`/`p15_main_theorem`)."
     - name: "Problem15.p15_theorem1"
-      informal: "**Paper Theorem 3 (`Problem15.p15_theorem1`, Master Density Rigidity, zero external citations).** On a uniformly convex, uniformly smooth real Banach space `W` (`dim W ≥ 2`), if a microtransitive isometry subgroup `G` normalizes a norm-closed skew-Hermitian Lie subalgebra `g` with nontrivial isotropy at unit `x₀`, then `orbitClosure g x₀ = ker f₀`."
+      informal: "**Paper Theorem 3 (`Problem15.p15_theorem1`, Master Density Rigidity, zero external citations).** On a uniformly convex, uniformly smooth real Banach space `W` (`dim W ≥ 2`), if a microtransitive isometry subgroup `G` normalizes a norm-closed skew-Hermitian Lie subalgebra `g` with nontrivial isotropy at unit `x₀`, then for any real continuous linear functional `f₀` with `‖f₀‖ ≤ 1` and `f₀ x₀ = 1`, `orbitClosure g x₀ = ker f₀`."
     - name: "Problem15.p15_theorem2"
-      informal: "**Paper Theorem 4 (`Problem15.p15_theorem2`, Microtransitivity to `Λ'`-LT, zero external citations).** Every real or complex microtransitive Banach space `Y` is `Λ'`-Lipschitz-transitive (`Λ' ≥ 1`), linearly isomorphic to a `𝕜`-Hilbert space, has real-analytic norm away from `0`, has a bi-Lipschitz unique duality map on the unit sphere, and has a `Λ*`-Lipschitz-transitive strong dual."
+      informal: "**Paper Theorem 4 (`Problem15.p15_theorem2`, Microtransitivity to `Λ'`-LT, zero external citations).** Every real or complex microtransitive Banach space `Y` is `Λ'`-Lipschitz-transitive (`Λ' ≥ 1`), linearly isomorphic to a `𝕜`-Hilbert space, has real-analytic norm away from `0`, has a unique real norming functional at each unit vector with bi-Lipschitz dependence on that vector, and has a `Λ*`-Lipschitz-transitive strong 𝕜-dual for some `Λ* ≥ 1`."
     - name: "Problem15.p15_theorem3"
       informal: "**Paper Theorem 5 (`Problem15.p15_theorem3`, Isometric Rigidity, zero external citations).** Every infinite-dimensional real or complex `Λ`-Lipschitz-transitive Banach space (`Λ > 0`) is isometric to a `𝕜`-Hilbert space."
     - name: "Problem15.p15_main_theorem"

@@ -1,15 +1,185 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
+      "path": "Challenge.lean",
+      "source_sha256": "bbdda39a2d857c71370e7a31f3d50d60e9c3a85776d928bc36ee5bf1bdfb1090",
+      "source_lines": 328,
+      "reader_sha256": "bbdda39a2d857c71370e7a31f3d50d60e9c3a85776d928bc36ee5bf1bdfb1090",
+      "reader_lines": 328,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "a61a41fbedfb9dd8576e45d4cd6f34c8deec82c379607991f00785f071fbce15",
+      "dossier_code_sha256": "77a2396fc24482f38bb03d2575ef969f8da0bc718f230a7dcf6db2327c93dc75",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/BARRIERS.md",
+      "source_sha256": "adb6833565c7b3eeba1ee723e03a017b56490f1d2d9644a739f03371e9b57e62",
+      "source_lines": 33,
+      "reader_sha256": "91174830f3a99085869e2ff47789fb8623180696cf35dd6ce3a2bc49f25a9acf",
+      "reader_lines": 33,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "MicrotransitiveBanachSpacesAreHilbert/Basic.lean",
-      "source_sha256": "105761602d063b05af2fbe7a8bd3f66e98e7f743a10598a90bfa4e900e8901d4",
-      "source_lines": 63,
-      "reader_sha256": "105761602d063b05af2fbe7a8bd3f66e98e7f743a10598a90bfa4e900e8901d4",
-      "reader_lines": 63,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "281ca37af7d6e570e774db9df4ecc02632b27e77d153cfc29439d30fce4bf1da",
+      "source_sha256": "abf288ef2e815780dcbaadf5917b75d1dff999bc4eb473556dda416a3033555d",
+      "source_lines": 66,
+      "reader_sha256": "abf288ef2e815780dcbaadf5917b75d1dff999bc4eb473556dda416a3033555d",
+      "reader_lines": 66,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "105761602d063b05af2fbe7a8bd3f66e98e7f743a10598a90bfa4e900e8901d4",
       "dossier_code_sha256": "087fa05321bae0868cf559c7d2cdb298dc4ae27cac46cc9c5db6dea0a7f7fe78",
       "dossier_doc_slots": [
         [
@@ -19,6 +189,7 @@
         ]
       ],
       "dossier_sha256s": [
+        "105761602d063b05af2fbe7a8bd3f66e98e7f743a10598a90bfa4e900e8901d4",
         "281ca37af7d6e570e774db9df4ecc02632b27e77d153cfc29439d30fce4bf1da",
         "b94ec77d66dfb906c13ab9085f73c39ea2a727625839d0076d8fc74a009673a1"
       ]
@@ -29,7 +200,7 @@
       "source_lines": 38,
       "reader_sha256": "ea5dbe4c747be13e9ebce8326916154c6a29a440d5de1ae08837299c6d9123c0",
       "reader_lines": 38,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "64ad983e8e81dc19ffe86733ece226ae6b75fb11d3b50cf5d5fd0939d2853278",
       "dossier_code_sha256": "d4ca0032b29109bdb266ae76a8f2fa1e92a58f6eff859828b8f9611d277bc8b8",
       "dossier_doc_slots": [
@@ -46,13 +217,1518 @@
       ]
     },
     {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Compression.lean",
+      "source_sha256": "2c44e0e5f4f1c148eb98b1957e7cba6bd342310c9c5c8883f82035ab9a9325fb",
+      "source_lines": 139,
+      "reader_sha256": "2c44e0e5f4f1c148eb98b1957e7cba6bd342310c9c5c8883f82035ab9a9325fb",
+      "reader_lines": 139,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "c7a408013b5a13b28aa83c4b6aeb2372ac7d4372c5e3981a64b65d0f22c6f01f",
+      "dossier_code_sha256": "4557ad6711a195297bb6b4e4c411cd44334ea3c988f4bd89e5081ac67c472320",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/CorollaryB.lean",
+      "source_sha256": "0638d5562427d71d623b66e4fdb1e387a1a8fc1739057e5ea9598a92e1d9ec77",
+      "source_lines": 237,
+      "reader_sha256": "0638d5562427d71d623b66e4fdb1e387a1a8fc1739057e5ea9598a92e1d9ec77",
+      "reader_lines": 237,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "f6d43a6313b1f69e96283fc94550d2c4e20b1996215638245ad44a94383c0391",
+      "dossier_code_sha256": "73ee57d2fbac67645905685ff3b4598a36593eec3468eaa69b65102f668cae00",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/CorollaryC.lean",
+      "source_sha256": "f0281af7151bbbd54ef29c15258056a5ed9fa389a7137900bef7edf82bea6bd3",
+      "source_lines": 451,
+      "reader_sha256": "f0281af7151bbbd54ef29c15258056a5ed9fa389a7137900bef7edf82bea6bd3",
+      "reader_lines": 451,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "ecea4c7492de07dfdda3d2c60cd911b9eac2426af6f835e202fe6ccbf5142fec",
+      "dossier_code_sha256": "52e0b98707c4277fc12171ac513139727e0b91d45dacff45ed33a7960e7409bb",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "mod_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "mod_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "mod_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          258,
+          false,
+          "decl_doc"
+        ],
+        [
+          276,
+          false,
+          "mod_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Defs.lean",
+      "source_sha256": "0be3bc8245ba59df5c91658501c844abadb8dc33b7f1c4a360aed75f9b23e858",
+      "source_lines": 47,
+      "reader_sha256": "0be3bc8245ba59df5c91658501c844abadb8dc33b7f1c4a360aed75f9b23e858",
+      "reader_lines": 47,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "93af25d9a77e2183ca36c258ed42a418162fc1851b221b2b18a38b2670834cf0",
+      "dossier_code_sha256": "e153fa35bfb4c00c1151d1d526ae260111124540e44d004a785dde5c2959436a",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Headline.lean",
+      "source_sha256": "fbae313677e89bee661309199d06708051dafe79f72b2067ee29818c77834d7b",
+      "source_lines": 146,
+      "reader_sha256": "fbae313677e89bee661309199d06708051dafe79f72b2067ee29818c77834d7b",
+      "reader_lines": 146,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "9484789db1406db8ccda2347d9bd2095819f5761828f399878d38ebcb517a3c5",
+      "dossier_code_sha256": "035bf81e1f379855aedbc53aa88d1aec4807b0deea15d56f509d0cdcc3b9f29a",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/HessianAtPoint.lean",
+      "source_sha256": "c81c133055df49a179b7bbc16570a287a3e2d98c0a7e7a42e4a6a87ce268d584",
+      "source_lines": 633,
+      "reader_sha256": "c81c133055df49a179b7bbc16570a287a3e2d98c0a7e7a42e4a6a87ce268d584",
+      "reader_lines": 633,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "91eda62e25bd1e6119137cc212a729e33d6cc7c3dfa821338c885949d88593cf",
+      "dossier_code_sha256": "379895f32faa68d21373df8cf772fa7a7e19b9ccd6acd4e93a5c9b57f136f624",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "mod_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "mod_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "mod_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "mod_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          366,
+          false,
+          "mod_doc"
+        ],
+        [
+          366,
+          false,
+          "decl_doc"
+        ],
+        [
+          530,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/AmenabilityFreeFix.lean",
+      "source_sha256": "aa1306fd40174c1f2ae751e6872494c8720ba75f2adf0132d3534823c8e084e2",
+      "source_lines": 361,
+      "reader_sha256": "aa1306fd40174c1f2ae751e6872494c8720ba75f2adf0132d3534823c8e084e2",
+      "reader_lines": 361,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "166d7630f9598d5e23230e6e9ee8fe0115c749b8a38d81c189865b02a1836155",
+      "dossier_code_sha256": "613bc30af7ee6ba22f1fba7207ecb094e5bd6176bcc6da59c2c83d312093683c",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/ArvesonAdditivity.lean",
+      "source_sha256": "731b32704381d6b0d685f63d1ae5e39dc30a1c4e8f685d310b9de7ebd0f12554",
+      "source_lines": 1293,
+      "reader_sha256": "731b32704381d6b0d685f63d1ae5e39dc30a1c4e8f685d310b9de7ebd0f12554",
+      "reader_lines": 1293,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e769eeba91b73de69fe449d28a82fffb2bac00989267b26d60003bac912e300c",
+      "dossier_code_sha256": "e189d54293e02805e1947bc7ef73a7853a7a8676ee6cecf29d4183586a34d99d",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "mod_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ],
+        [
+          327,
+          false,
+          "decl_doc"
+        ],
+        [
+          408,
+          false,
+          "mod_doc"
+        ],
+        [
+          409,
+          false,
+          "decl_doc"
+        ],
+        [
+          687,
+          false,
+          "mod_doc"
+        ],
+        [
+          704,
+          false,
+          "decl_doc"
+        ],
+        [
+          739,
+          false,
+          "decl_doc"
+        ],
+        [
+          1030,
+          false,
+          "mod_doc"
+        ],
+        [
+          1031,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/BanachUltrapowerProps.lean",
+      "source_sha256": "6f1ed53a74a2ecfa8d32771c6496a27d73100559c8b20af7bd4f701884361ac2",
+      "source_lines": 1096,
+      "reader_sha256": "6f1ed53a74a2ecfa8d32771c6496a27d73100559c8b20af7bd4f701884361ac2",
+      "reader_lines": 1096,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "66481b86526639edeb439785a7780355cdb5159a7c39ed4617a0e109d2a07264",
+      "dossier_code_sha256": "9ff70957a4bdaac9bffe0011fa06b0347d934290e65426e1539b29d344a62947",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "mod_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "mod_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          390,
+          false,
+          "mod_doc"
+        ],
+        [
+          392,
+          false,
+          "decl_doc"
+        ],
+        [
+          527,
+          false,
+          "decl_doc"
+        ],
+        [
+          660,
+          false,
+          "decl_doc"
+        ],
+        [
+          732,
+          false,
+          "decl_doc"
+        ],
+        [
+          756,
+          false,
+          "decl_doc"
+        ],
+        [
+          763,
+          false,
+          "mod_doc"
+        ],
+        [
+          765,
+          false,
+          "decl_doc"
+        ],
+        [
+          781,
+          false,
+          "decl_doc"
+        ],
+        [
+          795,
+          false,
+          "decl_doc"
+        ],
+        [
+          830,
+          false,
+          "mod_doc"
+        ],
+        [
+          843,
+          false,
+          "decl_doc"
+        ],
+        [
+          917,
+          false,
+          "decl_doc"
+        ],
+        [
+          928,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/BandFilterAndUniversalSU2.lean",
+      "source_sha256": "754d1f32b8509d62c93e92f8a81037dc4c1584451d2a43d96053fd6f4da90933",
+      "source_lines": 2408,
+      "reader_sha256": "754d1f32b8509d62c93e92f8a81037dc4c1584451d2a43d96053fd6f4da90933",
+      "reader_lines": 2408,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "aa790de812ee09fa96f0f420bf912c4a2edb156e0421cad2408f554839c8cb7d",
+      "dossier_code_sha256": "d0302b6cd119715df2f822ee888ff8ffc02a536fe7b6fe3a52874897bc941007",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          332,
+          false,
+          "decl_doc"
+        ],
+        [
+          562,
+          false,
+          "decl_doc"
+        ],
+        [
+          677,
+          false,
+          "decl_doc"
+        ],
+        [
+          1122,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/BoundedBelowDim.lean",
+      "source_sha256": "7df094e2f6bf65a63675189790c806e485191799cf4ee1fcdcd47b0db1214eb1",
+      "source_lines": 6113,
+      "reader_sha256": "7df094e2f6bf65a63675189790c806e485191799cf4ee1fcdcd47b0db1214eb1",
+      "reader_lines": 6113,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "40600ee510289ae1ff7f98a0880c5e4b0db8b9779346648d2e8b46d5a5c0cbef",
+      "dossier_code_sha256": "e309bd30a4004ac7e36f897583a88a219c441c632b8f4323ac5e4863a95f6e49",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          279,
+          false,
+          "decl_doc"
+        ],
+        [
+          374,
+          false,
+          "decl_doc"
+        ],
+        [
+          497,
+          false,
+          "decl_doc"
+        ],
+        [
+          524,
+          false,
+          "decl_doc"
+        ],
+        [
+          572,
+          false,
+          "mod_doc"
+        ],
+        [
+          609,
+          false,
+          "decl_doc"
+        ],
+        [
+          623,
+          false,
+          "decl_doc"
+        ],
+        [
+          766,
+          false,
+          "decl_doc"
+        ],
+        [
+          840,
+          false,
+          "decl_doc"
+        ],
+        [
+          904,
+          false,
+          "mod_doc"
+        ],
+        [
+          905,
+          false,
+          "decl_doc"
+        ],
+        [
+          1044,
+          false,
+          "decl_doc"
+        ],
+        [
+          1122,
+          false,
+          "decl_doc"
+        ],
+        [
+          1139,
+          false,
+          "decl_doc"
+        ],
+        [
+          1168,
+          false,
+          "mod_doc"
+        ],
+        [
+          1170,
+          false,
+          "decl_doc"
+        ],
+        [
+          1184,
+          false,
+          "decl_doc"
+        ],
+        [
+          1188,
+          false,
+          "decl_doc"
+        ],
+        [
+          1326,
+          false,
+          "decl_doc"
+        ],
+        [
+          1679,
+          false,
+          "mod_doc"
+        ],
+        [
+          1681,
+          false,
+          "decl_doc"
+        ],
+        [
+          1687,
+          false,
+          "decl_doc"
+        ],
+        [
+          1693,
+          false,
+          "decl_doc"
+        ],
+        [
+          1697,
+          false,
+          "decl_doc"
+        ],
+        [
+          1712,
+          false,
+          "decl_doc"
+        ],
+        [
+          1719,
+          false,
+          "decl_doc"
+        ],
+        [
+          1726,
+          false,
+          "decl_doc"
+        ],
+        [
+          1970,
+          false,
+          "decl_doc"
+        ],
+        [
+          1982,
+          false,
+          "decl_doc"
+        ],
+        [
+          1984,
+          false,
+          "decl_doc"
+        ],
+        [
+          2050,
+          false,
+          "decl_doc"
+        ],
+        [
+          2056,
+          false,
+          "decl_doc"
+        ],
+        [
+          2061,
+          false,
+          "decl_doc"
+        ],
+        [
+          2080,
+          false,
+          "decl_doc"
+        ],
+        [
+          2162,
+          false,
+          "decl_doc"
+        ],
+        [
+          2303,
+          false,
+          "decl_doc"
+        ],
+        [
+          2502,
+          false,
+          "mod_doc"
+        ],
+        [
+          2505,
+          false,
+          "decl_doc"
+        ],
+        [
+          2550,
+          false,
+          "decl_doc"
+        ],
+        [
+          2659,
+          false,
+          "decl_doc"
+        ],
+        [
+          2663,
+          false,
+          "decl_doc"
+        ],
+        [
+          2715,
+          false,
+          "decl_doc"
+        ],
+        [
+          2841,
+          false,
+          "decl_doc"
+        ],
+        [
+          3197,
+          false,
+          "decl_doc"
+        ],
+        [
+          3545,
+          false,
+          "decl_doc"
+        ],
+        [
+          3572,
+          false,
+          "decl_doc"
+        ],
+        [
+          3577,
+          false,
+          "decl_doc"
+        ],
+        [
+          3583,
+          false,
+          "decl_doc"
+        ],
+        [
+          3602,
+          false,
+          "decl_doc"
+        ],
+        [
+          5034,
+          false,
+          "decl_doc"
+        ],
+        [
+          5479,
+          false,
+          "mod_doc"
+        ],
+        [
+          5479,
+          false,
+          "decl_doc"
+        ],
+        [
+          5492,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/CasimirDynkinBounds.lean",
+      "source_sha256": "614933f108466e37fff066b4601301dc9d219ba9ca9b906d09c27cc73ec03e77",
+      "source_lines": 388,
+      "reader_sha256": "614933f108466e37fff066b4601301dc9d219ba9ca9b906d09c27cc73ec03e77",
+      "reader_lines": 388,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "d44635976d72b4cfcdf0ca46c249123c41dc151f0fb321650393824577cb6b29",
+      "dossier_code_sha256": "6f08078aa5f98acef51664983cc30a8c8d0863006d52f8bc65c95715a0724c69",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          247,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/ComplexAndBranchBClosure.lean",
+      "source_sha256": "c0182eef9fda4b080f5bc3fb1e83aae8f79deef0e145e7049e8f895d49b24ea9",
+      "source_lines": 2286,
+      "reader_sha256": "c0182eef9fda4b080f5bc3fb1e83aae8f79deef0e145e7049e8f895d49b24ea9",
+      "reader_lines": 2286,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "b110e94c3e144a183b12fc7f4c91a2196ccb5c63f20280b389df6e6cfa9a1a14",
+      "dossier_code_sha256": "a4dcd71d13ea4ef17662136bc41284fea24a1cdd86d7c391c941c7d640f5804e",
+      "dossier_doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "mod_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          372,
+          false,
+          "decl_doc"
+        ],
+        [
+          406,
+          false,
+          "decl_doc"
+        ],
+        [
+          513,
+          false,
+          "decl_doc"
+        ],
+        [
+          1748,
+          false,
+          "decl_doc"
+        ],
+        [
+          2015,
+          false,
+          "decl_doc"
+        ],
+        [
+          2085,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/DyadicArvesonRigidity.lean",
+      "source_sha256": "22a75fcf2bb5de77c9c18be8d40f527dfbeb9c0dec5c1ad57004ec48f817548e",
+      "source_lines": 5252,
+      "reader_sha256": "22a75fcf2bb5de77c9c18be8d40f527dfbeb9c0dec5c1ad57004ec48f817548e",
+      "reader_lines": 5252,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "7da7d034903705f67ff46ac50cef4d7ba57540693934c07b22d305fe64581504",
+      "dossier_code_sha256": "596a75461e3d1f7b31dfe74ba685dbb8274b8abf78726a58b349f75e9bdc973d",
+      "dossier_doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          237,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
+          false,
+          "decl_doc"
+        ],
+        [
+          373,
+          false,
+          "decl_doc"
+        ],
+        [
+          387,
+          false,
+          "decl_doc"
+        ],
+        [
+          394,
+          false,
+          "mod_doc"
+        ],
+        [
+          395,
+          false,
+          "decl_doc"
+        ],
+        [
+          459,
+          false,
+          "decl_doc"
+        ],
+        [
+          463,
+          false,
+          "decl_doc"
+        ],
+        [
+          711,
+          false,
+          "decl_doc"
+        ],
+        [
+          795,
+          false,
+          "mod_doc"
+        ],
+        [
+          795,
+          false,
+          "decl_doc"
+        ],
+        [
+          989,
+          false,
+          "decl_doc"
+        ],
+        [
+          1190,
+          false,
+          "decl_doc"
+        ],
+        [
+          1222,
+          false,
+          "decl_doc"
+        ],
+        [
+          1229,
+          false,
+          "decl_doc"
+        ],
+        [
+          1258,
+          false,
+          "decl_doc"
+        ],
+        [
+          1259,
+          false,
+          "decl_doc"
+        ],
+        [
+          1288,
+          false,
+          "decl_doc"
+        ],
+        [
+          1293,
+          false,
+          "decl_doc"
+        ],
+        [
+          1295,
+          false,
+          "decl_doc"
+        ],
+        [
+          1417,
+          false,
+          "decl_doc"
+        ],
+        [
+          1470,
+          false,
+          "mod_doc"
+        ],
+        [
+          1472,
+          false,
+          "decl_doc"
+        ],
+        [
+          1555,
+          false,
+          "decl_doc"
+        ],
+        [
+          1560,
+          false,
+          "decl_doc"
+        ],
+        [
+          1595,
+          false,
+          "decl_doc"
+        ],
+        [
+          1621,
+          false,
+          "decl_doc"
+        ],
+        [
+          1633,
+          false,
+          "decl_doc"
+        ],
+        [
+          1657,
+          false,
+          "decl_doc"
+        ],
+        [
+          1665,
+          false,
+          "decl_doc"
+        ],
+        [
+          1696,
+          false,
+          "decl_doc"
+        ],
+        [
+          2003,
+          false,
+          "mod_doc"
+        ],
+        [
+          2005,
+          false,
+          "decl_doc"
+        ],
+        [
+          2050,
+          false,
+          "decl_doc"
+        ],
+        [
+          2099,
+          false,
+          "decl_doc"
+        ],
+        [
+          2200,
+          false,
+          "decl_doc"
+        ],
+        [
+          2275,
+          false,
+          "decl_doc"
+        ],
+        [
+          2434,
+          false,
+          "mod_doc"
+        ],
+        [
+          2437,
+          false,
+          "decl_doc"
+        ],
+        [
+          2829,
+          false,
+          "decl_doc"
+        ],
+        [
+          2952,
+          false,
+          "decl_doc"
+        ],
+        [
+          3014,
+          false,
+          "decl_doc"
+        ],
+        [
+          3049,
+          false,
+          "decl_doc"
+        ],
+        [
+          4572,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/Headline.lean",
+      "source_sha256": "646522352d17d3ef361954c32c2d93f30ecbac64ee06f5554548c48404ab85ac",
+      "source_lines": 133,
+      "reader_sha256": "646522352d17d3ef361954c32c2d93f30ecbac64ee06f5554548c48404ab85ac",
+      "reader_lines": 133,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "f73e5f0c05f8d37453be9ce90ac1493bdedb8dcbb4dfb51342d33d726db65b3c",
+      "dossier_code_sha256": "09d4e4712b15170e8e493346120be786a3d44c960bdcefacffc5db818c4c4bc3",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/HeadlineDefs.lean",
-      "source_sha256": "9505940e2dc6ebbd4a751049758616e51e60e14338b4e7a98d67a832bfc3d1bf",
-      "source_lines": 705,
-      "reader_sha256": "9505940e2dc6ebbd4a751049758616e51e60e14338b4e7a98d67a832bfc3d1bf",
-      "reader_lines": 705,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "52a947267676dc910d10ed27817dcb03d0fc30accdbe2eb90b993258d4bb4648",
+      "source_sha256": "7a5fedd4ba0d07f86d60caaf7bbefbb756d6dcaf90eb3072510eadc5a42e1cc9",
+      "source_lines": 706,
+      "reader_sha256": "7a5fedd4ba0d07f86d60caaf7bbefbb756d6dcaf90eb3072510eadc5a42e1cc9",
+      "reader_lines": 706,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "9505940e2dc6ebbd4a751049758616e51e60e14338b4e7a98d67a832bfc3d1bf",
       "dossier_code_sha256": "247074abc5cc3321c49e6126d1873ab4384c79b373e05db185415da2bc82198d",
       "dossier_doc_slots": [
         [
@@ -215,16 +1891,3405 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "9505940e2dc6ebbd4a751049758616e51e60e14338b4e7a98d67a832bfc3d1bf",
+        "52a947267676dc910d10ed27817dcb03d0fc30accdbe2eb90b993258d4bb4648"
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/HopfInvariant.lean",
+      "source_sha256": "bed65f0a25037ba0b2a5b271b6a91ff378d44bc9fe9e67e251f957e77daadf50",
+      "source_lines": 1889,
+      "reader_sha256": "bed65f0a25037ba0b2a5b271b6a91ff378d44bc9fe9e67e251f957e77daadf50",
+      "reader_lines": 1889,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "7ad8f7e983e9f78f68fa3a707375d9c6977bdfe6196d16d4bb0aadfd3c004ce7",
+      "dossier_code_sha256": "3aef1bce8996de4e1e260a52515645136bd14a3135854ce8bb3069b8534fd4b1",
+      "dossier_doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "mod_doc"
+        ],
+        [
+          248,
+          false,
+          "mod_doc"
+        ],
+        [
+          721,
+          false,
+          "mod_doc"
+        ],
+        [
+          990,
+          false,
+          "mod_doc"
+        ],
+        [
+          1173,
+          false,
+          "mod_doc"
+        ],
+        [
+          1336,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/InductiveLimitMT.lean",
+      "source_sha256": "26d2c9fce98c6b111abdc6efd58fd5750bdabeae4b26185e62929b5deb361ce5",
+      "source_lines": 2582,
+      "reader_sha256": "26d2c9fce98c6b111abdc6efd58fd5750bdabeae4b26185e62929b5deb361ce5",
+      "reader_lines": 2582,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "2b28929a898e6d74cce63c86890847e069bb148940c384dd83f9273ed5abb4b2",
+      "dossier_code_sha256": "5700f40a3813c307bb621f23e8f7dc04a739aafff12f5bbe7f2636fcd84fb874",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "mod_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          371,
+          false,
+          "decl_doc"
+        ],
+        [
+          377,
+          false,
+          "mod_doc"
+        ],
+        [
+          382,
+          false,
+          "decl_doc"
+        ],
+        [
+          498,
+          false,
+          "decl_doc"
+        ],
+        [
+          1061,
+          false,
+          "mod_doc"
+        ],
+        [
+          1087,
+          false,
+          "mod_doc"
+        ],
+        [
+          1089,
+          false,
+          "decl_doc"
+        ],
+        [
+          1099,
+          false,
+          "decl_doc"
+        ],
+        [
+          1110,
+          false,
+          "decl_doc"
+        ],
+        [
+          1113,
+          false,
+          "decl_doc"
+        ],
+        [
+          1114,
+          false,
+          "decl_doc"
+        ],
+        [
+          1116,
+          false,
+          "decl_doc"
+        ],
+        [
+          1130,
+          false,
+          "decl_doc"
+        ],
+        [
+          1157,
+          false,
+          "mod_doc"
+        ],
+        [
+          1157,
+          false,
+          "decl_doc"
+        ],
+        [
+          1195,
+          false,
+          "decl_doc"
+        ],
+        [
+          1198,
+          false,
+          "decl_doc"
+        ],
+        [
+          1398,
+          false,
+          "decl_doc"
+        ],
+        [
+          1403,
+          false,
+          "decl_doc"
+        ],
+        [
+          1432,
+          false,
+          "mod_doc"
+        ],
+        [
+          1432,
+          false,
+          "decl_doc"
+        ],
+        [
+          1469,
+          false,
+          "decl_doc"
+        ],
+        [
+          1669,
+          false,
+          "mod_doc"
+        ],
+        [
+          1669,
+          false,
+          "decl_doc"
+        ],
+        [
+          1672,
+          false,
+          "decl_doc"
+        ],
+        [
+          1677,
+          false,
+          "decl_doc"
+        ],
+        [
+          1679,
+          false,
+          "decl_doc"
+        ],
+        [
+          1681,
+          false,
+          "decl_doc"
+        ],
+        [
+          1702,
+          false,
+          "decl_doc"
+        ],
+        [
+          1719,
+          false,
+          "decl_doc"
+        ],
+        [
+          1760,
+          false,
+          "decl_doc"
+        ],
+        [
+          1840,
+          false,
+          "decl_doc"
+        ],
+        [
+          1913,
+          false,
+          "decl_doc"
+        ],
+        [
+          1953,
+          false,
+          "mod_doc"
+        ],
+        [
+          1953,
+          false,
+          "decl_doc"
+        ],
+        [
+          1992,
+          false,
+          "decl_doc"
+        ],
+        [
+          2028,
+          false,
+          "decl_doc"
+        ],
+        [
+          2199,
+          false,
+          "mod_doc"
+        ],
+        [
+          2199,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/JohnEllipsoid.lean",
+      "source_sha256": "64197d4a4534aca07500728ddf6b0bca4fcdb64765851cd9e9694c27f8b24770",
+      "source_lines": 911,
+      "reader_sha256": "64197d4a4534aca07500728ddf6b0bca4fcdb64765851cd9e9694c27f8b24770",
+      "reader_lines": 911,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "fc65260e03f8eab6e6529f648374f98f3d68399200ff3543d7a8f42a2aa0b6d9",
+      "dossier_code_sha256": "8b28cb844d8a1925731be44455c29022a444f2a83e826145e788a2995d31b45e",
+      "dossier_doc_slots": [
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "mod_doc"
+        ],
+        [
+          249,
+          false,
+          "mod_doc"
+        ],
+        [
+          330,
+          false,
+          "mod_doc"
+        ],
+        [
+          434,
+          false,
+          "mod_doc"
+        ],
+        [
+          598,
+          false,
+          "mod_doc"
+        ],
+        [
+          598,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/LTNormAnalytic.lean",
+      "source_sha256": "00835be47b206390001210b92ca2101af388b63fa9f6e3d0b0195571c8856ecc",
+      "source_lines": 1976,
+      "reader_sha256": "00835be47b206390001210b92ca2101af388b63fa9f6e3d0b0195571c8856ecc",
+      "reader_lines": 1976,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "74e3a1b25e2003cc53b62bc9657b405746f5f12de22ddede06db33aaf52ab3f4",
+      "dossier_code_sha256": "ea0ba3743e56ac5168f2533ada0ec976f8796a174e42b652ed5d3d210755c024",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "mod_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          324,
+          false,
+          "decl_doc"
+        ],
+        [
+          429,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ],
+        [
+          707,
+          false,
+          "decl_doc"
+        ],
+        [
+          729,
+          false,
+          "decl_doc"
+        ],
+        [
+          956,
+          false,
+          "mod_doc"
+        ],
+        [
+          957,
+          false,
+          "decl_doc"
+        ],
+        [
+          1010,
+          false,
+          "decl_doc"
+        ],
+        [
+          1244,
+          false,
+          "decl_doc"
+        ],
+        [
+          1518,
+          false,
+          "decl_doc"
+        ],
+        [
+          1552,
+          false,
+          "decl_doc"
+        ],
+        [
+          1773,
+          false,
+          "decl_doc"
+        ],
+        [
+          1831,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/LadderParabolaNMax.lean",
+      "source_sha256": "6168b44129c670bd60fafcd8057644769759012d7a7025717e4ac6a6732d28ed",
+      "source_lines": 410,
+      "reader_sha256": "6168b44129c670bd60fafcd8057644769759012d7a7025717e4ac6a6732d28ed",
+      "reader_lines": 410,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e4da7518b5a6894ea6ef9626c1a793b6155a9d4a7ff14bde1d6b3c61da9c4ac1",
+      "dossier_code_sha256": "d096de0ea55e551d51a5d233a0aced277adb3e7f93ed946edf330ce5d7a526cd",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/LorchMeanErgodic.lean",
+      "source_sha256": "8529660408918185929b83f9b50a12dd35d40369d2b02524adf904b898f47763",
+      "source_lines": 241,
+      "reader_sha256": "8529660408918185929b83f9b50a12dd35d40369d2b02524adf904b898f47763",
+      "reader_lines": 241,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "92b45e10190a792296ad70f671f0d48bde65ef687cf69e2c4b8655555c1db67e",
+      "dossier_code_sha256": "1a3ba439b5dfcd4144087202765f7058e690ede3ca6f27e5a3abc75b3cae3ea9",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/MicrotransitiveToLT.lean",
+      "source_sha256": "b71b9a27003fd42a153caf1cc40850a88aa54f4f456c8bc085201c913f69d01b",
+      "source_lines": 1280,
+      "reader_sha256": "b71b9a27003fd42a153caf1cc40850a88aa54f4f456c8bc085201c913f69d01b",
+      "reader_lines": 1280,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "ef6f6084ab4d4cbe5892f11a00d03e1ee1db3adf7e4ecb6fd488f2f7389c04b7",
+      "dossier_code_sha256": "183b9b3f71fe360f97b0f2aaa7e715d7987745523e699477577359c5b27dcb37",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          951,
+          false,
+          "decl_doc"
+        ],
+        [
+          1178,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/NewtonBCH.lean",
+      "source_sha256": "35a283485065f8d1d708f3e77f760641e13375bdad399063c4d72acf25b6bd57",
+      "source_lines": 948,
+      "reader_sha256": "35a283485065f8d1d708f3e77f760641e13375bdad399063c4d72acf25b6bd57",
+      "reader_lines": 948,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "9d4074d5e73cf61cb1fd82d70712ce630f4c84e93d21c45baa437ee1527cf763",
+      "dossier_code_sha256": "53749551c125ebf75565dd7471f97d5ac9b478e4c0cb9bda11101e012e7e7998",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          450,
+          false,
+          "decl_doc"
+        ],
+        [
+          495,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/NonHermitianLaw.lean",
+      "source_sha256": "a28e5647554de2f5835482111d74f782ee3f87e3fda811237027cf201fae3617",
+      "source_lines": 882,
+      "reader_sha256": "a28e5647554de2f5835482111d74f782ee3f87e3fda811237027cf201fae3617",
+      "reader_lines": 882,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "8f8612e3fc0c1d72e52b25950676a6f0aa2e827051ec177730b46f08292cc748",
+      "dossier_code_sha256": "7308576648df1f295cc35473b755bac5c5603f350d3a51ce61db0ffd707856c3",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          234,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "decl_doc"
+        ],
+        [
+          383,
+          false,
+          "decl_doc"
+        ],
+        [
+          447,
+          false,
+          "decl_doc"
+        ],
+        [
+          643,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/RademacherWeakStar.lean",
+      "source_sha256": "8d6d7d1446bb4d22c41c500b1565a26c44ec10abe481314d415ddec79ca10545",
+      "source_lines": 1826,
+      "reader_sha256": "8d6d7d1446bb4d22c41c500b1565a26c44ec10abe481314d415ddec79ca10545",
+      "reader_lines": 1826,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "2b31b3cc7519da6045eaa6b327ff659359cbcb7fe302ed03c87bc1450a61e363",
+      "dossier_code_sha256": "1b7c0976fea9c771d7f86e455ac1ebb6f52a69478ad19c37713e2c639d0ff940",
+      "dossier_doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "mod_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ],
+        [
+          322,
+          false,
+          "mod_doc"
+        ],
+        [
+          323,
+          false,
+          "decl_doc"
+        ],
+        [
+          340,
+          false,
+          "decl_doc"
+        ],
+        [
+          364,
+          false,
+          "decl_doc"
+        ],
+        [
+          388,
+          false,
+          "decl_doc"
+        ],
+        [
+          405,
+          false,
+          "decl_doc"
+        ],
+        [
+          567,
+          false,
+          "mod_doc"
+        ],
+        [
+          568,
+          false,
+          "decl_doc"
+        ],
+        [
+          652,
+          false,
+          "decl_doc"
+        ],
+        [
+          668,
+          false,
+          "decl_doc"
+        ],
+        [
+          701,
+          false,
+          "decl_doc"
+        ],
+        [
+          967,
+          false,
+          "decl_doc"
+        ],
+        [
+          1255,
+          false,
+          "decl_doc"
+        ],
+        [
+          1516,
+          false,
+          "decl_doc"
+        ],
+        [
+          1635,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/SinclairSpectralRadius.lean",
+      "source_sha256": "4ddf2ff726c99b9f2f237bfbd757a25389234afc8fef3c1372c8052bdf6d3784",
+      "source_lines": 2341,
+      "reader_sha256": "4ddf2ff726c99b9f2f237bfbd757a25389234afc8fef3c1372c8052bdf6d3784",
+      "reader_lines": 2341,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "a6c850df5f8dd8178395bb6b63795cb36b097a703e4d7e63805ef4c8e6044dec",
+      "dossier_code_sha256": "ad0d4b22d7462f0864e557d8ef91005828ce5a1f6d2df5216d7ada4f2f8638bb",
+      "dossier_doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          341,
+          false,
+          "decl_doc"
+        ],
+        [
+          401,
+          false,
+          "mod_doc"
+        ],
+        [
+          402,
+          false,
+          "decl_doc"
+        ],
+        [
+          404,
+          false,
+          "decl_doc"
+        ],
+        [
+          406,
+          false,
+          "decl_doc"
+        ],
+        [
+          515,
+          false,
+          "decl_doc"
+        ],
+        [
+          537,
+          false,
+          "decl_doc"
+        ],
+        [
+          580,
+          false,
+          "decl_doc"
+        ],
+        [
+          902,
+          false,
+          "mod_doc"
+        ],
+        [
+          903,
+          false,
+          "decl_doc"
+        ],
+        [
+          940,
+          false,
+          "decl_doc"
+        ],
+        [
+          1092,
+          false,
+          "mod_doc"
+        ],
+        [
+          1093,
+          false,
+          "decl_doc"
+        ],
+        [
+          1096,
+          false,
+          "decl_doc"
+        ],
+        [
+          1127,
+          false,
+          "decl_doc"
+        ],
+        [
+          1272,
+          false,
+          "decl_doc"
+        ],
+        [
+          1398,
+          false,
+          "decl_doc"
+        ],
+        [
+          1458,
+          false,
+          "decl_doc"
+        ],
+        [
+          1506,
+          false,
+          "mod_doc"
+        ],
+        [
+          1507,
+          false,
+          "decl_doc"
+        ],
+        [
+          1622,
+          false,
+          "decl_doc"
+        ],
+        [
+          2085,
+          false,
+          "mod_doc"
+        ],
+        [
+          2086,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/SolvableAbelian.lean",
+      "source_sha256": "8f6d7da54ad869006e2796dc48efe457d73a94f266fb9935165ccc50572135fc",
+      "source_lines": 309,
+      "reader_sha256": "8f6d7da54ad869006e2796dc48efe457d73a94f266fb9935165ccc50572135fc",
+      "reader_lines": 309,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "a48f0bc41241e432209255490c4dc52584b2ce8b92336ab06fc3d3d9d9d6c2dd",
+      "dossier_code_sha256": "032034f4033374b15ac7ba89482de9ed8a9951c90815a9608581679561f7dc06",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/StatementDefs.lean",
+      "source_sha256": "89dc856fabde3b23b04e63873a300d4cf723d2ee6fd13b4cf405bd42ebba9326",
+      "source_lines": 184,
+      "reader_sha256": "89dc856fabde3b23b04e63873a300d4cf723d2ee6fd13b4cf405bd42ebba9326",
+      "reader_lines": 184,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "b7c8eb387e4d085ea483450124fb3718a5f0a918e94b13438857aea689665434",
+      "dossier_code_sha256": "c806325b51624ffb09e99da4b73546710a99ff1fa3e7fba2cb88ffa7f6d0046f",
+      "dossier_doc_slots": [
+        [
+          22,
+          false,
+          "mod_doc"
+        ],
+        [
+          29,
+          false,
+          "mod_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "mod_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "mod_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "mod_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BA15Isotropy.lean",
+      "source_sha256": "71299e5d0fd9ffb33fa2cee112e5a69addc03dc9cf652f7ac5ca1d0c0150f958",
+      "source_lines": 4560,
+      "reader_sha256": "71299e5d0fd9ffb33fa2cee112e5a69addc03dc9cf652f7ac5ca1d0c0150f958",
+      "reader_lines": 4560,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "a3408f917b898f3df367fe0a9b3db27965af3cc806e509c03647dd4279ab7259",
+      "dossier_code_sha256": "b967ae46f40150ffc7c60036d5e022c4cdb83d6dbd0b2393a4d8541ca425048d",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          317,
+          false,
+          "decl_doc"
+        ],
+        [
+          399,
+          false,
+          "decl_doc"
+        ],
+        [
+          415,
+          false,
+          "decl_doc"
+        ],
+        [
+          523,
+          false,
+          "decl_doc"
+        ],
+        [
+          656,
+          false,
+          "decl_doc"
+        ],
+        [
+          663,
+          false,
+          "decl_doc"
+        ],
+        [
+          848,
+          false,
+          "decl_doc"
+        ],
+        [
+          937,
+          false,
+          "decl_doc"
+        ],
+        [
+          956,
+          false,
+          "decl_doc"
+        ],
+        [
+          966,
+          false,
+          "decl_doc"
+        ],
+        [
+          1507,
+          false,
+          "decl_doc"
+        ],
+        [
+          1864,
+          false,
+          "decl_doc"
+        ],
+        [
+          2006,
+          false,
+          "decl_doc"
+        ],
+        [
+          3132,
+          false,
+          "decl_doc"
+        ],
+        [
+          3159,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BB3FlowAndLadder.lean",
+      "source_sha256": "3d9ad74d847c91e0f8972ba546ccabaacb99bc4806e08dca1adba6926f095d69",
+      "source_lines": 2928,
+      "reader_sha256": "3d9ad74d847c91e0f8972ba546ccabaacb99bc4806e08dca1adba6926f095d69",
+      "reader_lines": 2928,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "52bcba5e58706a0a7f29d461eed79e64d81b104d3464d7871336614c03f189fd",
+      "dossier_code_sha256": "aace6532a972f5b7a61769e284d9abd1a671e6ce6e37ca7526ced22513eaaa60",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          434,
+          false,
+          "decl_doc"
+        ],
+        [
+          443,
+          false,
+          "decl_doc"
+        ],
+        [
+          445,
+          false,
+          "decl_doc"
+        ],
+        [
+          537,
+          false,
+          "decl_doc"
+        ],
+        [
+          584,
+          false,
+          "decl_doc"
+        ],
+        [
+          655,
+          false,
+          "decl_doc"
+        ],
+        [
+          1181,
+          false,
+          "decl_doc"
+        ],
+        [
+          1622,
+          false,
+          "decl_doc"
+        ],
+        [
+          1653,
+          false,
+          "decl_doc"
+        ],
+        [
+          1694,
+          false,
+          "decl_doc"
+        ],
+        [
+          1831,
+          false,
+          "decl_doc"
+        ],
+        [
+          2016,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BB3UniversalSU2.lean",
+      "source_sha256": "5c4513ea4eb9d3f103bdae36b7b6459cc0b9c733e11c53083e25a9ef96d8455f",
+      "source_lines": 5416,
+      "reader_sha256": "5c4513ea4eb9d3f103bdae36b7b6459cc0b9c733e11c53083e25a9ef96d8455f",
+      "reader_lines": 5416,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "0120c9a7a2f58679b77969c9ba14e3937d9c0b29b049368caad49e138c8b28f6",
+      "dossier_code_sha256": "97c2aaad211de02954b99aea5982dc3288f2d254a9ed5b1169d78ded3250538b",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          257,
+          false,
+          "decl_doc"
+        ],
+        [
+          431,
+          false,
+          "decl_doc"
+        ],
+        [
+          539,
+          false,
+          "decl_doc"
+        ],
+        [
+          556,
+          false,
+          "decl_doc"
+        ],
+        [
+          1048,
+          false,
+          "decl_doc"
+        ],
+        [
+          1069,
+          false,
+          "decl_doc"
+        ],
+        [
+          1073,
+          false,
+          "decl_doc"
+        ],
+        [
+          1093,
+          false,
+          "decl_doc"
+        ],
+        [
+          1123,
+          false,
+          "decl_doc"
+        ],
+        [
+          1142,
+          false,
+          "decl_doc"
+        ],
+        [
+          1185,
+          false,
+          "decl_doc"
+        ],
+        [
+          1506,
+          false,
+          "decl_doc"
+        ],
+        [
+          1764,
+          false,
+          "decl_doc"
+        ],
+        [
+          1887,
+          false,
+          "decl_doc"
+        ],
+        [
+          2088,
+          false,
+          "decl_doc"
+        ],
+        [
+          2265,
+          false,
+          "decl_doc"
+        ],
+        [
+          2499,
+          false,
+          "decl_doc"
+        ],
+        [
+          2684,
+          false,
+          "decl_doc"
+        ],
+        [
+          2700,
+          false,
+          "decl_doc"
+        ],
+        [
+          2706,
+          false,
+          "decl_doc"
+        ],
+        [
+          2784,
+          false,
+          "decl_doc"
+        ],
+        [
+          2795,
+          false,
+          "decl_doc"
+        ],
+        [
+          2800,
+          false,
+          "decl_doc"
+        ],
+        [
+          3001,
+          false,
+          "decl_doc"
+        ],
+        [
+          3073,
+          false,
+          "decl_doc"
+        ],
+        [
+          3093,
+          false,
+          "decl_doc"
+        ],
+        [
+          4802,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BBandFilter.lean",
+      "source_sha256": "820c4f49c91522a411a914ca0a82e9bb61f001dc79d65140d96af8c50d74b664",
+      "source_lines": 4653,
+      "reader_sha256": "820c4f49c91522a411a914ca0a82e9bb61f001dc79d65140d96af8c50d74b664",
+      "reader_lines": 4653,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "4f7aa5af917de626cce5548e32dfa742b62ec45001b880988dc499cea10c3582",
+      "dossier_code_sha256": "dcb35a07daea41ea0e53475f0941c269a09058a8936a44bc65c28c01338b568b",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          478,
+          false,
+          "decl_doc"
+        ],
+        [
+          481,
+          false,
+          "decl_doc"
+        ],
+        [
+          489,
+          false,
+          "decl_doc"
+        ],
+        [
+          968,
+          false,
+          "decl_doc"
+        ],
+        [
+          1196,
+          false,
+          "decl_doc"
+        ],
+        [
+          1197,
+          false,
+          "decl_doc"
+        ],
+        [
+          1289,
+          false,
+          "decl_doc"
+        ],
+        [
+          1297,
+          false,
+          "decl_doc"
+        ],
+        [
+          1305,
+          false,
+          "decl_doc"
+        ],
+        [
+          1509,
+          false,
+          "decl_doc"
+        ],
+        [
+          1528,
+          false,
+          "decl_doc"
+        ],
+        [
+          1604,
+          false,
+          "decl_doc"
+        ],
+        [
+          1611,
+          false,
+          "decl_doc"
+        ],
+        [
+          1680,
+          false,
+          "decl_doc"
+        ],
+        [
+          1838,
+          false,
+          "decl_doc"
+        ],
+        [
+          1844,
+          false,
+          "decl_doc"
+        ],
+        [
+          2399,
+          false,
+          "decl_doc"
+        ],
+        [
+          2440,
+          false,
+          "decl_doc"
+        ],
+        [
+          2470,
+          false,
+          "decl_doc"
+        ],
+        [
+          2638,
+          false,
+          "decl_doc"
+        ],
+        [
+          2674,
+          false,
+          "decl_doc"
+        ],
+        [
+          2680,
+          false,
+          "decl_doc"
+        ],
+        [
+          2746,
+          false,
+          "decl_doc"
+        ],
+        [
+          2807,
+          false,
+          "decl_doc"
+        ],
+        [
+          2839,
+          false,
+          "decl_doc"
+        ],
+        [
+          3050,
+          false,
+          "decl_doc"
+        ],
+        [
+          3052,
+          false,
+          "decl_doc"
+        ],
+        [
+          3055,
+          false,
+          "decl_doc"
+        ],
+        [
+          3088,
+          false,
+          "decl_doc"
+        ],
+        [
+          3189,
+          false,
+          "decl_doc"
+        ],
+        [
+          3255,
+          false,
+          "decl_doc"
+        ],
+        [
+          3282,
+          false,
+          "decl_doc"
+        ],
+        [
+          3357,
+          false,
+          "decl_doc"
+        ],
+        [
+          3592,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BCocycleLift.lean",
+      "source_sha256": "7433cda62c4c3ee1afcae38b2a10d340d7a1a36720bf7cb426664badc84fcf9b",
+      "source_lines": 321,
+      "reader_sha256": "7433cda62c4c3ee1afcae38b2a10d340d7a1a36720bf7cb426664badc84fcf9b",
+      "reader_lines": 321,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "54f1a491b838a5fd4bf2c46d6594c1bf442ed421f6f0db58804f6da60b82b0bc",
+      "dossier_code_sha256": "9447097500e3dde63fec9c8d3e5b9e247446b61cebaa160aecb499e5d3647220",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          221,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BComplexAndClosure.lean",
+      "source_sha256": "1a8ea0db3b7d196e98cb2e8323ce1f11f1ae2de69bebb92b375b5f971425dcd1",
+      "source_lines": 2154,
+      "reader_sha256": "1a8ea0db3b7d196e98cb2e8323ce1f11f1ae2de69bebb92b375b5f971425dcd1",
+      "reader_lines": 2154,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e7508405403701eeb8ab90016ee641676b4a803af1106732eaf079b7fce6ddd1",
+      "dossier_code_sha256": "ef640d6f08ffa26f916ae12763cb532f73d76e257e6508fab8b6011d1320d503",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "mod_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          279,
+          false,
+          "decl_doc"
+        ],
+        [
+          770,
+          false,
+          "mod_doc"
+        ],
+        [
+          771,
+          false,
+          "decl_doc"
+        ],
+        [
+          873,
+          false,
+          "decl_doc"
+        ],
+        [
+          947,
+          false,
+          "decl_doc"
+        ],
+        [
+          1151,
+          false,
+          "decl_doc"
+        ],
+        [
+          1225,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BComplexify.lean",
+      "source_sha256": "039f6a67a4c8d702ac49e518c2a9843c390006d6ff99ea16ee311d1f4961c431",
+      "source_lines": 952,
+      "reader_sha256": "039f6a67a4c8d702ac49e518c2a9843c390006d6ff99ea16ee311d1f4961c431",
+      "reader_lines": 952,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "957c34ec1436e9e829da36996c68f3fd494729ca2cee3568b90e5e555126d74a",
+      "dossier_code_sha256": "8079ef761bc797bbbb9e32e079efdd73cf168933f593b179bfbce378363bbb37",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          361,
+          false,
+          "decl_doc"
+        ],
+        [
+          396,
+          false,
+          "decl_doc"
+        ],
+        [
+          467,
+          false,
+          "decl_doc"
+        ],
+        [
+          553,
+          false,
+          "decl_doc"
+        ],
+        [
+          586,
+          false,
+          "decl_doc"
+        ],
+        [
+          681,
+          false,
+          "decl_doc"
+        ],
+        [
+          753,
+          false,
+          "decl_doc"
+        ],
+        [
+          763,
+          false,
+          "decl_doc"
+        ],
+        [
+          812,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BDyadicAndComplexT1.lean",
+      "source_sha256": "e183b82a25cbc55bee55cc2be6acc1d876b7a15e4b2dd66f5063e25b36859bb4",
+      "source_lines": 2603,
+      "reader_sha256": "e183b82a25cbc55bee55cc2be6acc1d876b7a15e4b2dd66f5063e25b36859bb4",
+      "reader_lines": 2603,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "d2dd8a9d7cba9c5dc20f0e34ec7ba64dac84ab5f4ee3cc155963a4067e926e60",
+      "dossier_code_sha256": "933855cf99419e0e33ad72d12eb444f91ddf9dc85390883c46fb0956d873b6ea",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          415,
+          false,
+          "mod_doc"
+        ],
+        [
+          417,
+          false,
+          "decl_doc"
+        ],
+        [
+          519,
+          false,
+          "decl_doc"
+        ],
+        [
+          584,
+          false,
+          "mod_doc"
+        ],
+        [
+          586,
+          false,
+          "decl_doc"
+        ],
+        [
+          1477,
+          false,
+          "mod_doc"
+        ],
+        [
+          1478,
+          false,
+          "decl_doc"
+        ],
+        [
+          1501,
+          false,
+          "decl_doc"
+        ],
+        [
+          1881,
+          false,
+          "mod_doc"
+        ],
+        [
+          1882,
+          false,
+          "decl_doc"
+        ],
+        [
+          1915,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BExpGroupAndProj.lean",
+      "source_sha256": "0782e014493b5405bb8d6ca9e126603bf74afbc27a85cf36cba08ce9b9408121",
+      "source_lines": 594,
+      "reader_sha256": "0782e014493b5405bb8d6ca9e126603bf74afbc27a85cf36cba08ce9b9408121",
+      "reader_lines": 594,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "dd752c102a11eaa9df0aecbf91af5a8649d1fc649e896829d00ca05d23ce5927",
+      "dossier_code_sha256": "bbb90a07d6b263727abd17eebc819797bc7dda278cf6b08782596644381b0a01",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ],
+        [
+          292,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
+          false,
+          "decl_doc"
+        ],
+        [
+          333,
+          false,
+          "decl_doc"
+        ],
+        [
+          342,
+          false,
+          "decl_doc"
+        ],
+        [
+          381,
+          false,
+          "decl_doc"
+        ],
+        [
+          396,
+          false,
+          "decl_doc"
+        ],
+        [
+          437,
+          false,
+          "decl_doc"
+        ],
+        [
+          456,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BInfiniteIsotropy.lean",
+      "source_sha256": "190ee36d8f1bfd1a5146f9a89dcff73230cb5f072ba7400515fb8d5c8d1a2bf7",
+      "source_lines": 2847,
+      "reader_sha256": "190ee36d8f1bfd1a5146f9a89dcff73230cb5f072ba7400515fb8d5c8d1a2bf7",
+      "reader_lines": 2847,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "4f7e871cb7e8c609ddc6d637f8ca3d76a1ccd5b6049b2ca6dbb2ed05e3c6cbde",
+      "dossier_code_sha256": "4fb1375101ff7ca0a6cdf36408d05f8b8f29b822874536aedf38490e79f0142d",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ],
+        [
+          510,
+          false,
+          "decl_doc"
+        ],
+        [
+          514,
+          false,
+          "decl_doc"
+        ],
+        [
+          558,
+          false,
+          "decl_doc"
+        ],
+        [
+          2269,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BInvolutionIdeals.lean",
+      "source_sha256": "f326774262b76303eb2461f558fe8528aa7048272c179212e121ac95a9c4de15",
+      "source_lines": 2315,
+      "reader_sha256": "f326774262b76303eb2461f558fe8528aa7048272c179212e121ac95a9c4de15",
+      "reader_lines": 2315,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "6ddfd366f599f2ee3992b598be9e344624e8d96ea46c844e09695842a65409de",
+      "dossier_code_sha256": "1ea078fa69d94509a1507dd36424dc13edf5553b771934dddfb08e8c8fad3dd7",
+      "dossier_doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "decl_doc"
+        ],
+        [
+          347,
+          false,
+          "decl_doc"
+        ],
+        [
+          936,
+          false,
+          "decl_doc"
+        ],
+        [
+          1588,
+          false,
+          "decl_doc"
+        ],
+        [
+          2139,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BIrreducibility.lean",
+      "source_sha256": "e0ffce7a8be83d0a23badbf49eb8dd30d35c29a96ba9cfc37364a71aca1bd83e",
+      "source_lines": 712,
+      "reader_sha256": "e0ffce7a8be83d0a23badbf49eb8dd30d35c29a96ba9cfc37364a71aca1bd83e",
+      "reader_lines": 712,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "03b6b9892dc4c6183f0fc0338a9badcce3da42b6dc9305dd111485c9d407c2f3",
+      "dossier_code_sha256": "3e1fdeb73f6caec2e1c70c7d0def874ae833fdc60395df2fbbe37e70eeeb447a",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          336,
+          false,
+          "decl_doc"
+        ],
+        [
+          564,
+          false,
+          "decl_doc"
+        ],
+        [
+          581,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BOrbitTransitive.lean",
+      "source_sha256": "0090b4b516a7711ac562750676f3f4fea158c9004e6c0ce1244be0b5ef2915ff",
+      "source_lines": 107,
+      "reader_sha256": "0090b4b516a7711ac562750676f3f4fea158c9004e6c0ce1244be0b5ef2915ff",
+      "reader_lines": 107,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e1c96bf2c25cf8acc9957881b18b5b44313d15316f199e79b8844193c6e40609",
+      "dossier_code_sha256": "fa3055766e1388cb709891de1cd6ee9564bd991841a9388f820a87e3a6fc8b71",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BOscData.lean",
+      "source_sha256": "c5a443b1ea7a0e721f9fcdf7eeb8c52019cc309a561e7ad90254985b7a664138",
+      "source_lines": 847,
+      "reader_sha256": "c5a443b1ea7a0e721f9fcdf7eeb8c52019cc309a561e7ad90254985b7a664138",
+      "reader_lines": 847,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "7e5cba66992c942cb52b54d3337ff5aa6fc2c52b2cfcebfa8c64d152dea014f7",
+      "dossier_code_sha256": "53974b9781367238a028946811ca1967bc44b0f13791227efbff8c9fe7982b07",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          329,
+          false,
+          "decl_doc"
+        ],
+        [
+          346,
+          false,
+          "decl_doc"
+        ],
+        [
+          351,
+          false,
+          "decl_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ],
+        [
+          376,
+          false,
+          "decl_doc"
+        ],
+        [
+          413,
+          false,
+          "decl_doc"
+        ],
+        [
+          422,
+          false,
+          "decl_doc"
+        ],
+        [
+          425,
+          false,
+          "decl_doc"
+        ],
+        [
+          515,
+          false,
+          "decl_doc"
+        ],
+        [
+          524,
+          false,
+          "decl_doc"
+        ],
+        [
+          622,
+          false,
+          "decl_doc"
+        ],
+        [
+          687,
+          false,
+          "decl_doc"
+        ],
+        [
+          689,
+          false,
+          "decl_doc"
+        ],
+        [
+          706,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BOsculatingJets.lean",
+      "source_sha256": "e1207cdaf22faa904c1f523b9abde44ac78ec7f8c5916e52a7b1cde3fd42e03a",
+      "source_lines": 620,
+      "reader_sha256": "e1207cdaf22faa904c1f523b9abde44ac78ec7f8c5916e52a7b1cde3fd42e03a",
+      "reader_lines": 620,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "2d3fdb509b231f9b08d69cd4f627b365911b42da5f71aed129d0efa113022f07",
+      "dossier_code_sha256": "6097fa34597f58d216dbe7a576dcb2e3154e36828097505f45b314b60aab757f",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          257,
+          false,
+          "decl_doc"
+        ],
+        [
+          274,
+          false,
+          "decl_doc"
+        ],
+        [
+          281,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          305,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
+          false,
+          "decl_doc"
+        ],
+        [
+          338,
+          false,
+          "decl_doc"
+        ],
+        [
+          415,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BQuatAction.lean",
+      "source_sha256": "9716e255cae06564ada87b3714c8f7e9a557a8a8d86ae6599ca0270bc8776035",
+      "source_lines": 393,
+      "reader_sha256": "9716e255cae06564ada87b3714c8f7e9a557a8a8d86ae6599ca0270bc8776035",
+      "reader_lines": 393,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "2a5432a946dbe481442728215c74a73d63222757774e08ed7a6018861e6f4f23",
+      "dossier_code_sha256": "0bc517e818fb111535ec0c8ee1ed4a7b05e505922df34375f51df32a980ba6e3",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "decl_doc"
+        ],
+        [
+          272,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BSU2Rep.lean",
+      "source_sha256": "6177c18a25f631ed93edfeaf3fc03f8c3e0083951a4c93c6963b0dff36bd2d01",
+      "source_lines": 1762,
+      "reader_sha256": "6177c18a25f631ed93edfeaf3fc03f8c3e0083951a4c93c6963b0dff36bd2d01",
+      "reader_lines": 1762,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "1711f9e4a09e7a7d88d53b34eb84c8feff728e0df8281c1716ff52534550144e",
+      "dossier_code_sha256": "efb30116a0771c4b528109af2c0c756748da05ef96c6bfb89ee42a32c224a74c",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          753,
+          false,
+          "decl_doc"
+        ],
+        [
+          889,
+          false,
+          "decl_doc"
+        ],
+        [
+          914,
+          false,
+          "decl_doc"
+        ],
+        [
+          1010,
+          false,
+          "decl_doc"
+        ],
+        [
+          1058,
+          false,
+          "decl_doc"
+        ],
+        [
+          1319,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BSliceKillAndSchur.lean",
+      "source_sha256": "045dc7af8dc8e997c2815628cd8265c649eec8f3b5f775d50831ae64c18a719c",
+      "source_lines": 1534,
+      "reader_sha256": "045dc7af8dc8e997c2815628cd8265c649eec8f3b5f775d50831ae64c18a719c",
+      "reader_lines": 1534,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "21e848926187e840b598ae11afbc755761808d11655b77d089607382cd6c7a55",
+      "dossier_code_sha256": "518a09ee6dc94820230d85081609d964269fd751a0d928781fea91948e339e89",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          699,
+          false,
+          "decl_doc"
+        ],
+        [
+          1002,
+          false,
+          "decl_doc"
+        ],
+        [
+          1090,
+          false,
+          "decl_doc"
+        ],
+        [
+          1173,
+          false,
+          "decl_doc"
+        ],
+        [
+          1248,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BSpectralKit.lean",
+      "source_sha256": "5cec2cc54a70730186c9f454b1cc28c480283e66b26449de739d8436d56db9da",
+      "source_lines": 940,
+      "reader_sha256": "5cec2cc54a70730186c9f454b1cc28c480283e66b26449de739d8436d56db9da",
+      "reader_lines": 940,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "d0af78c05346e99e803ce7d621807f44c18135da2b674d48ba714797c65d65ee",
+      "dossier_code_sha256": "f2fb2c69cbeee9ec6b8498d9aabca58559515c82f0047c9dab4889835786bc6c",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          329,
+          false,
+          "decl_doc"
+        ],
+        [
+          377,
+          false,
+          "decl_doc"
+        ],
+        [
+          411,
+          false,
+          "decl_doc"
+        ],
+        [
+          444,
+          false,
+          "decl_doc"
+        ],
+        [
+          478,
+          false,
+          "decl_doc"
+        ],
+        [
+          738,
+          false,
+          "decl_doc"
+        ],
+        [
+          776,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BUltraJets.lean",
+      "source_sha256": "4e3adc207a8906018c80b379ad5ec14acbc27f89024d35387658063fa6ea944f",
+      "source_lines": 671,
+      "reader_sha256": "4e3adc207a8906018c80b379ad5ec14acbc27f89024d35387658063fa6ea944f",
+      "reader_lines": 671,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "1be5d3c8db6bce3343b8eed6ba7cdc5d9ddfd621b99ded673deafbab4d65b64e",
+      "dossier_code_sha256": "1dd47ef8c1198ca401405393436382d6e8e2d2df65a339d7345af4fb43261729",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          352,
+          false,
+          "decl_doc"
+        ],
+        [
+          531,
+          false,
+          "decl_doc"
+        ],
+        [
+          562,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Problem15/W2BUltrapowerKit.lean",
+      "source_sha256": "a11cf31a1fe1e0ffc96e465e3c0ca6ef43173820627ce30925de33832dee3a9d",
+      "source_lines": 380,
+      "reader_sha256": "a11cf31a1fe1e0ffc96e465e3c0ca6ef43173820627ce30925de33832dee3a9d",
+      "reader_lines": 380,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e48422706d9bbc01e4fd17c8b27f2899efe5453a3db5c249cdd65d1189b2b5d6",
+      "dossier_code_sha256": "c5be0c4dae05956dda2965cce209f6bb28823136f6ad41f46949f0cd104d80dd",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          234,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/Sanity.lean",
+      "source_sha256": "47f3916f18659109f424a8488b0846ffda7d0db8d74791dbce75964bfa3f3600",
+      "source_lines": 482,
+      "reader_sha256": "47f3916f18659109f424a8488b0846ffda7d0db8d74791dbce75964bfa3f3600",
+      "reader_lines": 482,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "3d27e52614510a3ed7aaf5bfe53063b57c62291ccc2ff88f16458c4d4b7757f7",
+      "dossier_code_sha256": "efb3ef2bdfd49d7379c8209792a6c4b392cbc0aaf9b8725880f88a34e3a8afde",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "mod_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "mod_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "mod_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "mod_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "mod_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          215,
+          false,
+          "decl_doc"
+        ],
+        [
+          221,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "mod_doc"
+        ]
       ]
     },
     {
       "path": "MicrotransitiveBanachSpacesAreHilbert/Statements.lean",
-      "source_sha256": "c562209ea7221668d5a6174cf4417cf36ebf059fb32985d74b05330e0a02cba7",
+      "source_sha256": "bba3b9816293fada153d40569326a3fd21cc5856093e2942923238b4a89690eb",
       "source_lines": 116,
-      "reader_sha256": "c562209ea7221668d5a6174cf4417cf36ebf059fb32985d74b05330e0a02cba7",
+      "reader_sha256": "bba3b9816293fada153d40569326a3fd21cc5856093e2942923238b4a89690eb",
       "reader_lines": 116,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "4e9555b2f6084897b9a7a5b388a0afef03937d885f7004318f5845eb8d4853dd",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "c562209ea7221668d5a6174cf4417cf36ebf059fb32985d74b05330e0a02cba7",
       "dossier_code_sha256": "f5952f51b6d0337f2f31b64caad99afec2139490d7b538931a9a69d7e3c62260",
       "dossier_doc_slots": [
         [
@@ -294,18 +5359,19 @@
         ]
       ],
       "dossier_sha256s": [
+        "c562209ea7221668d5a6174cf4417cf36ebf059fb32985d74b05330e0a02cba7",
         "4e9555b2f6084897b9a7a5b388a0afef03937d885f7004318f5845eb8d4853dd",
         "4b1c535ac874d142b74ec74e9cf05195ac903e8504cf127c750bee346f796e27"
       ]
     },
     {
       "path": "MicrotransitiveBanachSpacesAreHilbert/TheoremA.lean",
-      "source_sha256": "d8b7362d00bcac266e61973b1e08395728d7c674a199612d0e4c441f25af7625",
-      "source_lines": 239,
-      "reader_sha256": "d8b7362d00bcac266e61973b1e08395728d7c674a199612d0e4c441f25af7625",
-      "reader_lines": 239,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "d04f2d8b711bf9046f8b34e876b50389690a0e7804ff28865b964372bae1aa58",
+      "source_sha256": "e46f98153ab892f2a0b18a76d8041eb3edc94fe3105de988826bdd02bc0e076c",
+      "source_lines": 240,
+      "reader_sha256": "e46f98153ab892f2a0b18a76d8041eb3edc94fe3105de988826bdd02bc0e076c",
+      "reader_lines": 240,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "d8b7362d00bcac266e61973b1e08395728d7c674a199612d0e4c441f25af7625",
       "dossier_code_sha256": "cbc59e0d60101df3856cc0f575b0ad2a4e67325f4d53aecba5b95d7115302a57",
       "dossier_doc_slots": [
         [
@@ -338,6 +5404,82 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "d8b7362d00bcac266e61973b1e08395728d7c674a199612d0e4c441f25af7625",
+        "d04f2d8b711bf9046f8b34e876b50389690a0e7804ff28865b964372bae1aa58"
+      ]
+    },
+    {
+      "path": "MicrotransitiveBanachSpacesAreHilbert/WOTCompact.lean",
+      "source_sha256": "f07cd4381dc0615260c4e466e54942699306bf9d1fa212c403142efaf2027fb9",
+      "source_lines": 213,
+      "reader_sha256": "f07cd4381dc0615260c4e466e54942699306bf9d1fa212c403142efaf2027fb9",
+      "reader_lines": 213,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "4c0d4eac59dc68d5b5ada070e00f2d6ec320876db6888127cc2aa8ffd7243542",
+      "dossier_code_sha256": "76a68d8aa8d778695710e153f1360f91be0fa80d8ad191a482bedd08bf8e7b81",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ]
       ]
     },
     {
@@ -352,25 +5494,25 @@
       "path": "MicrotransitiveBanachSpacesAreHilbert/fidelity.json",
       "source_sha256": "62f11db4553529a60acc6a53948df87e0f821df8ad955a2115578b2c8353dade",
       "source_lines": 364,
-      "reader_sha256": "89d88ecfbd36f693beb636c46921a8a1571e9b34ccb4b2b05a86ba7d83694fd9",
+      "reader_sha256": "04b88e03ed97c47971a2a61009bf3c13da2f3a1a47c8a4c41d9f30c8080c2941",
       "reader_lines": 244,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "MicrotransitiveBanachSpacesAreHilbert/receipt.json",
-      "source_sha256": "eb7d8c05a4beb6913360fa32c93751543d4804277e4dcdae42b2ed9aa7aa91a1",
-      "source_lines": 12397,
-      "reader_sha256": "658f374355c9019a9a9f612aa423e4f23b2bbf142b5c286a6e3be1ac119ca7dc",
+      "source_sha256": "89ae7892d5939e12cb85d04bbf463eb7ccea6b685b726e0bfae258f9ccd6ce5d",
+      "source_lines": 12556,
+      "reader_sha256": "d57397f6a9488f8ec0c1adc64c8ad829e029917a6e0fd664fbb5c5cfeca739e9",
       "reader_lines": 10956,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "6e3ffebcc89c3eff07058162ffe3f2711dd943b6a5886c606d64d3b808d3118a",
+      "source_sha256": "3ec299525012a04c52d3e56cdd4f12c5f3e6e1c07d891570ccbcb324efecb50a",
       "source_lines": 69,
-      "reader_sha256": "28571a71b92700ce07472124ffe1fb5525316f75e7e11ccc2c63a2f607cd73f7",
+      "reader_sha256": "e52df1db52db9020d5e3796915a610d6c1d5bf04482a6f566a355d4aab6f9093",
       "reader_lines": 69,
-      "summary": "reader checksum note added"
+      "summary": "standalone reader metadata export; reader prose normalized; reader checksum note added"
     },
     {
       "path": "Solution.lean",
@@ -378,7 +5520,7 @@
       "source_lines": 26,
       "reader_sha256": "f90cf795536762de629757dbea34af53b774559640986a8803c72c13be075116",
       "reader_lines": 26,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "7e4366fef95ed6d9dc4a32d43a88232baf4a74e248a856cbba2fc4bc2aa17b0c",
       "dossier_code_sha256": "c066e58d256843e4a8ade6eaa3c69ebead36ec3d9458933f5df06552708a504a",
       "dossier_doc_slots": [
@@ -391,9 +5533,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "bcaff28da014e28185cd52126231fb9c276b3667de05a284702439248e7bf7b4",
+      "source_sha256": "af3bb0997209bcd8d25d4d57d83f4ae6d981d69f15e5681ced13ad5e0dcf49a1",
       "source_lines": 491,
-      "reader_sha256": "58c81a73c37a1785453e409aeeb22a0f010c3a05b58511aa74885ba80cf6be7f",
+      "reader_sha256": "0ffd245cff1dcb7b776ba90684bce7a70130909449a335dd2c2f3cd35cd3e35a",
       "reader_lines": 489,
       "summary": "standalone reader metadata export"
     }

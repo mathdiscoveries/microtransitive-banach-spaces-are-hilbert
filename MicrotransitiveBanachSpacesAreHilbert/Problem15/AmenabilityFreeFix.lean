@@ -20,9 +20,10 @@ Pure-kernel proofs (zero external citations):
    the `H`-orthogonal projection `P_Fix` onto `Fix(Γ)` obeys `‖P_Fix‖ ≤ 1` (`= 1` when nontrivial),
    proved completely without amenability via the unique `H`-norm minimizer in the closed convex
    hull of the `Γ`-orbit (Alaoglu–Birkhoff).
-2. `p15_commuting_lift_mean`: Given a left-invariant mean `m` on `H`, the weak-operator average
-   `E` is a norm-1 projection onto the commutant `H'` preserving `IsStateSkewHermitian` and
-   fixing `S x` whenever `x, S x ∈ Fix(H)`.
+2. `p15_commuting_lift_mean`: on a smooth real Banach space, assume a left-invariant mean on
+   the isometry subgroup `H` and a map `E` satisfying the averaging formula against every
+   functional. Then `E` is contractive, takes values in the commutant of `H`, fixes its elements,
+   preserves `IsStateSkewHermitian` and satisfies `E S x = S x` when `x, S x ∈ Fix(H)`.
 
 Attribution: Generated and checked by AI systems.
 -/

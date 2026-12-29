@@ -16,7 +16,8 @@ on `[0, 2]` satisfying the modulus-of-convexity inequality on the unit ball, and
 `Λ`-Lipschitz transitivity (arXiv:2109.01906, Def. 2.1).
 
 * Lemma D: for a contraction `T` (in particular a surjective isometry) with `‖T - I‖ ≤ ε`,
-  unit `x` and `t = ‖T x - x‖`, for every `n : ℕ` with `0 ≤ n t - n (n - 1) ε t / 2`:
+  unit `x` with `‖T x‖ = 1` and `t = ‖T x - x‖`, use the norming functionals `J x` and
+  `J (T x)`. For every `n : ℕ` with `0 ≤ n t - n (n - 1) ε t / 2`,
   `2 δ (n t - n (n - 1) ε t / 2) ≤ n ‖J (T x) - J x‖`.
 * Theorem A: for unit `x, y`,
   `c ‖x - y‖ ≤ ‖J x - J y‖ ≤ Λ ‖x - y‖`, `c = min (2 Λ δ (1 / (4Λ))) (δ (1 / (2Λ)))`,

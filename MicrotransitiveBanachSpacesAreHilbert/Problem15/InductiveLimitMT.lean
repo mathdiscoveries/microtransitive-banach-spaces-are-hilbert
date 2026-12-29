@@ -22,12 +22,14 @@ compact-ball BCH step):
 * `isNormClosedLieSubalgebra_skewLieSetOver`: proves `Z_𝕜(E)` is a norm-closed real Lie subalgebra
   using pure-kernel Lumer's theorem (`ComplexHilbertIso`).
 * `exists_new_skew_in_ultrapower`: if `E` is infinite-dimensional `𝕜`-MT and `Z_𝕜(E)` is
-  finite-dimensional, then `Z_𝕜(E^𝒰)` strictly contains the diagonal image of `Z_𝕜(E)`
+  finite-dimensional, then under `DynkinBCHClosure` with `𝒰 = Filter.hyperfilter ℕ`,
+  `Z_𝕜(E^𝒰)` strictly contains the diagonal image of `Z_𝕜(E)`
   (`∃ BTld ∈ Z_𝕜(E^𝒰), ∀ B ∈ Z_𝕜(E), 1 ≤ ‖BTld - diagCLM B‖`).
-* `InductiveLimitMT`: the iterated-ultrapower inductive limit `X_∞ = completion (⋃_k X_k)` in the
-  same universe `u`, carrying `CompleteSpace`, `UniformConvexSpace`, `IsUniformlySmooth`,
-  `IsMicrotransitiveOver 𝕜`, norm-1 `𝕜`-linear retraction `Q_∞ : X_∞ →L[𝕜] Y`, and
-  `¬ Module.Finite ℝ (skewSubmoduleOver 𝕜 X_∞)`.
+* For a uniformly convex `𝕜`-Banach space `Y` with compatible real scalars, `InductiveLimitMT`
+  completes the union of the stages in universe `u` and admits a contractive `𝕜`-linear
+  retraction onto `Y`. It inherits microtransitivity from `Y`. For infinite-dimensional
+  microtransitive `Y` and `𝒰 = Filter.hyperfilter ℕ`, `DynkinBCHClosure` yields an
+  infinite-dimensional real Lie algebra of skew generators on the limit.
 
 Attribution: Generated and checked by AI systems.
 -/
@@ -568,7 +570,7 @@ theorem exists_unit_near_not_mem_compact (hInf : ¬ Module.Finite ℝ E)
   exact (Topology.IsInducing.subtypeVal.isCompact_iff (s := Metric.closedBall (0 : V) r)).mpr hcomp_img
 
 /-- **Part I Lemma 7 (Part 1 — Strict Dimension Jump on One Ultrapower):**
-If `E` is an infinite-dimensional `𝕜`-microtransitive Banach space whose real Lie algebra
+Assume `DynkinBCHClosure`. If `E` is an infinite-dimensional `𝕜`-microtransitive Banach space whose real Lie algebra
 `Z_𝕜(E)` (`skewSubmoduleOver 𝕜 E`) is finite-dimensional, then in `BanachUltrapower E 𝒰`
 (for `𝒰 = Filter.hyperfilter ℕ`), there exists `BTld ∈ Z_𝕜(E^𝒰)` at operator-norm distance `≥ 1`
 from every constant diagonal generator `diagCLM B` (`B ∈ Z_𝕜(E)`). -/
@@ -1022,7 +1024,7 @@ theorem exists_new_skew_in_ultrapower
         have hnorm_dB : ‖d n • B‖ = d n * ‖B‖ := by
           rw [norm_smul, Real.norm_eq_abs, abs_of_pos (hd_pos n)]
         rw [hnorm_dB] at hC_norm
-        -- `2 * (‖A n‖ + d n * ‖B‖) < 1 / 20`, so `exp(1/20) < 1.1`, `2 - exp < 0.9`, `-log(0.9) < 0.2`, `(1/2)*(-log) < 0.1 = r₀`
+        -- The exponent is below `1 / 20`, so `2 - exp(·) ≥ 0.9` and `-log(2 - exp(·)) / 2 ≤ 0.1`.
         have hu : 2 * (‖(A n).1‖ + d n * ‖B‖) < 1 / 20 := by linarith
         have hexp_le : Real.exp (2 * (‖(A n).1‖ + d n * ‖B‖)) ≤ Real.exp (1 / 20 : ℝ) :=
           Real.exp_le_exp.mpr hu.le
@@ -1258,7 +1260,7 @@ theorem stageEmb_trans {i j k : ℕ} (hij : i ≤ j) (hjk : j ≤ k) (x : Stage 
   | @step m hjm ih =>
       rw [stageEmb_succ 𝕜 Y 𝒰 (hij.trans hjm), stageEmb_succ 𝕜 Y 𝒰 hjm, ih]
 
-/-- Compatible norm-1 `𝕜`-linear weak-limit projection `Q_k : X_k →L[𝕜] Y`. -/
+/-- Compatible contractive `𝕜`-linear weak-limit projection `Q_k : X_k →L[𝕜] Y`. -/
 noncomputable def stageProj : ∀ k : ℕ, Stage 𝕜 Y 𝒰 k →L[𝕜] Y
   | 0 => ContinuousLinearMap.id 𝕜 Y
   | k + 1 => (stageProj k).comp (BanachUltrapower.ultraWeakProjOver 𝕜 (Stage 𝕜 Y 𝒰 k) 𝒰)
@@ -1573,7 +1575,7 @@ noncomputable def ofStageLi (k : ℕ) : Stage 𝕜 Y 𝒰 k →ₗᵢ[𝕜] PreL
   map_smul' c x := ofStage_smul k c x
   norm_map' x := norm_ofStage k x
 
-/-- Compatible norm-1 `𝕜`-linear projection `PreLimit 𝕜 Y 𝒰 →L[𝕜] Y`. -/
+/-- Compatible contractive `𝕜`-linear projection `PreLimit 𝕜 Y 𝒰 →L[𝕜] Y`. -/
 noncomputable def projToBase : PreLimit 𝕜 Y 𝒰 →L[𝕜] Y :=
   let f0 : PreLimit 𝕜 Y 𝒰 → Y :=
     Quotient.lift (fun p => stageProj 𝕜 Y 𝒰 p.1 p.2) (fun p q h => by
@@ -1896,7 +1898,7 @@ noncomputable def embStage (k : ℕ) : Stage 𝕜 Y 𝒰 k →ₗᵢ[𝕜] Induc
 noncomputable def embBase : Y →ₗᵢ[𝕜] InductiveLimitMT 𝕜 Y 𝒰 :=
   embStage 0
 
-/-- Continuous `𝕜`-linear norm-1 retraction `Q_∞ : X_∞ →L[𝕜] Y`. -/
+/-- Contractive `𝕜`-linear retraction `Q_∞ : X_∞ →L[𝕜] Y`. -/
 noncomputable def projBase : InductiveLimitMT 𝕜 Y 𝒰 →L[𝕜] Y :=
   let g : InductiveLimitMT 𝕜 Y 𝒰 → Y :=
     UniformSpace.Completion.extension (PreLimit.projToBase (𝕜 := 𝕜) (Y := Y) (𝒰 := 𝒰))
@@ -2469,7 +2471,7 @@ theorem isMicrotransitiveOver (hMT : IsMicrotransitiveOver 𝕜 Y) :
 /-! ### Part 2b: Infinite-Dimensional `skewSubmoduleOver 𝕜 (InductiveLimitMT 𝕜 Y 𝒰)` -/
 
 /-- Part I Lemma 7 (infinite-dimensional skew Lie algebra): if `Y` is infinite-dimensional `𝕜`-MT
-and `𝒰 = Filter.hyperfilter ℕ`, then `Z_𝕜(X_∞)` is infinite-dimensional over `ℝ`. -/
+and `𝒰 = Filter.hyperfilter ℕ`, then under `DynkinBCHClosure` the algebra `Z_𝕜(X_∞)` is infinite-dimensional over `ℝ`. -/
 theorem not_finite_skewSubmoduleOver
     (hBCH : DynkinBCHClosure.{u})
     (hInf : ¬ Module.Finite ℝ Y)
@@ -2477,7 +2479,7 @@ theorem not_finite_skewSubmoduleOver
     ¬ Module.Finite ℝ (skewSubmoduleOver 𝕜 (InductiveLimitMT 𝕜 Y (Filter.hyperfilter ℕ))) := by
   let 𝒰 := Filter.hyperfilter ℕ
   intro hFin
-  -- Every stage `k` embeds injectively into `Z_𝕜(X_∞)` via `extOp k`, hence is finite-dim with `finrank ≤ N`
+  -- Under `hFin`, each stage’s skew algebra embeds via `extOp k` into the finite-dimensional limit algebra.
   have hStageInf : ∀ k : ℕ, ¬ Module.Finite ℝ (Stage 𝕜 Y 𝒰 k) := fun k hFk =>
     hInf (Module.Finite.of_injective
       ((stageEmb 𝕜 Y 𝒰 (Nat.zero_le k)).toLinearMap.restrictScalars ℝ)

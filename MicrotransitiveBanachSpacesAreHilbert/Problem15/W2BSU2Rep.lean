@@ -582,7 +582,7 @@ theorem su2_weight_decomp_of_casimir
     have hlo_first := (hbounds μ hμ).1
     push_cast at hhi_last
     linarith
-  -- Key Step 2: Construct spectral cuts `P_k` at half-integer midpoints `m - 2r + 1` (none in weights!).
+  -- Key Step 2: Construct spectral cuts `P_k` at integer midpoints `m - 2r + 1` (none in weights!).
   -- Specifically, for each `r : Fin (m + 1)`, define `Q r = P_{m - 2r + 1} - P_{m - 2r - 1}`
   -- where `P_a` is the spectral projection of `A₃` for `(-∞, a]`.
   -- Actually even simpler: list the `m + 2` cuts `c(k) = (m : ℝ) - 2 * (m : ℝ) - 1 + 2 * (k : ℝ) = 2k - m - 1`

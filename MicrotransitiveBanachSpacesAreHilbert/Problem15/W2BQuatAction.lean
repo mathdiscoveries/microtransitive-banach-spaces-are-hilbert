@@ -179,7 +179,7 @@ theorem straightHomotopy_zero (hJ : IsQuatUnits j₁ j₂ j₃) {y z : Y} (hy : 
       ‖hJ.rep q y‖⁻¹ • hJ.rep q y := by
   simp [straightHomotopy, straightVec]
 
-/-- At time `0`, `H(0, q) = q y` when `q` acts isometrically on `y`. -/
+/-- At time `0`, `H(0, q) = q y` when `‖q y‖ = 1`. -/
 theorem straightHomotopy_zero_of_norm (hJ : IsQuatUnits j₁ j₂ j₃) {y z : Y} (hy : y ≠ 0)
     (hz : ∀ a : ℍ[ℝ], hJ.rep a y ≠ z) (q : Metric.sphere (0 : ℍ[ℝ]) 1)
     (hq : ‖hJ.rep q y‖ = 1) :

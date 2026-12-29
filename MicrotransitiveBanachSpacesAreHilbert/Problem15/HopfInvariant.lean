@@ -30,7 +30,7 @@ This module discharges **C10a** (`HopfFibrationNotNullHomotopic`, Hopf 1931, Sat
    mollify via `Continuous.exists_contDiff_dist_le_of_forall_mem_ball_dist_le`, blend with the
    degree-0 homogeneous Hopf map `hopfHomog` via a radial `ContDiffBump (0 : ℝ⁴)`, and normalize
    to obtain a `C^∞` map `f : ℝ⁴ → S²` agreeing identically with `hopfHomog` on `‖x‖ ≥ 7/8`
-   (an open neighborhood of the boundary `∂([-1, 1]⁴)`).
+   (a set containing an open neighborhood of the boundary `∂([-1, 1]⁴)`).
 2. Define the smooth pullback 2-form `ω i j x := det3 (f x) (∂_i f x) (∂_j f x)`. Using `‖f‖² = 1`
    and Schwarz's theorem (`ContDiffAt.isSymmSndFDerivAt`), verify `ω` is skew-symmetric, closed
    (`d ω = 0`), and satisfies `ω ∧ ω = 0` (rank-2 Pfaffian polynomial identity).

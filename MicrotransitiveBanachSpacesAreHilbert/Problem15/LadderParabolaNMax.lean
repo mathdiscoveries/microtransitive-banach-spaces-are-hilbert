@@ -18,7 +18,7 @@ public import Mathlib.Tactic
 Pure-kernel proofs (zero external citations):
 1. `p15_ladder_parabola_and_ode_barrier`:
    - Exact parabola identity `2 p_k^{(r)} - p_{k-1}^{(r)} - p_{k+1}^{(r)} = 1`.
-   - Exact ODE global barrier `c(t) = (1 - (1 - 1 / C₀) e^{-2 t})⁻¹`: derivative
+   - For `C₀ > 1`, `t ≥ 0` and `ε > 0`, take `c_ε = (1 + ε)c` and `c(t) = (1 - (1 - 1 / C₀) e^{-2 t})⁻¹`: derivative
      `c'(t) = 2 c(t)(1 - c(t))`, bounds `1 < c(t) ≤ C₀`, `c(t) → 1` as `t → ∞`, and
      strict barrier gap `2 c_ε(1 - c_ε) - c_ε' = -2 ε(1 + ε) c² < 0`.
    - Exact interior-block ladder rigidity contradiction (Theorem B3(2)(a)).
@@ -26,8 +26,9 @@ Pure-kernel proofs (zero external citations):
    - Lie Newton–Schulz scalar recurrence `p(r) = (3/2) r - r^3` monotone convergence to `1 / √2`
      for every `r ∈ (0, 1 / √2]`.
    - Spin-`j` spectral gap `(2j - 1)² / 8 > 0` for `j ≥ 3/2` on `S²`.
-   - Dyadic slice tower (`k = Nat.log 2 j_max`) collapsing `{-j_max, ..., j_max}` onto
-     `{-2^k, 0, 2^k}`, and half-integer spin characterization (`twoJ = 1`).
+   - For positive integer `j_max` and `k = Nat.log 2 j_max`, the integer weights of magnitude
+     at most `j_max` divisible by `2^k` lie in `{-2^k, 0, 2^k}`. If the weights `2s - twoJ`
+     for `s = 0, …, twoJ` are nonzero and equal in absolute value, then `twoJ = 1`.
 
 Attribution: Generated and checked by AI systems.
 -/

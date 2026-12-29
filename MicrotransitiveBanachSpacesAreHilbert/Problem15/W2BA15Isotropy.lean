@@ -10,10 +10,10 @@ public import MicrotransitiveBanachSpacesAreHilbert.Problem15.W2BInfiniteIsotrop
 /-!
 # Proposition A1.5(2): Infinite-Dimensional Isotropy (Main Proof)
 
-Proves `isotropy_infinite_dim`: if `X` is an infinite-dimensional uniformly smooth real Banach
-space and `g ⊆ Z(X)` is a norm-closed real Lie subalgebra acting `Λ₀`-uniformly infinitesimally
-transitively on `S_X`, then `k_{x₀}(g) = {K ∈ g | K x₀ = 0}` is infinite-dimensional for every
-unit vector `x₀ ∈ S_X`.
+The proof of `isotropy_infinite_dim` assumes nine auxiliary results. For an infinite-dimensional
+uniformly smooth real Banach space `X` and a norm-closed real Lie subalgebra `g ⊆ Z(X)`
+acting `Λ₀`-uniformly infinitesimally transitively on `S_X` with `Λ₀ ≥ 1`, it gives
+infinite-dimensional isotropy `k_{x₀}(g) = {K ∈ g | K x₀ = 0}` at each unit vector `x₀`.
 
 The proof proceeds by strong induction on `d = dim_ℝ k_{x₀}(g)`:
 1. `d = 0` is impossible by `BoundedBelowDimStatement` (Lemma 6).
@@ -460,7 +460,7 @@ theorem exists_orthonormal_seq_of_inf_range
   rw [hm_eq]
   exact (build (n + 1)).2.2.2 (fun h => hlt.ne (congrArg Fin.val h))
 
-/-- A normed space containing an infinite `c`-separated sequence (`c > 0`) is infinite-dimensional. -/
+/-- A normed space containing a bounded infinite `c`-separated sequence (`c > 0`) is infinite-dimensional. -/
 theorem not_finite_of_separated_seq
     {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (u : ℕ → E) {c R : ℝ} (hc : 0 < c) (hR : ∀ n, ‖u n‖ ≤ R)
@@ -1030,9 +1030,8 @@ theorem exists_orthonormal_seq_complex_of_inf_range
   rw [hm_eq]
   exact (build (n + 1)).2.2.2 (fun h => hlt.ne (congrArg Fin.val h))
 
-/-- In an infinite-dimensional complex vector space `E`, if a real-linear map `F : E →ₗ[ℝ] W` has
-finite-dimensional codomain `W`, its kernel is infinite-dimensional over `ℂ` (in particular
-contains a vector outside any finite-dimensional `ℂ`-subspace). -/
+/-- For a real-linear map from an infinite-dimensional complex space to a finite-dimensional
+real space, the kernel contains a vector outside any given finite-dimensional complex subspace. -/
 theorem exists_not_mem_span_ker_realLinear
     {E W : Type*} [AddCommGroup E] [Module ℂ E] [Module ℝ E] [IsScalarTower ℝ ℂ E]
     [AddCommGroup W] [Module ℝ W] [Module.Finite ℝ W]
@@ -2257,8 +2256,7 @@ theorem a15_kill_one_dim_isotropy
     obtain ⟨P, h1, h2, h3, h4, h5⟩ := hSpecProj ℂ (Hc HV) H₀ hH₀_adj a
     exact ⟨P, ⟨h1, h2⟩, h3, h4, h5⟩
   choose PH hPH_proj hPH_comm hPH_le hPH_ge using hcutH
-  -- `conjHc` anti-commutes with `H₀` (`H₀ (conjHc z) = -conjHc (H₀ z)`), so `ran(1 - PH r)` is
-  -- infinite-dim iff `ran(PH (-r))` is infinite-dim (for any `r > 0`)!
+  -- By conjugation and projection, infinite rank of PH (−b) implies infinite rank of 1 − PH a for a < b.
   have hHc_inf : ¬ Module.Finite ℂ (Hc HV) := by
     intro hfin; apply hHV_inf
     have : Module.Finite ℂ (Hc HV) := hfin
@@ -2355,13 +2353,9 @@ theorem a15_kill_one_dim_isotropy
         map_add' := fun a b => Subtype.ext (map_add (Hc.opC P₀) a.1 b.1)
         map_smul' := fun c a => Subtype.ext (map_smul (Hc.opC P₀) c a.1) }
     exact Module.Finite.of_injective emb fun a b h => hinj (congrArg Subtype.val h)
-  -- Conjugation symmetry: if `ran(PH (-r))` is infinite-dim, then `ran(1 - PH (r / 2))` is too!
+  -- Conjugation symmetry: for `r > 0`, if `ran(PH (-r))` is infinite-dim, then `ran(1 - PH (r / 2))` is too!
   -- Define `Sess := { r ≥ 0 | ¬ Module.Finite ℂ (ran (1 - PH r)) ∨ ¬ Module.Finite ℂ (ran (PH (-r))) }`!
-  -- Wait: even cleaner! By `conjHc`, for any `r > 0`, `¬ Finite (ran (PH (-r))) → ¬ Finite (ran (1 - PH (r / 2)))`
-  -- (actually `¬ Finite (ran (1 - PH r))` itself, since `conjHc` maps `ran(PH (-r))` into `ker(PH (r/2))`?
-  -- Wait: `H₀ (conjHc z) = -conjHc (H₀ z)`, so `re ⟪H₀ (conjHc z), conjHc z⟫ = -re ⟪H₀ z, z⟫`!
-  -- Hence for ANY `a < b`: if `z ∈ ran(PH (-b))`, `re ⟪H₀ (conjHc z), conjHc z⟫ ≥ b ‖z‖²`, so
-  -- `conjHc` maps `ran(PH (-b))` injectively (`ℝ`-linearly) into `ran(1 - PH a)` whenever `a < b`!
+  -- For cuts a < b use (1 − PH a) ∘ conjHc as a real-linear injection on ran(PH (−b)).
   -- Therefore `Sess_pos := { r ≥ 0 | ¬ Module.Finite ℂ (ran (1 - PH r)) }` ALREADY has `sSup Sess_pos ≥ ε₀ / 2 > 0`!)
   have hconj_sym : ∀ {a b : ℝ}, a < b →
       ¬ Module.Finite ℂ (LinearMap.range (PH (-b) : Hc HV →ₗ[ℂ] Hc HV)) →
@@ -3329,7 +3323,8 @@ theorem exists_isotropyOscData [UniformConvexSpace X] {Λ : ℝ} (hΛ : 1 ≤ Λ
       linarith }⟩⟩
 
 set_option maxHeartbeats 1000000 in
-/-- **Proposition A1.5(2) (infinite-dimensional isotropy):** If `X` is an infinite-dimensional
+/-- **Proposition A1.5(2) (infinite-dimensional isotropy).** Assume the nine auxiliary
+results below. If `X` is an infinite-dimensional
 uniformly smooth real Banach space and `g ⊆ Z(X)` is a norm-closed real Lie subalgebra acting
 `Λ₀`-uniformly infinitesimally transitively on `S_X` (`1 ≤ Λ₀`), then for every unit vector `x₀`,
 the isotropy subalgebra `k_{x₀}(g) = {K ∈ g | K x₀ = 0}` is infinite-dimensional. -/

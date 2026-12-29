@@ -16,14 +16,18 @@ This module proves Proposition A1.6 of Part II and defines the interface
 
 * `lieSubmodule`: the `Submodule ℝ (E →L[ℝ] E)` underlying a norm-closed Lie subalgebra `g`.
 * `BoundedBelowDimStatement`: interface for Proposition A1.5(1) (a nonzero norm-closed Lie
-  subalgebra of skew-Hermitian operators satisfying `c ‖S‖ ‖y‖ ≤ ‖S y‖` has dimension `1` or `3`,
-  with an `su(2)` basis in dimension `3`).
+  subalgebra of skew-Hermitian operators on a real Banach space has dimension `1` or `3`,
+  with an `su(2)` basis in dimension `3`, if some fixed `c > 0` satisfies
+  `c ‖S‖ ‖y‖ ≤ ‖S y‖` for every operator `S` in the algebra and every vector `y`).
 * `leaf g hg_skew x`: the closed linear span of the `expGroup g` orbit of `x`.
-* `leaf_partition` (A1.6(1a)): if one leaf is proper, leaves partition `E \ {0}` into
-  pairwise-disjoint closed subspaces of dimension `≥ 2`.
-* `bounded_below_of_proper_leaf` (A1.6(1b)): proper leaves imply trivial isotropy on any
-  nonprincipal ultrapower and a uniform lower bound `c ‖S‖ ‖y‖ ≤ ‖S y‖` on `g`.
-* `dim_one_or_three_of_proper_leaf` (A1.6(1c)) and `irreducible_of_dim_ge_four` (A1.6(2)):
+* `leaf_eq_of_mem_nonzero` (A1.6(1a)). Assume throughout A1.6 that `E` is a real Banach space
+  with `dim E > 1` and a
+  microtransitive isometry subgroup normalizes the nonzero closed Lie subalgebra `g` of
+  skew-Hermitian operators. Punctured leaves partition `E` minus zero. Distinct closed linear
+  leaves through nonzero points meet only at zero and have dimension `≥ 2`.
+* `bounded_below_of_proper_leaf` (A1.6(1b)): a proper leaf through a unit vector gives
+  a constant `c > 0` with `c ‖S‖ ‖y‖ ≤ ‖S y‖` for all `S ∈ g` and `y ∈ E`.
+* `dim_one_or_three_of_proper_leaf` (A1.6(1c)) and `irreducible_of_dim_not_one_three` (A1.6(2)):
   consuming `BoundedBelowDimStatement`, if `dim g ∉ {1, 3}` (in particular `dim g ≥ 4`), then
   `expGroup g` acts topologically irreducibly on `E`.
 
@@ -52,7 +56,8 @@ def lieSubmodule {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   smul_mem' := fun c _ ha => hg.2.2.2.1 c _ ha
 
 /-- Interface for Proposition A1.5(1) / Part I Lemma 6: any nonzero norm-closed Lie subalgebra
-`g ⊆ Z(E)` bounded below (`c ‖S‖ ‖y‖ ≤ ‖S y‖`) is finite-dimensional of dimension `1` or `3`,
+`g ⊆ Z(E)` bounded below (`c ‖S‖ ‖y‖ ≤ ‖S y‖` for some fixed `c > 0` and all `S ∈ g`, `y ∈ E`)
+is finite-dimensional of dimension `1` or `3`,
 and in dimension `3` is spanned by an `su(2)` triple `[e₁, e₂] = e₃` cyclically. -/
 def BoundedBelowDimStatement : Prop :=
   ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]

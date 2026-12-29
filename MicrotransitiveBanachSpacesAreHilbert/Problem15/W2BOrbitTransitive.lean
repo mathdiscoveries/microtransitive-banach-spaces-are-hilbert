@@ -14,7 +14,7 @@ public import Mathlib.Tactic
 # From Local to Global Transitivity on the Unit Sphere
 
 The last sentence of the proof, Lemma A1.2: if a group `G` of linear isometries moves every
-unit vector `x` to every unit vector `y` with `‖y - x‖ ≤ r₀` by some `T` with
+unit vector `x` to every unit vector `y` with `‖y - x‖ ≤ r₀` for some fixed `r₀ > 0` by some `T` with
 `‖T - I‖ ≤ C ‖y - x‖`, then (the sphere being connected in dimension `≥ 2`) `G` is transitive
 on the unit sphere and `X` is `Λ'`-Lipschitz transitive with `Λ' = max(C, 2 / r₀)`.
 
@@ -36,7 +36,7 @@ section LocalToGlobal
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- **Open orbits on a connected sphere.** If `G` joins any two unit vectors at distance
-`< r₀`, then `G` is transitive on the unit sphere (`dim E ≥ 2`). -/
+`< r₀` for some fixed `r₀ > 0`, then `G` is transitive on the unit sphere (`dim E ≥ 2`). -/
 theorem orbit_eq_univ_of_local (hdim : 1 < Module.rank ℝ E) (G : Subgroup (E ≃ₗᵢ[ℝ] E))
     {r₀ : ℝ} (hr₀ : 0 < r₀)
     (hloc : ∀ x y : E, ‖x‖ = 1 → ‖y‖ = 1 → ‖y - x‖ < r₀ → ∃ T ∈ G, T x = y)

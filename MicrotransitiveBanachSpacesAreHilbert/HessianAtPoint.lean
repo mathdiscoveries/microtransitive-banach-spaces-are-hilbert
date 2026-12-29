@@ -18,9 +18,9 @@ public import Mathlib.Analysis.Normed.Operator.Bilinear
 /-!
 # Single-point Hessian of the squared norm for Lipschitz-transitive spaces
 
-Constructs the Fréchet derivative of `‖·‖² / 2` everywhere and its second derivative at a single
-unit vector `x₀`, discharging the hypotheses `hG` and `hH` of `CorollaryC.corollaryC` without any
-second external citation or Lie-theory machinery:
+For a complete uniformly convex real `Λ`-LT space, this module constructs the Fréchet
+derivative of `‖·‖² / 2` everywhere and its second derivative at a given unit vector `x₀`.
+This discharges `hG` and `hH` of `corollaryC` without a second external citation or Lie theory.
 
 * **C1 (`hasFDerivAt_norm_of_lt`, `hasFDerivAt_half_norm_sq_of_lt`):** From B2 (`lt_norm_upper`),
   `0 ≤ ‖x + k‖ - 1 - J x k ≤ 16 Λ² ‖k‖²` for unit `x` and `‖k‖ ≤ 1 / (4 Λ)`. Hence `‖·‖` is

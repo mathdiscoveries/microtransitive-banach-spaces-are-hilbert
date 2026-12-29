@@ -19,9 +19,9 @@ pure-kernel Lean 4 using zero external citations, zero Fourier inversion, and ze
 theory, combining our pure-kernel spectral projection theorem (`spectralProjectionSelfAdjoint_pure`,
 `C12`) with compactness of the difference interval `[c - b, d - a]`:
 
-1. For self-adjoint `A` and orthogonal spectral projections `P₁, P₂` localizing `A` to `[a, b]`
-   and `[c, d]` with `[s, t]` disjoint from `[c - b, d - a]` (`t + b < c ∨ d < s + a`), handle
-   degenerate empty ranges (`a > b` or `c > d`) directly (`P₁ = 0` or `P₂ = 0`).
+1. For self-adjoint `A` and orthogonal projections `P₁, P₂` commuting with `A` localizing `A` to
+   `[a, b]` and `[c, d]` with `[s, t]` disjoint from `[c - b, d - a]` (`t + b < c ∨ d < s + a`),
+   handle degenerate empty ranges (`a > b` or `c > d`) directly (`P₁ = 0` or `P₂ = 0`).
 2. Every `ω ∈ [c - b, d - a]` lies outside `arvesonSpec A B ⊆ [s, t]`, so there exists
    `f_ω ∈ L¹(ℝ)` with `bochnerAdConvC A f_ω B = 0` and `fourierComplex f_ω ω ≠ 0`. By dominated
    convergence, `fourierComplex f_ω` is continuous and the `L¹` tail outside `[-T_ω, T_ω]` tends
@@ -1135,9 +1135,9 @@ end FourierAndVanishing
 section MainTheorem
 
 /-- Pure-kernel proof of **C11b** (`ArvesonSpectralSubspaceAdditivity.{u}`): for a bounded
-self-adjoint operator `A` on a complex Hilbert space `H`, orthogonal spectral projections `P₁, P₂`
-localizing `A` to `[a, b]` and `[c, d]`, and `B ∈ B(H)` with `arvesonSpec A B ⊆ [s, t]`, if
-`t + b < c ∨ d < s + a` then `P₂ * B * P₁ = 0`. -/
+self-adjoint operator `A` on a complex Hilbert space `H`, orthogonal projections `P₁, P₂`
+commuting with `A` localizing `A` to `[a, b]` and `[c, d]`, and `B ∈ B(H)` with
+`arvesonSpec A B ⊆ [s, t]`, if `t + b < c ∨ d < s + a` then `P₂ * B * P₁ = 0`. -/
 theorem arvesonSpectralSubspaceAdditivity_pure : ArvesonSpectralSubspaceAdditivity.{u} := by
   intro H _ _ _ A B P₁ P₂ a b c d s t hAsa hP1_2 hP1_sa hP1_A hP2_2 hP2_sa hP2_A
     hloc1 hloc2 hspec hdisj

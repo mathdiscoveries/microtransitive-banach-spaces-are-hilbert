@@ -11,17 +11,19 @@ public import MicrotransitiveBanachSpacesAreHilbert.TheoremA
 # Theorem A with the canonical constant `δ (1 / (4Λ))`; Corollary B (LT passes to the dual)
 
 * `theoremA_canonical`: `δ (1 / (4Λ)) ‖x - y‖ ≤ ‖J x - J y‖ ≤ Λ ‖x - y‖` for unit `x, y`
-  (the canonical lower constant; it is at most the `min` constant of `theoremA`).
+  (for a smooth `Λ`-LT space with a ball modulus `δ` monotone on `[0, 2]`). When nonnegative,
+  the canonical lower constant is at most the `min` constant of `theoremA`.
 * `dualPrecomp T`: the surjective linear isometry `φ ↦ φ ∘ T⁻¹` of the dual, i.e.
   `(T⁻¹)*`, for a surjective linear isometry `T` of `E`.
-* `corollaryB`: on the range of `J`, the dual is `(Λ / δ (1 / (4Λ)))`-Lipschitz transitive:
-  for unit `x, y` there is a surjective linear isometry `R` of the dual with
+* `corollaryB`: assume smoothness, `Λ`-LT and a ball modulus `δ` monotone on `[0, 2]`
+  with `δ (1 / (4Λ)) > 0`. For unit `x, y` there is a surjective linear isometry `R` of the dual with
   `R (J x) = J y` and `‖R - I‖ ≤ (Λ / δ (1 / (4Λ))) ‖J x - J y‖`.
 
-* `exists_eq_J_of_norm_eq_one`: in a complete space with `δ` positive on `(0, 2]`, every
-  unit functional attains its norm at a unit `x`, hence equals `J x` (a maximizing
-  sequence is Cauchy by uniform convexity; no Milman-Pettis or James theorem needed).
-* `corollaryB_full`: the dual is `(Λ / δ (1 / (4Λ)))`-Lipschitz transitive.
+* `exists_eq_J_of_norm_eq_one`: in a complete smooth space with ball modulus `δ` monotone
+  on `[0, 2]` and positive on `(0, 2]`, every unit functional attains its norm at a unit `x`
+  and hence equals `J x`. Uniform convexity makes a maximizing sequence Cauchy.
+* `corollaryB_full`: for a complete smooth `Λ`-LT space with ball modulus `δ` monotone on
+  `[0, 2]` and positive on `(0, 2]`, the dual is `(Λ / δ (1 / (4Λ)))`-Lipschitz transitive.
 
 Attribution: Generated and checked by AI systems.
 -/
@@ -115,7 +117,7 @@ theorem dualPrecomp_apply_J (J : E → StrongDual ℝ E)
   · rw [dualPrecomp_apply, T.symm_apply_apply, hJxx]
 
 /-- **Corollary B (LT passes to the dual, on the range of `J`).** If `E` is smooth and
-`Λ`-LT with modulus-of-convexity function `δ` and `0 < δ (1 / (4Λ))`, then for unit `x, y`
+`Λ`-LT with ball modulus `δ` monotone on `[0, 2]` and `0 < δ (1 / (4Λ))`, then for unit `x, y`
 there is a surjective linear isometry `R` of the dual with `R (J x) = J y` and
 `‖R - I‖ ≤ (Λ / δ (1 / (4Λ))) ‖J x - J y‖`. -/
 theorem corollaryB {δ : ℝ → ℝ} (hδm : MonotoneOn δ (Set.Icc 0 2))
@@ -138,8 +140,8 @@ theorem corollaryB {δ : ℝ → ℝ} (hδm : MonotoneOn δ (Set.Icc 0 2))
     _ ≤ Λ * (‖J x - J y‖ / δ (1 / (4 * Λ))) := mul_le_mul_of_nonneg_left hxy hΛ
     _ = Λ / δ (1 / (4 * Λ)) * ‖J x - J y‖ := by ring
 
-/-- In a complete space with modulus-of-convexity function `δ` positive on `(0, 2]`, every
-unit functional attains its norm at a unit vector, hence (smoothness) equals `J x`. -/
+/-- In a complete smooth space with ball modulus `δ` monotone on `[0, 2]` and positive on
+`(0, 2]`, every unit functional attains its norm at a unit vector `x` and hence equals `J x`. -/
 theorem exists_eq_J_of_norm_eq_one [CompleteSpace E] {δ : ℝ → ℝ}
     (hδm : MonotoneOn δ (Set.Icc 0 2)) (hδpos : ∀ r : ℝ, 0 < r → r ≤ 2 → 0 < δ r)
     (hδ : ∀ u v : E, ‖u‖ ≤ 1 → ‖v‖ ≤ 1 → ‖(1 / 2 : ℝ) • (u + v)‖ ≤ 1 - δ ‖u - v‖)
@@ -215,7 +217,8 @@ theorem exists_eq_J_of_norm_eq_one [CompleteSpace E] {δ : ℝ → ℝ}
   exact ⟨x, hxn1, hsmooth x hxn1 φ hφ.le hφx⟩
 
 /-- **Corollary B (full).** A complete smooth `Λ`-LT space with modulus-of-convexity
-function `δ` positive on `(0, 2]` has a `(Λ / δ (1 / (4Λ)))`-Lipschitz-transitive dual. -/
+function `δ` monotone on `[0, 2]` and positive on `(0, 2]` has a
+`(Λ / δ (1 / (4Λ)))`-Lipschitz-transitive dual. -/
 theorem corollaryB_full [CompleteSpace E] {δ : ℝ → ℝ} (hδm : MonotoneOn δ (Set.Icc 0 2))
     (hδpos : ∀ r : ℝ, 0 < r → r ≤ 2 → 0 < δ r)
     (hδ : ∀ u v : E, ‖u‖ ≤ 1 → ‖v‖ ≤ 1 → ‖(1 / 2 : ℝ) • (u + v)‖ ≤ 1 - δ ‖u - v‖)

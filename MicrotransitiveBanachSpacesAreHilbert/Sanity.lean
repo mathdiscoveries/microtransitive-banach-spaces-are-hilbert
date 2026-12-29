@@ -27,7 +27,8 @@ public import Mathlib.Analysis.Normed.Operator.Mul
   only on the three backwards-compatible baseline signatures).
 * Positive and negative tests for all 14 parameterized definitions in `Challenge.lean`
   (baseline and Problem 1.5 definitions via `Problem15.SanityP15` forwarders).
-* Hypothesis-satisfiability witnesses (`∃ hypotheses, True`) for all 13 compared theorems in `Challenge.lean`:
+* Witnesses for the geometric inputs of the 13 compared theorems in `Challenge.lean`
+  (the common legacy premise is proved separately by `Problem15.umstImpliesUniformlyConvex_pure`) cover
   the 5 baseline theorems (`spec_x1`, `spec_lemmaD`, `spec_theoremA`, `spec_corollaryB`,
   `spec_corollaryC`), the 3 unconditional baseline companions (`spec_theoremA_unconditional`,
   `spec_corollaryB_unconditional`, `spec_corollaryC_unconditional`), and the 5 Problem 1.5

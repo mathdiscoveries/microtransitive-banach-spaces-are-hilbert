@@ -835,7 +835,7 @@ private lemma exists_dense_gateaux_point.{u} {X : Type u} [NormedAddCommGroup X]
           (∑ i : Fin N, (c i : ℝ) * dVal w i.1) 0 := by
   let e : ℕ → X := normDir d
   have he_norm : ∀ k : ℕ, ‖e k‖ ≤ 1 := norm_normDir_le_one d
-  -- Clamped Hilbert-cube embedding `ι : (ℕ → ℝ) → X` mapping all of `ℕ → ℝ` into `ball x₀ (r / 2)`
+  -- Clamped Hilbert-cube map `ι : (ℕ → ℝ) → X` mapping all of `ℕ → ℝ` into `ball x₀ (r / 2)`
   let ι : (ℕ → ℝ) → X := fun t => x₀ + (r / 4) • ∑' k : ℕ, clamp (cubeRad k) (t k) • e k
   have hterm_norm : ∀ (t : ℕ → ℝ) (k : ℕ), ‖clamp (cubeRad k) (t k) • e k‖ ≤ cubeRad k :=
     fun t k => by

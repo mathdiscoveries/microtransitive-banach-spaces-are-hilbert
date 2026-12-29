@@ -175,7 +175,7 @@ theorem derivedStep_subset
   | smul c _ ih => exact hk_smul c _ ih
 
 omit [CompleteSpace X] in
-/-- Helper: `DerivedStep` preserves Lie subalgebra closure when `S` is a Lie subalgebra. -/
+/-- Helper: Every iterate of `DerivedStep` on a Lie subalgebra k is contained in k. -/
 theorem derivedStep_iter_subset
     {k : Set (X →L[ℝ] X)}
     (hk_zero : (0 : X →L[ℝ] X) ∈ k)

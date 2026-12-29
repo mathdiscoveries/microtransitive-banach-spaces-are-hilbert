@@ -23,7 +23,8 @@ Pure-kernel proofs (zero external citations):
    - Commuting lift identities `B_v e₁ = B₁ v`, `[B_v, B₁] + (1/4)[C_v, C₁] + R(v, e₁) = 0`,
      `[B_v, C₁] = [B₁, C_v]`.
    - `J` is isometric on `H_⊥` iff `C₁ = 0`.
-   - Double kill of `C₁ = 0` at an attained positive cubic maximizer `u` (`M ≤ M / 2` contradiction).
+   - At a unit maximizer `u` of the cubic with positive maximum `M`, rule out vanishing of
+     `C₁` on `e₁^⊥` using a skew-adjoint `Bu` satisfying the bracket equation if `u ⟂ e₁`.
 2. `p15_hermitian_projection_kill` (Theorem B4 Part A):
    - Algebraic factorization `B̃ C₁ = 2 I_- L̃ - 2 L̃ B₁` and `(B̃ - L̃)(C₁ z) = M_z(S x)`.
    - Boundary-spectrum non-surjectivity on any nontrivial complex Banach space via Open Mapping
@@ -50,7 +51,7 @@ private theorem adjoint_mul
     (P Q : H →L[ℝ] H) : (P * Q)† = Q† * P† :=
   ContinuousLinearMap.adjoint_comp P Q
 
-/-- Every self-adjoint operator on a real Hilbert space satisfies `C† = C`. -/
+/-- Each member of a symmetric cubic family on a real Hilbert space satisfies `(C v)† = C v`. -/
 theorem cubic_isSelfAdjoint
     {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     (C : H → H →L[ℝ] H) (hC : IsSymmetricCubicFamily C) (v : H) :

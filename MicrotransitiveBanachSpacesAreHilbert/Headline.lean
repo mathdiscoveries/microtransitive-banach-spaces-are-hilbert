@@ -22,7 +22,8 @@ specification (`Challenge.lean`, not imported here).
   `IsLipschitzTransitive E Λ`, and the one atomic external citation
   `hcite : UMSTImpliesUniformlyConvex` (arXiv:1906.09279 Cor. 2.13). Smoothness is proved (`lt_smooth`).
 * Chain: `Λ`-LT ⇒ UMST with `β ε = ε / Λ` ⇒ (citation) `UniformConvexSpace E` ⇒
-  `0 < δ_X (1 / (4Λ))` ⇒ Theorem A, Corollary B, Corollary C.
+  `0 < δ_X (1 / (4Λ))` for nonzero `E`, giving Theorem A and Corollary B.
+  Corollary C follows from uniform convexity and LT even for the zero space.
 * "J(x)" is rendered as "any norming functional of x"; smoothness makes it unique.
 
 Attribution: Generated and checked by AI systems.

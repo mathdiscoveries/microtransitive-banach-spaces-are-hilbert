@@ -22,7 +22,8 @@ in `MicrotransitiveBanachSpacesAreHilbert.Problem15`, matching `Challenge.lean` 
   - `spec_corollaryC_unconditional`
 * `MicrotransitiveBanachSpacesAreHilbert.Problem15`:
   - `p15_theorem1` (Master Density Rigidity — Part I)
-  - `p15_theorem2` (MT ⇒ `Λ'`-LT, Hilbert isomorphism, `C^ω` norm, bi-Lipschitz duality, dual LT)
+  - `p15_theorem2` (MT ⇒ `Λ'`-LT, Hilbert isomorphism, norm of class `C^ω` off zero, bi-Lipschitz
+    duality, dual LT)
   - `p15_theorem3` (Isometric Rigidity of Infinite-Dimensional `Λ`-LT Banach Spaces over `ℝ` and `ℂ`)
   - `p15_main_theorem` (Every real or complex microtransitive Banach space is isometric to a Hilbert space)
   - `p15_solves_problem_1_5` (Unconditional proof of `MicrotransitiveBanachSpacesAreHilbert.Problem_1_5.{u}`)
@@ -56,8 +57,8 @@ theorem p15_theorem1
     orbitClosure g x₀ = {v : W | f₀ v = 0} :=
   p15_theorem1_unconditional hUS hDim G hG g hg_lie hg_skew hg_norm hx₀ hIso hf₀
 
-/-- **Theorem 2 (Equivalence of Microtransitivity and Lipschitz-Transitivity, Dual LT, Hilbert
-Isomorphism, `C^ω` Norm, and Bi-Lipschitz Duality — Part I, zero external citations).** -/
+/-- **Theorem 2 (Microtransitivity Implies LT, Dual LT, Hilbert
+Isomorphism, `C^ω` Norm off Zero, and Bi-Lipschitz Duality — Part I, zero external citations).** -/
 theorem p15_theorem2
     {𝕜 : Type} [RCLike 𝕜]
     {Y : Type u} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedSpace 𝕜 Y]

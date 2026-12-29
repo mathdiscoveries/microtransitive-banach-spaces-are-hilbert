@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "target": "MicrotransitiveBanachSpacesAreHilbert",
-  "sources_sha256": "5f49582f376ebe0f8eaa4210939078f764acd910e295c4485889375ea20187ec",
+  "sources_sha256": "f5407ca93ea3ae765a9a785688ab291316c70ef8280fdfc4393fdc6a5b1fbc37",
   "external_hypotheses": [
     {
       "name": "MicrotransitiveBanachSpacesAreHilbert.UMSTImpliesUniformlyConvex",

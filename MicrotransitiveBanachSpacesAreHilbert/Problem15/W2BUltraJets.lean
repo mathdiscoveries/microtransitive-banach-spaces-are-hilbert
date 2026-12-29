@@ -12,16 +12,18 @@ public import MicrotransitiveBanachSpacesAreHilbert.Problem15.W2BUltrapowerKit
 /-!
 # Ultrapower Permanence of Analytic Norm Jets (`D^k F_{E^𝒰} = (D^k F_E)_𝒰`, `k = 1, 2, 3`)
 
-Proves that on any complete `Λ`-Lipschitz-transitive real Banach space `E` (`Λ ≥ 1`) with smooth
-`halfSq` (on `E` and `E^𝒰`), the first three Fréchet derivatives of `halfSq` on `E^𝒰` at a unit
-vector `mk x` equal the ultralimits of the corresponding derivatives on `E`:
+Assume `LTNormAnalytic` and let `E` be a real `Λ`-LT Banach space with `Λ ≥ 1`. For an
+ultrafilter on `ℕ` and a sequence `x` of unit vectors, the first three derivatives of `halfSq`
+at `mk x` applied to classes of bounded sequences are the ultralimits of the corresponding
+derivatives on `E` applied coordinatewise.
 
 * `d4F_smul`: `(-2)`-homogeneity of `D⁴F`.
 * `taylor_remainder_halfSq`: uniform 4th-order Taylor remainder bound along `t ↦ halfSq (x + t u)`
   with constant depending only on `‖D⁴F(x₀)‖` at one base point `x₀ ∈ S_E` (by `Iso(E)`-transitivity
   and homogeneity).
-* `tendsto_d1F_ultrapower`, `tendsto_d2F_ultrapower`, `tendsto_d3F_ultrapower`: full multilinear
-  ultrapower jet identities by 1D Taylor comparison and polarization.
+* `tendsto_jets_diag_ultrapower` gives the first derivative identity and the diagonal
+  identities of orders two and three. Polarization gives the full multilinear identities
+  in `tendsto_d2F_ultrapower` and `tendsto_d3F_ultrapower`.
 
 Attribution: Generated and checked by AI systems.
 -/

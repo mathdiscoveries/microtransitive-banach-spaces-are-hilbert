@@ -684,10 +684,10 @@ end Geometry
 
 /-! ### Section 5: Main Theorem — Pure-Kernel Discharge of `C8b` (`JohnEllipsoidContact`) -/
 
-/-- Pure-kernel discharge of **C8b** (`JohnEllipsoidContact`): every compact centrally symmetric
-convex body `K ⊂ ℝ^d` with nonempty interior admits a linear automorphism `M` placing its
-maximal-volume inscribed ellipsoid at `B₂^d ⊆ M '' K` with unit contact points `u₁, ..., u_N`
-and positive weights `c₁, ..., c_N > 0` satisfying `∑ cᵢ uᵢ = 0` and `∑ cᵢ ⟪uᵢ, x⟫ uᵢ = x`. -/
+/-- **C8b** (`JohnEllipsoidContact`). Every compact convex body `K ⊂ ℝ^d` symmetric about the
+origin with nonempty interior admits a linear automorphism `M` with `B₂^d ⊆ M(K)`, unit
+contact points `uᵢ ∈ ∂M(K)` and positive weights `cᵢ` satisfying `∑ cᵢ uᵢ = 0` and
+`∑ cᵢ ⟪uᵢ, x⟫ uᵢ = x` for every `x`. -/
 theorem johnEllipsoidContact_pure : JohnEllipsoidContact := by
   classical
   intro d K hK_compact hK_conv hK_symm hK_int

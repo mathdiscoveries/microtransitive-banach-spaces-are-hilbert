@@ -1872,7 +1872,7 @@ private theorem quaternionic_ideal_contradiction
       hLorch hPeterWeyl hJohn hArveson)
 
 set_option maxHeartbeats 1600000 in
-/-- **Theorem B6 (Real Case, Parameterized by `BoundedBelowDimStatement`).**
+/-- **Theorem B6 (Real Case, Parameterized by `BoundedBelowDimStatement` and fourteen classical propositions).**
 Every infinite-dimensional real `Λ`-Lipschitz-transitive Banach space (`1 ≤ Λ`) is isometric
 to a real Hilbert space. -/
 theorem real_lt_isIsometricToHilbert_of_lemma6
@@ -2225,8 +2225,8 @@ theorem isIsometricToHilbert_over_of_real
   exact ⟨X, inferInstance, instIP, inferInstance, ⟨LinearIsometryEquiv.refl 𝕜 X⟩⟩
 
 /-- **Theorem 3 (Isometric Rigidity of Infinite-Dimensional `Λ`-LT Banach Spaces over `ℝ` and `ℂ`,
-parameterized only by `BoundedBelowDimStatement`).**
-Supplying `DischargedCitations.p15_boundedBelowDim_w2b` and the 14 pure-kernel discharged
+parameterized by `BoundedBelowDimStatement` and 14 classical propositions).**
+Supplying `Problem15.p15_boundedBelowDim_w2b` and the 14 pure-kernel discharged
 literature theorems yields `Problem15.p15_theorem3` (`Challenge.lean`) with zero external hypotheses. -/
 theorem p15_theorem3_of_lemma6
     {𝕜 : Type} [RCLike 𝕜]

@@ -102,7 +102,7 @@ architecture from the historical/reference literature source.
     extension from dense `ℚ`-spans and dense tuples.
   - `ltNormAnalytic_of_weakStarDiff` (`Problem15/LTNormAnalytic.lean`): proof of `LTNormAnalytic.{u}`
     via algebraic integer-power MVT (`geom_sum₂_mul`), annulus Lipschitzness, inductive `D_k`
-    Cauchy recursion `M_{k+1} ≤ 3 k Λ M_k` (`M_k ≤ (k - 1)! (3 Λ)^(k - 1)`), 1D iterated
+    Cauchy recursion `M_{k+1} ≤ 3 k Λ M_k` for `k ≥ 1` (`M_k ≤ (k - 1)! (3 Λ)^(k - 1)`), 1D iterated
     integration-by-parts Taylor remainders (`HasFPowerSeriesOnBall`), and non-separable
     `(2 * Λ)`-LT separable-subspace transfer.
 - **Historical source (Read in full):** F. Cabello Sánchez, *"Wheeling around Mazur rotations
@@ -123,10 +123,11 @@ architecture from the historical/reference literature source.
   (1) secant Cauchy–Taylor power series and Gelfand's spectral radius formula establishing
   `IsUnit (opCos A)` for `r(A) < π / 2`;
   (2) quadratic factorization of `opSin A - μ I` (`‖μ‖ ≥ 1`) reducing invertibility to Neumann
-  series (`‖u₁‖ ≠ 1`) and `IsUnit (opCos A)` (`μ = ±1`), giving `r(opSin(t H)) < 1` on `[0, 1]`;
+  series (`‖u₁‖ ≠ 1`) and `IsUnit (opCos A)` (`μ = ±1`), giving `r(opSin(t H)) < 1` on `[0, 1]`
+  for Hermitian `H` on a nonzero complex Banach space with `r(H) < π / 2`;
   (3) recursive arcsine-derivative power series `A(x) = ∑ aₙ x^{2n}` and `F(x) = ∑ cₙ x^{2n+1}`
   with exact Cauchy convolution `∑_{j+k=n} aⱼ aₖ = 1` and `∑' n, cₙ ≤ π / 2`; and
-  (4) termwise differentiation of `f(t) = ∑ cₙ (opSin(t H))^{2n+1}` yielding `f(1) = H`, hence
+  (4) under the same hypotheses on `H` as in (2), termwise differentiation of `f(t) = ∑ cₙ (opSin(t H))^{2n+1}` yielding `f(1) = H`, hence
   `‖H‖ ≤ π / 2` whenever `r(H) < π / 2`, and rescaling to `‖H‖ ≤ r(H)`.
 - **Reference status:** Proved directly in pure-kernel Lean 4 (no external citation required).
 
@@ -162,8 +163,8 @@ architecture from the historical/reference literature source.
 
 ### C8b — `JohnEllipsoidContact`
 - **Pure-kernel Lean 4 proof:** `johnEllipsoidContact_pure` in `Problem15/JohnEllipsoid.lean`,
-  proving existence of the maximal-volume inscribed ellipsoid and contact-point isotropic
-  decomposition via determinant maximization, Carathéodory compactness of the convex hull of
+  proving linear normalization and the isotropic contact decomposition for compact convex bodies
+  symmetric about the origin with nonempty interior via determinant maximization, Carathéodory compactness of the convex hull of
   rank-one contact matrices, `geometric_hahn_banach_closed_point` separation with first-order
   determinant perturbation, and `± vᵢ` symmetrization.
 - **Reference source (Read in full, SLMath OA):** K. Ball, *"An Elementary Introduction to Modern

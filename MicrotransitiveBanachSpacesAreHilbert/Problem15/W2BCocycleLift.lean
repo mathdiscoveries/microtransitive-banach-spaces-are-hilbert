@@ -21,9 +21,9 @@ Topological cores of the two homotopy cases of the proof, Section B6 (`c = 2` an
 Neither needs the simple connectivity of `S³` nor a path-independence argument: in both cases
 the lift is built along the homotopy parameter, starting from an explicit lift at time `0`.
 
-* `IsLocalCocycle q δ`: a map `q : M → M → G` into a topological group with `q a a = 1`, the
-  cocycle law `q a c = q b c * q a b` on triples of pairwise distance `< δ`, and `q a b → 1`
-  uniformly as `dist a b → 0`.
+* `IsLocalCocycle q δ`: a positive scale `δ` and a map `q : M → M → G` into a topological group
+  with `q a a = 1`, the cocycle law `q a c = q b c * q a b` on triples of pairwise distance
+  `< δ`, and `q a b → 1` uniformly as `dist a b → 0`.
 * `IsLocalCocycle.continuousAt`: such a `q` is jointly continuous near the diagonal.
 * `cocycle_homotopy_lift`: for a compact pseudometric space `B`, a homotopy
   `Φ : I × B → M` and a continuous `f₀ : B → G` compatible with `q` along `Φ(0, ·)`, there is a

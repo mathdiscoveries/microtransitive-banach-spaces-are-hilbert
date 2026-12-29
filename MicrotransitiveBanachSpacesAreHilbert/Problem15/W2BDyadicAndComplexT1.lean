@@ -20,10 +20,12 @@ Complete pure-kernel formalization of:
 * `isIsometricToHilbert_of_complex_structure` (**Theorem B4 Part B**): every infinite-dimensional
   real `Λ`-LT space admitting an isometric complex structure `J ∈ Z(W)` commuting with a
   norm-closed `Λ₀`-UIT Lie subalgebra `g ⊆ Z(W)` is isometric to a Hilbert space.
-* `exists_quaternionic_involution_of_nonEuclidean` (**Theorem B5**): every infinite-dimensional
-  non-Euclidean real `Λ`-LT space reduces to an infinite-dimensional non-Euclidean `Λ_*`-LT space
-  `Y_*` with a nontrivial isometric involution `g_*` whose kernel ideal `I_-(g_*) ≅ su(2)` acts
-  as exact quaternionic units (`q_a² = -I`, `q₁ q₂ = q₃`) on `invNegSubspace g_*`.
+* `exists_quaternionic_involution_of_nonEuclidean` (**Theorem B5**): given the thirteen
+  auxiliary results, every infinite-dimensional non-Euclidean real `Λ`-LT Banach space
+  (`Λ ≥ 1`) reduces to an infinite-dimensional non-Euclidean `Λ_*`-LT space
+  `Y_*` with a nontrivial isometric involution `g_*` whose negative ideal contains three
+  operators. Their doubled restrictions satisfy `q_a² = -I` and `q₁ q₂ = q₃` cyclically
+  on `invNegSubspace g_*`.
 
 Attribution: Generated and checked by AI systems.
 -/
@@ -1189,7 +1191,7 @@ theorem dyadic_slice_of_su2_integer_spin
     have hv_pik : NormedSpace.exp ((Real.pi / (2 ^ k : ℝ)) • j₃) v = v :=
       O.eV.symm.injective (Subtype.ext hv_2pik)
     -- Show `v` is orthogonal to every Casimir eigenspace EXCEPT `casimirSubspace (2 * r)` (`r ≤ jmax`),
-    -- and on each `casimirSubspace (2 * r)` (`r ≤ jmax`), `Q s` vanishes whenever `¬ (2^k ∣ r - s)`!
+    -- and for `r ≤ jmax`, the pairing of `vC` with `Q s uC` vanishes when `2^k ∤ r - s`.
     have hdense := hPW_su2 O.HV j₁ j₂ j₃ htrip.skew₁ htrip.skew₂ htrip.skew₃
       htrip.br₁₂ htrip.br₂₃ htrip.br₃₁
     -- Helper: for any bounded operator `L : O.HV →L[ℝ] O.HV` commuting with `su2Casimir j₁ j₂ j₃` and `j₃`,
@@ -2059,10 +2061,11 @@ theorem exists_so3_frame_with_third (n : Fin 3 → ℝ) (hn : n 0 ^ 2 + n 1 ^ 2 
 
 set_option maxHeartbeats 1600000 in
 /-- **Theorem B5 (Reduction to a Pure Spin-1/2 Quaternionic Involution).**
-Every infinite-dimensional non-Euclidean real `Λ`-LT Banach space `X` (`1 ≤ Λ`) yields an
+Given the thirteen auxiliary results, every infinite-dimensional non-Euclidean real
+`Λ`-LT Banach space `X` (`1 ≤ Λ`) yields an
 infinite-dimensional strictly non-Euclidean real `Λ_*`-LT Banach space `Y_*` with a nontrivial
-isometric involution `g_*` whose kernel ideal `I_-(g_*)` contains an `su(2)` triple `(J₁, J₂, J₃)`
-acting as exact quaternionic units (`q_a := 2 • ρ_-(J_a)`, `q_a² = -1`, `q₁ q₂ = q₃` cyclically)
+isometric involution `g_*` whose negative ideal contains three operators `J₁, J₂, J₃`
+whose doubled restrictions act as quaternionic units (`q_a := 2 • ρ_-(J_a)`, `q_a² = -1`, `q₁ q₂ = q₃` cyclically)
 on the infinite-dimensional strictly non-Euclidean `Λ_-`-LT summand `invNegSubspace g_*`. -/
 theorem exists_quaternionic_involution_of_nonEuclidean
     {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]

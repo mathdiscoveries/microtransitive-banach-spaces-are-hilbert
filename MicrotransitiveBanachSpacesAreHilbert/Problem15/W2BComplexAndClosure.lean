@@ -11,7 +11,8 @@ public import MicrotransitiveBanachSpacesAreHilbert.Problem15.NonHermitianLaw
 /-!
 # Sections B2, B4, and B5: Non-Hermitian Law, Hermitian-Projection Kill, Complex T1, and Dyadic Reduction
 
-Complete pure-kernel formalization of Sections B2, B4(A)–(B), and B5 of Part II:
+This module covers Sections B2 and B4(A) of Part II. The entries for B4(B) and B5 below
+refer to the continuation in `W2BDyadicAndComplexT1.lean`.
 
 * `ComplexStruct U J`: equips any complete real Banach space `U` carrying an isometric complex
   structure `J ∈ Z(U)` (`J² = -I`) with a `NormedSpace ℂ` structure preserving the norm.
@@ -26,11 +27,12 @@ Complete pure-kernel formalization of Sections B2, B4(A)–(B), and B5 of Part I
 * `isIsometricToHilbert_of_complex_structure` (**Theorem B4 Part B**): every infinite-dimensional
   real `Λ`-LT space admitting an isometric complex structure `J ∈ Z(W)` commuting with a
   norm-closed `Λ₀`-UIT Lie subalgebra `g ⊆ Z(W)` is isometric to a Hilbert space.
-* `exists_quaternionic_involution_of_nonEuclidean` (**Theorem B5**): every infinite-dimensional
-  non-Euclidean real `Λ`-LT space reduces via a finite ultrapower chain and dyadic involution
+* `exists_quaternionic_involution_of_nonEuclidean` (**Theorem B5**): given the thirteen
+  auxiliary results, every infinite-dimensional non-Euclidean real `Λ`-LT Banach space
+  (`Λ ≥ 1`) reduces via a finite ultrapower chain and dyadic involution
   slices to an infinite-dimensional non-Euclidean `Λ_*`-LT space `Y_*` with a nontrivial
-  involution `g_*` whose kernel ideal `I_-(g_*) ≅ su(2)` acts purely with spin `1/2`
-  (exact quaternionic units `q_a² = -1`, `q₁ q₂ = q₃`) on `invNegSubspace g_*`.
+  involution `g_*` whose negative ideal contains three operators. Their doubled restrictions
+  satisfy `q_a² = -1` and `q₁ q₂ = q₃` cyclically on `invNegSubspace g_*`.
 
 Attribution: Generated and checked by AI systems.
 -/
@@ -1709,7 +1711,7 @@ theorem isIsometricToHilbert_of_hermitian_proj
     rw [ContinuousLinearMap.adjoint_inner_left]
     change ⟪a.1, OU.C e₁U b.1⟫_ℝ = ⟪OU.C e₁U a.1, b.1⟫_ℝ
     exact (OU.hC.2.2.2 e₁U a.1 b.1).symm
-  -- `J * Pneg` fixes `x` (so it is an isotropy operator!) and restricts to skew-adjoint `Ineg` on `Uneg`!
+  -- `J * Pneg` annihilates `x` (so it is an isotropy operator!) and restricts to skew-adjoint `Ineg` on `Uneg`!
   have hJPneg_x : (J * Pneg) x = 0 := by
     change J (Pneg x) = 0; rw [hPneg_x, map_zero]
   have hJPneg_skewAdj : (OU.blockA hd1U (J * Pneg))† = -OU.blockA hd1U (J * Pneg) :=

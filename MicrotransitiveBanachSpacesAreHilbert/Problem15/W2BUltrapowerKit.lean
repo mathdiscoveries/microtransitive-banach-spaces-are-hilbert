@@ -21,8 +21,8 @@ Permanence facts for the Banach ultrapower `E^𝒰` used in Part II of the proof
   when `g` is, and `isNormClosedLieSubalgebra_closure_ultraSet`: its norm closure is a
   norm-closed Lie subalgebra, inside `Z(E^𝒰)` when `g ⊆ Z(E)`.
 * `exists_eigvec_of_approx`: approximate eigenvectors give exact eigenvectors in `E^𝒰`.
-* `isIsometricToHilbert_of_ultrapower`: if `E^𝒰` is isometric to a Hilbert space, so is `E`
-  (so a non-Euclidean space has non-Euclidean ultrapowers).
+* `isIsometricToHilbert_of_ultrapower`: if `E` is complete and `E^𝒰` is isometric to a
+  Hilbert space, so is `E`.
 
 Attribution: Generated and checked by AI systems.
 -/

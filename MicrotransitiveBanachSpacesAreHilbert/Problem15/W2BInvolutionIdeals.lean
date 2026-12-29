@@ -943,7 +943,7 @@ theorem involution_not_irreducible_neg [CompleteSpace Y]
     | inv T _ ih => exact ⟨ih.2, ih.1⟩
   have hl_norm : ∀ T ∈ expGroup (ZSet Y) (fun _ h => h), ∀ S ∈ l,
       (T : Y →L[ℝ] Y) * S * (T.symm : Y →L[ℝ] Y) ∈ l := fun T hT => (hl_norm_both T hT).1
-  -- `ev_{x₀} : l → Y_-` is surjective, so `l` is infinite-dimensional (`dim l ∉ {1, 3}`).
+  -- Evaluation at `x₀` on `l` has image containing `Y_-`, so `l` is infinite-dimensional.
   have hl_surj : ∀ w : invNegSubspace g, ∃ S ∈ l, S x₀ = w.1 := by
     intro w
     have hgw : g w.1 = -w.1 := add_eq_zero_iff_eq_neg.1 w.2

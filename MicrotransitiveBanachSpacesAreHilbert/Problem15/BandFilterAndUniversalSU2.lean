@@ -10,24 +10,29 @@ public import MicrotransitiveBanachSpacesAreHilbert.Problem15.W2BB1DerivedIsotro
 public import MicrotransitiveBanachSpacesAreHilbert.Problem15.LadderParabolaNMax
 
 /-!
-# Sections A6 & B3: Band-Pass Filtering, Universal `su(2)` Extraction, and Unconditional Pure-Spin-1/2 Splitting
+# Sections A6 & B3: Band-Pass Filtering, Universal `su(2)` Extraction, and Pure-Spin-1/2 Splitting with Auxiliary Premises
 
 Exports the full Section A6 + Section B3 toolkit and proves **Theorem B3(4)**:
 * `UltraChain`, `IterBanach`, `iterBanach`, `iterPoint`: finite iterated nonprincipal ultrapowers
   of a real Banach space preserving completeness, infinite-dimensionality, `Λ`-LT, and
   non-Euclideanity.
-* `tangentUltrapowerIso`: canonical real Hilbert isometry `BanachUltrapower O.HV 𝒰 ≃ₗᵢ[ℝ] O'.HV`
-  intertwining `O.skewPart` with `BanachUltrapower.ultraCLM`.
+* `exists_tangentUltrapowerIso` uses `LTNormAnalytic` and the stated LT and osculating data
+  to construct a real Hilbert isometry `BanachUltrapower O.HV 𝒰 ≃ₗᵢ[ℝ] O'.HV` intertwining
+  skew parts and ultrapowers for uniformly bounded isotropy sequences with bounded skew parts.
 * `su2_in_isotropy_of_ultra_wot_family`: unified **Theorem B3(4) Part 1** (and **Theorem B4(B)**
   Step 2) extracting an exact nonzero `su(2)`-triple inside the isotropy subalgebra of a finite
-  iterated ultrapower for any ultrapower-stable WOT-closed Lie subalgebra family.
-* `su2_automorphism_is_orthogonal`: elementary 3D cross-product proof that any injective
-  Lie-algebra endomorphism of `su(2)` preserves the Killing Euclidean norm on `ℝ³`.
+  iterated ultrapower for an ultrapower-stable family of WOT-closed Lie subalgebras of
+  skew-Hermitian operators. This uses a unit base point, UIT at the initial infinite-dimensional
+  non-Euclidean real `Λ`-LT Banach space (both constants at least one) and twelve auxiliary results.
+* `su2_automorphism_is_orthogonal`: in the cyclic basis of `su(2)`, the third column of
+  an injective bracket-preserving matrix has squared Euclidean norm one.
 * `su2_half_int_nmax_gap`: elementary `c = -c` real-structure identity eliminating half-integer
   spins `j_max ≥ 3/2` via the `𝒩_max` gap (`p15_lie_newton_schulz_and_nmax_and_dyadic`).
-* `pure_spin_half_of_no_int_spin` (**Theorem B3(4) Part 2**): when no integer spin `j ≥ 1` occurs,
-  `g₀ := exp(2π J₃)` splits `Y = Y_+ ⊕ Y_-` into infinite-dimensional non-Euclidean `Λ`-LT spaces
-  with `I_-(g₀) = span{J₁, J₂, J₃}` acting purely with spin `1/2` (exact quaternionic units on `Y_-`).
+* `pure_spin_half_of_no_int_spin` (**Theorem B3(4) Part 2**) uses nine auxiliary results.
+  Under the geometric and isotropy hypotheses below, absence of positive integer spin yields
+  a nontrivial involution with infinite-dimensional non-Euclidean `Λ′`-LT negative eigenspace
+  for some `Λ′ ≥ 1`. The three generators lie in the negative ideal and their doubled
+  restrictions satisfy the quaternion relations.
 
 Attribution: Generated and checked by AI systems.
 -/
@@ -400,7 +405,8 @@ end TangentUltrapowerIso
 section UnifiedB34Extraction
 
 /-- **Unified Theorem B3(4) Part 1 (also drives Theorem B4(B) Step 2):**
-Given an infinite-dimensional non-Euclidean `Λ`-LT space `E` (`1 ≤ Λ`), a unit vector `x₀ : E`,
+Assume the twelve auxiliary results below and `Λ₀ ≥ 1`. Given an infinite-dimensional
+non-Euclidean real `Λ`-LT Banach space `E` (`1 ≤ Λ`), a unit vector `x₀ : E`,
 and an ultrapower-stable WOT-closed Lie subalgebra family `g c ⊆ ZSet (iterBanach E c).carrier`
 acting `Λ₀`-uniformly infinitesimally transitively on `S_E` at `c = .nil`, there exists a finite
 iterated ultrapower `Y := (iterBanach E c).carrier` (still infinite-dimensional, non-Euclidean,
@@ -643,9 +649,8 @@ end UnifiedB34Extraction
 section PureSpinHalf
 
 set_option maxHeartbeats 800000 in
-/-- **Elementary 3D `su(2)` automorphism orthogonality:** if `φ` is an injective real-linear
-endomorphism of `su(2)` (`[e₁, e₂] = e₃` cyclically) preserving the Lie bracket, then the image
-of any unit vector `(n₁, n₂, n₃) ∈ S²` has Euclidean norm `1`. -/
+/-- In a linearly independent triple with cyclic `su(2)` brackets, an injective
+bracket-preserving matrix `M` has third column of squared Euclidean norm one. -/
 theorem su2_automorphism_is_orthogonal
     {A : Type*} [Ring A] [Algebra ℝ A]
     {e₁ e₂ e₃ : A} (hlin : LinearIndependent ℝ ![e₁, e₂, e₃])
@@ -1232,15 +1237,13 @@ theorem su2_half_int_nmax_gap
   nlinarith
 
 set_option maxHeartbeats 1600000 in
-/-- **Theorem B3(4) Part 2 (Unconditional pure spin-1/2 splitting when no integer spin `j ≥ 1` occurs):**
-Given an infinite-dimensional non-Euclidean real `Λ`-LT Banach space `Y` (`1 ≤ Λ`), a unit vector
-`x₀ : Y`, `O : OscData x₀`, and an exact nonzero `su(2)`-triple `(J₁, J₂, J₃) ⊆ isotropySet (ZSet Y) x₀`
-(`[J₁, J₂] = J₃` cyclically, `J₃ ≠ 0`) such that no positive integer spin occurs on `O.HV`
-(`∀ k ≥ 1, casimirSubspace j₁ j₂ j₃ (2 * k) = ⊥` where `j_a = 2 • O.skewPart J_a`), the involution
-`g₀ := expIso (2π J₃)` is nontrivial (`g₀ ≠ 1`, `g₀ ≠ -1`), splits `Y = Y_+ ⊕ Y_-` into two
-infinite-dimensional strictly non-Euclidean `Λ`-LT spaces, and `I_-(g₀) = span{J₁, J₂, J₃}` acts on
-`Y_-` via exact quaternionic units `q_a := 2 • invRestrictNeg g₀ _ J_a` (`q_a² = -1`, `q₁ q₂ = q₃`
-cyclically). -/
+/-- **Theorem B3(4) Part 2.** Assume the nine auxiliary results below. Let `Y` be an
+infinite-dimensional non-Euclidean real `Λ`-LT Banach space (`Λ ≥ 1`), with unit `x₀`,
+`d1F Y x₀ x₀ = 1` and `O : OscData x₀`. Suppose an isotropy triple in `ZSet Y` has cyclic
+`su(2)` brackets, `J₃ ≠ 0` and no positive integer spin on `O.HV` for the doubled skew parts.
+There is an involution `g₀ ≠ ±1` with infinite-dimensional non-Euclidean negative eigenspace
+that is `Λ′`-LT for some `Λ′ ≥ 1`. The generators lie in `invIdealNeg g₀` and their doubled
+restrictions satisfy `q_a² = -1` and `q₁ q₂ = q₃` cyclically. -/
 theorem pure_spin_half_of_no_int_spin
     {Y : Type u} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
     (hInf : ¬ Module.Finite ℝ Y)
@@ -1431,7 +1434,7 @@ theorem pure_spin_half_of_no_int_spin
       simpa using hdec
     rw [hy, map_add, map_smul, hJ₃.2, smul_zero, zero_add, hact]; rfl
   -- By `W2BInvolutionIdeals` (Theorem A4.1 + A5.3), `invNegSubspace g₀` is infinite-dimensional,
-  -- strictly non-Euclidean, `Λ`-LT, and `dim I_-(g₀) = 3` (spanned by `J₁, J₂, J₃`)!
+  -- non-Euclidean and `Λ′`-LT for some `Λ′ ≥ 1`. We also show membership of the generators in `I_-(g₀)`.
   have : UniformConvexSpace Y := uniformConvexSpace_of_lt hΛ hLT hUC
   have : CompleteSpace (invNegSubspace g₀) := (isClosed_invNegSubspace g₀).completeSpace_coe
   obtain ⟨_, hInfNeg⟩ := involution_eigenspaces_infinite hdim hΛ hLT hNonEuc g₀ hg2

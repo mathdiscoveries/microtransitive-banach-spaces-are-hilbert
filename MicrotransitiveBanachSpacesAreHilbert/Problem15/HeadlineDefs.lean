@@ -484,8 +484,8 @@ noncomputable def fourierReal (f : ℝ → ℝ) (ω : ℝ) : ℂ :=
 noncomputable def fourierComplex (f : ℝ → ℂ) (ω : ℝ) : ℂ :=
   ∫ t : ℝ, Complex.exp (Complex.I * (ω : ℂ) * (t : ℂ)) * f t
 
-/-- Arveson spectrum `sp_α(B)` (Arveson 1974, p. 221) of `B ∈ B(ℋ)` under the isometric
-automorphism group `α_t(B) = exp(i t A) B exp(-i t A)`. -/
+/-- Arveson spectrum `sp_α(B)` (Arveson 1974, Definition 2.1, p. 225) of `B ∈ B(ℋ)` under the
+isometric automorphism group `α_t(B) = exp(i t A) B exp(-i t A)`. -/
 def arvesonSpec
     {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (A B : H →L[ℂ] H) : Set ℝ :=
@@ -646,9 +646,10 @@ def PaleyWienerBoundedGroupIdentity : Prop :=
       (∃ δ > (0 : ℝ), ∀ ω : ℝ, |ω| ≤ ‖K‖ + δ → fourierReal f ω = 1) →
       ∀ x : W, bochnerGroupConv K f x = x
 
-/-- **C11b** (Arveson 1974, *J. Funct. Anal.* **15**, pp. 217–243, Prop. 2.2, spectral-subspace
-additivity `M^α(E) M^H(F) ⊆ M^H(E + F)`): For a bounded self-adjoint operator `A` on a complex
-Hilbert space `H`, orthogonal spectral projections `P₁, P₂ ∈ {A}''` localizing `A` to `[a, b]`
+/-- **C11b** (Arveson 1974, *J. Funct. Anal.* **15**, pp. 217–243, Theorem 2.3 and its
+Corollary 2, spectral-subspace additivity `M^α(E) M^H(F) ⊆ M^H(E + F)`): For a bounded
+self-adjoint operator `A` on a complex Hilbert space `H`, orthogonal projections `P₁, P₂`
+commuting with `A` localizing `A` to `[a, b]`
 and `[c, d]` respectively, and `B ∈ B(H)` with `arvesonSpec A B ⊆ [s, t]`, if `[s + a, t + b]`
 is disjoint from `[c, d]` then `P₂ * B * P₁ = 0`. (The Fourier-support bridge from filtered
 operators to `arvesonSpec` is proved in Lean, not bundled here.) -/
@@ -689,9 +690,9 @@ def DixmierAbelianUnitarization : Prop :=
     (∃ C : ℝ, 0 < C ∧ ∀ g : G, ‖(π g : H →L[ℝ] H)‖ ≤ C) →
     ∃ e : H ≃L[ℝ] H, ∀ g : G, ∀ u v : H, ⟪e (π g u), e (π g v)⟫_ℝ = ⟪e u, e v⟫_ℝ
 
-/-- **C14** (Lorch 1939, *Bull. Amer. Math. Soc.* **45**, pp. 945–947, Thm. 1): On every
-reflexive real Banach space `E`, every power-bounded operator `T : E →L[ℝ] E` is mean ergodic:
-its Cesàro averages `(n + 1)⁻¹ • ∑_{k=0}^n T^k x` converge in norm for every `x : E`. -/
+/-- **C14** (Lorch 1939, *Bull. Amer. Math. Soc.* **45**, pp. 945–947, Theorem 2 on p. 947):
+On every reflexive real Banach space `E`, every power-bounded operator `T : E →L[ℝ] E` is mean
+ergodic: its Cesàro averages `(n + 1)⁻¹ • ∑_{k=0}^n T^k x` converge in norm for every `x : E`. -/
 def LorchReflexiveMeanErgodic : Prop :=
   ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E],
     Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ E) →

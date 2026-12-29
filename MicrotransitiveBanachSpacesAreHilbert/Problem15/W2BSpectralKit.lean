@@ -23,8 +23,8 @@ elementary Hilbert-space geometry (over both `ℝ` and `ℂ` via `[RCLike 𝕜]`
   essential joint approximate spectrum of `d` commuting bounded self-adjoint operators
   (`exists_joint_approx_eigvec`, `exists_joint_ess_approx_eigvec`).
 * Vigier's theorem (`exists_sot_limit_monotone_selfAdjoint`, `exists_sot_limit_antitone_selfAdjoint`):
-  every bounded monotone sequence of self-adjoint operators converges in the strong operator
-  topology to a bounded self-adjoint limit.
+  a sequence of self-adjoint operators with monotone quadratic forms bounded between zero
+  and a common `M I` converges strongly to a bounded self-adjoint operator.
 
 Attribution: Generated and checked by AI systems.
 -/

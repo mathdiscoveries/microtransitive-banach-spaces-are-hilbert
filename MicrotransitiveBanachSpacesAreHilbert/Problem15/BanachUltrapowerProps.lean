@@ -19,12 +19,13 @@ Pure-kernel properties of `BanachUltrapower E 𝒰` (`Problem15/HeadlineDefs.lea
   nonprincipal `𝒰`).
 * `diagEmbed`, `diagEmbedOver`: isometric diagonal embedding `E →ₗᵢ[𝕜] BanachUltrapower E 𝒰`.
 * `SMul 𝕜`, `NormedSpace 𝕜`, `IsScalarTower ℝ 𝕜`: complex/real scalar compatibility.
-* `ultraCLM`, `ultraIso`, `ultraIsoOver`: ultrapowers of uniformly bounded operators and linear
-  isometries, commuting with `NormedSpace.exp` and Lie brackets.
+* `ultraCLM`, `ultraCLMOver`, `ultraIsoOver`: ultrapowers of uniformly bounded operators and
+  linear isometries. The real operator construction respects Lie brackets and, for complete
+  spaces, commutes with `NormedSpace.exp`.
 * `uniformConvexSpace_ultrapower`, `isUniformlySmooth_ultrapower`,
   `isMicrotransitiveOver_ultrapower` (pure-kernel proof of `arXiv:1906.09279` Lem. 2.7).
-* `ultraWeakProj`, `ultraWeakProjOver`: reflexive weak-limit norm-1 projection `E^𝒰 → E`
-  (`𝕜`-linear when `E` is a `𝕜`-Banach space).
+* `ultraWeakProj` and `ultraWeakProjOver` give contractive weak-limit retractions onto a
+  uniformly convex real Banach space `E`. The latter is `𝕜`-linear for compatible scalars.
 
 Attribution: Generated and checked by AI systems.
 -/
@@ -879,7 +880,8 @@ section GeometryPreservation
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {𝒰 : Ultrafilter ℕ}
 
-/-- Uniform convexity passes to `BanachUltrapower E 𝒰` with the same modulus. -/
+/-- Uniform convexity passes to `BanachUltrapower E 𝒰` using the estimate at `ε / 2`
+for target separation `ε`. -/
 theorem uniformConvexSpace_ultrapower [UniformConvexSpace E] :
     UniformConvexSpace (BanachUltrapower E 𝒰) := by
   refine ⟨fun ε hε => ?_⟩
@@ -1063,7 +1065,7 @@ theorem ultraWeakProj_smul_over {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 E
     dualPairing (𝒰 := 𝒰) (diagSeq φc) x
   rfl
 
-/-- `𝕜`-linear norm-1 weak-limit projection `E^𝒰 →L[𝕜] E` for uniformly convex `E`. -/
+/-- Contractive `𝕜`-linear weak-limit projection `E^𝒰 →L[𝕜] E` for complete uniformly convex `E`. -/
 noncomputable def ultraWeakProjOver (𝕜 : Type*) [RCLike 𝕜]
     (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E] [IsScalarTower ℝ 𝕜 E]
     [CompleteSpace E] [UniformConvexSpace E] (𝒰 : Ultrafilter ℕ) :

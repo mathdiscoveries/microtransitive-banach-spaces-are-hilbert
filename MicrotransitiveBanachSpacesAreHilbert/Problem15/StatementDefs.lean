@@ -30,8 +30,9 @@ public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 /-!
 # Problem 1.5 Statement Definitions (`MicrotransitiveBanachSpacesAreHilbert.Problem15.StatementDefs`)
 
-Self-contained (Mathlib imports only) shared definitions for the nine core
-pure-kernel modules of the solution to Cabello Sánchez–Ferenczi–Randrianantoanina
+Shared with the baseline through the import of
+`MicrotransitiveBanachSpacesAreHilbert.StatementDefs`. These are shared definitions for the
+nine core pure-kernel modules of the solution to Cabello Sánchez–Ferenczi–Randrianantoanina
 Problem 1.5 (`arXiv:2012.08344v2`):
 
 1. `p15_lax_symmetrization` (Part I Lemma 4: Lax 1954 symmetrization, 0 citations)
@@ -74,7 +75,7 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 def IsStateSkewHermitian (S : E →L[ℝ] E) : Prop :=
   ∀ (x : E) (f : StrongDual ℝ E), ‖x‖ = 1 → ‖f‖ ≤ 1 → f x = 1 → f (S x) = 0
 
-/-- One derived-series step: finite sums of commutators `[A, B]` with `A, B ∈ S`. -/
+/-- One derived-series step: finite real linear combinations of commutators `[A, B]` with `A, B ∈ S`. -/
 inductive DerivedStep (S : Set (E →L[ℝ] E)) : Set (E →L[ℝ] E)
   | zero : DerivedStep S 0
   | bracket {A B : E →L[ℝ] E} (hA : A ∈ S) (hB : B ∈ S) : DerivedStep S (opBracket A B)
@@ -119,7 +120,7 @@ end CoreDefs
 
 /-- Baker–Campbell–Hausdorff closure proposition (discharged internally in `Problem15/DynkinBCH.lean`):
 on any complete real normed space `E`, inside any norm-closed real Lie subalgebra `g ⊆ L(E)`,
-whenever `2 * (‖X‖ + ‖Y‖) < log 2` the Baker–Campbell–Hausdorff series converges in `g` to an
+for `X, Y ∈ g` with `2 * (‖X‖ + ‖Y‖) < log 2` there exists an
 element `C ∈ g` satisfying `exp(C) = exp(X) * exp(Y)` and
 `‖C‖ ≤ (1 / 2) * (-log (2 - exp (2 * (‖X‖ + ‖Y‖))))`. -/
 def DynkinBCHClosure : Prop :=
@@ -148,7 +149,7 @@ def derivAction3 (B : H →L[ℝ] H) (T : H → H → H → ℝ) (a b c : H) : �
 def derivAction4 (B : H →L[ℝ] H) (W : H → H → H → H → ℝ) (v a b c : H) : ℝ :=
   W (B v) a b c + W v (B a) b c + W v a (B b) c + W v a b (B c)
 
-/-- A symmetric continuous trilinear form encoded via its symmetric family `v ↦ C_v`. -/
+/-- A symmetric separately continuous trilinear form encoded via its symmetric family `v ↦ C_v`. -/
 def IsSymmetricCubicFamily (C : H → H →L[ℝ] H) : Prop :=
   (∀ u v, C (u + v) = C u + C v) ∧
   (∀ (c : ℝ) v, C (c • v) = c • C v) ∧

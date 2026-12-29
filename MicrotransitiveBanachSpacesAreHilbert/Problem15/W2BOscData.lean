@@ -17,14 +17,16 @@ and its isotropy subalgebras on a complete uniformly convex `Λ`-LT real Banach 
 
 * `d2F_coercive_bounds`: `m ‖a‖² ≤ D²F(x₀)[a, a] ≤ M ‖a‖²` with `m > 0` (from baseline
   `CorollaryC.hess_coercive`).
-* `exists_hilbert_equiv_with_inner`: produces a complete real Hilbert space `H` and
-  `e : E ≃L[ℝ] H` satisfying `⟪e a, e b⟫_ℝ = B a b` identically.
-* `OscData`: bundles the osculating Hilbert space `(HE, eX)` on `E` and `(HV, eV)` on
-  `V_{x₀} = ker DF(x₀)`, the symmetric cubic family `C : HV → HV →L[ℝ] HV` (`IsSymmetricCubicFamily C`),
-  the fourth-order form `W`, and the tangent projection `projV : E →L[ℝ] HV`.
-* `OscData.skewPart`: for any `S ∈ Z(E)`, the block decomposition on `ℝ x₀ ⊕ V_{x₀}` gives
-  `A_S = B_S - (1/2) C_{v}` with `B_S† = -B_S` (`skewPart_adjoint`), `isotropy_skewAdjoint`,
-  Proposition A5.1(1) (`derivAction3_skewPart_eq_W`, total `S₄`-symmetry of `W`), and
+* `exists_hilbert_equiv_with_inner`: given a symmetric continuous bilinear form `B`
+  with `m ‖a‖² ≤ B a a ≤ M ‖a‖²` for all `a` and `m > 0`, produces a real Hilbert space
+  `H` and `e : E ≃L[ℝ] H` satisfying `⟪e a, e b⟫_ℝ = B a b` identically.
+* `OscData` bundles the Hilbert spaces and identifications for `E` and `ker DF(x₀)`
+  and the symmetric cubic family `C`. The module defines `Wform` separately and
+  defines `projV` given `DF(x₀)[x₀] = 1`.
+* `OscData.skewPart`: assume `F` is smooth off zero, `x₀ ≠ 0` and `DF(x₀)[x₀] = 1`.
+  For `S ∈ Z(E)`, the block decomposition on `ℝ x₀ ⊕ V_{x₀}` gives
+  `A_S = B_S - (1/2) C_{v}` with `B_S† = -B_S` (`skewPart_isSkewAdjoint`), `isotropy_skewAdjoint`,
+  Proposition A5.1(1) (`derivAction3_skewPart_eq_W`, `Wform_sym12` for the first two slots of W), and
   Proposition A5.1(2) (`curvature_identity`).
 * `IsWOTClosed`, `isWOTClosed_ZSet`, `isWOTClosed_isotropySet`.
 
@@ -283,8 +285,8 @@ end OscRenorm
 section OsculatingData
 
 /-- Bundled osculating Hilbert structure `(HE, eX)` on `E` and `(HV, eV)` on `V_{x₀} = ker DF(x₀)`
-at a unit vector `x₀`, together with the symmetric cubic family `C`, the fourth-order form `W`,
-and the tangent projection `projV : E →L[ℝ] HV`. -/
+at `x₀`, together with the symmetric cubic family `C`. The form `Wform` and the tangent
+projection `projV` (given `DF(x₀)[x₀] = 1`) are defined separately. -/
 structure OscData {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (x₀ : E) where
   HE : Type u

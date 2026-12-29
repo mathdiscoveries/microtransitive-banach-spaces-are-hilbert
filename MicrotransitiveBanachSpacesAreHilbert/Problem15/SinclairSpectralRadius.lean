@@ -35,12 +35,14 @@ Weierstrass products, zero Phragmén–Lindelöf, zero external citations):
 2. **Sine spectral radius (`spectralRadius_opSin_lt_one`):** Quadratic factorization
    `(e^{i A} - u₁)(e^{i A} - u₂) = 2 i e^{i A} (opSin A - μ I)` with `u₁ u₂ = -1` reduces
    invertibility of `opSin A - μ I` (`‖μ‖ ≥ 1`) to Neumann series when `‖u₁‖ ≠ 1` and to
-   `IsUnit (opCos A)` when `μ = ±1`, yielding `r(opSin(t H)) < 1` for all `t ∈ [0, 1]`.
+   `IsUnit (opCos A)` when `μ = ±1`. For nontrivial `X` and `r(H) < π / 2`, this gives
+   `r(opSin(t H)) < 1` for every `t ∈ [0, 1]`.
 3. **Arcsine Taylor series (`arcsinDerivCoeff`, `arcsinCoeff`):** The recursive series
    `A(x) = ∑ aₙ x^{2n}` satisfies `(1 - x²) A'(x) = x A(x)`, giving `(1 - x²) A(x)² = 1`, the
    exact Cauchy convolution identity `∑_{j+k=n} aⱼ aₖ = 1`, `F(x) = ∑ cₙ x^{2n+1} = arcsin x` on
    `[0, 1)`, and `∑' n, cₙ ≤ π / 2`.
-4. **Arcsine inversion (`norm_le_pi_div_two_of_spectralRadius_lt`):** Locally on `[0, 1]`,
+4. **Arcsine inversion (`norm_le_pi_div_two_of_spectralRadius_lt`):** For nontrivial `X` with
+   `r(H) < π / 2`, locally on `[0, 1]`,
    `f(t) = ∑ cₙ (opSin(t H))^{2n+1}` differentiates termwise to `g(t) * H`, where
    `g(t) = (∑ aₙ (opSin(t H))^{2n}) * opCos(t H)` satisfies `g(t)² = 1` and `g(0) = 1`, hence
    `g(t) = 1` and `f(1) = H`, giving `‖H‖ = ‖f(1)‖ ≤ ∑' n, cₙ ≤ π / 2`. Rescaling concludes

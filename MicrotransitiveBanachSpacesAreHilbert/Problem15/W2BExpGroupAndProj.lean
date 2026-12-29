@@ -32,11 +32,13 @@ This module provides the Banach-level bridges connecting infinitesimal transitiv
   `expGroup_transitive` (Lemma A1.2): uniform infinitesimal transitivity on a uniformly
   smooth Banach space (`dim ≥ 2`) implies `Λ'`-Lipschitz transitivity by `G₀(g)`.
 * `uit_range_of_norm_one_proj`, `lt_range_of_norm_one_proj`, `euclidean_of_finiteDim_range`
-  (Proposition A1.3): norm-one projections preserve `Λ'`-LT, and finite-dimensional ranges
-  are Euclidean (consuming `AuerbachMazurFiniteDimMT`).
-* `fix_one_complemented`, `fix_lt` (Proposition A2.2 bridge): for any subgroup
-  `Γ ≤ Iso(Y)` preserving an equivalent Hilbert inner product, `Fix(Γ)` is `1`-complemented
-  and therefore `Λ'`-LT whenever `dim Fix(Γ) ≥ 2`.
+  (Proposition A1.3): assume a real `Λ`-LT Banach space with `Λ ≥ 1` and the UMST convexity,
+  Lumer and BCH results. The range of a contractive projection is `Λ′`-LT for some `Λ′ ≥ 1`
+  if its dimension is at least two. With Auerbach–Mazur, finite-dimensional ranges are Euclidean.
+* `p15_amenability_free_fix`, `fix_lt_of_hilbert_invariant` (Proposition A2.2 bridge): for any
+  subgroup `Γ ≤ Iso(Y)` preserving an equivalent Hilbert inner product, `Fix(Γ)` is `1`-complemented
+  for a real Banach space `Y`. Under the LT and auxiliary assumptions of A1.3 above,
+  `Fix(Γ)` is `Λ'`-LT for some `Λ' ≥ 1` when `dim Fix(Γ) ≥ 2`.
 
 Attribution: Generated and checked by AI systems.
 -/
@@ -563,8 +565,10 @@ section AmenabilityFreeBridge
 variable {Y : Type u} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
 
 /-- **Proposition A2.2 bridge:** for any subgroup `Γ ≤ Iso(Y)` preserving an equivalent Hilbert
-inner product `e : Y ≃L[ℝ] H`, `fixedSubspace Γ` is the range of a norm-`≤ 1` projection, hence
-`Λ'`-LT when `dim Fix(Γ) ≥ 2` and Euclidean when finite-dimensional. -/
+inner product `e : Y ≃L[ℝ] H`, `fixedSubspace Γ` is the range of a norm-`≤ 1` projection. For a
+real `Λ`-LT Banach space `Y` with `Λ ≥ 1`, assume the UMST convexity, Lumer and BCH results.
+The fixed space is then `Λ'`-LT for some `Λ' ≥ 1` in dimension `≥ 2`. With Auerbach–Mazur,
+`euclidean_of_finiteDim_range` also gives Euclideanity in finite dimension. -/
 theorem fix_lt_of_hilbert_invariant
     {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     (e : Y ≃L[ℝ] H) (Γ : Subgroup (Y ≃ₗᵢ[ℝ] Y))

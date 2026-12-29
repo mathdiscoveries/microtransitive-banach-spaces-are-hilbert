@@ -31,7 +31,7 @@ Proof outline:
    `T y = y` by `SeparatingDual.eq_iff_forall_dual_eq`, hence `A n y = y`.
 4. Each `x - A n x` lies in `range (1 - T)`. Geometric Hahn–Banach separation
    (`geometric_hahn_banach_closed_point`) shows `x - y ∈ closure (range (1 - T))`.
-5. Since `A n` vanishes on `range (1 - T)` and is uniformly bounded by `M`,
+5. Since `A n` tends pointwise to zero on `range (1 - T)` and is uniformly bounded by `M`,
    `A n x - y = A n (x - y) → 0` in norm.
 
 Attribution: Generated and checked by AI systems.

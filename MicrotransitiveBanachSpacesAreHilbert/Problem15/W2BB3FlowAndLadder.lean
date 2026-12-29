@@ -20,16 +20,18 @@ Provides the analytic and spectral core of Theorem B3:
 
 * `exists_local_ode_of_lipschitz`: Banach-space Picard–Lindelöf local existence via
   `ContractingWith.fixedPoint` on `C([0, τ], E)`.
-* `OrthoGrading`, `IsSuperdiag`, `superdiagBlock`: finite orthogonal grading
+* `OrthoGrading`, `IsSuperdiag`, `OrthoGrading.block`: finite orthogonal grading
   `ℋ = ⨁_{k=0}^r ℋ_k` and `+1`-superdiagonal operators `Z = (A_1, ..., A_r)`.
 * `graded_lie_flow_global` (**Theorem B3(1)**): global existence of
   `Z'(t) = Z(t) - [[Z(t), Z(t)†], Z(t)]` inside the closed `+1`-superdiagonal slice of `k_C`,
   gauge-conjugation nonvanishing `Z(t) ≠ 0`, and dimension-independent parabola attractor bound
   `‖A_k(t)‖² ≤ c(t) * parabolaWeight k r` (`c(t) → 1`).
 * `ladder_rigidity_no_interior_eig` and `ladder_rigidity_peel` (**Theorem B3(2)(a)–(b)**):
-  exclusion of interior eigenvalues `±‖H‖` via `ArvesonSpectralSubspaceAdditivity` and
-  `ladder_interior_contradiction`, and extraction of the reducing exact spin-`r/2` subspace
-  `𝒮_r` exhausting `ker (H ∓ (r/2) I)`.
+  for superdiagonal `Z`, `H = [Z, Z†]` and `r ≥ 1`, assume the Arveson and spectral projection
+  results. The first lemma excludes `±λ` in individual interior grades when `λ ≥ r/2` and
+  `arvesonSpec H Z ⊆ [-2λ/r, 2λ/r]`. With the parabola bounds, `‖H‖ ≤ r/2` and spectrum of
+  `Z` under `H` in `[-1, 1]`, the second gives a reducing projection capturing the `±r/2`
+  eigenspaces of `H` and satisfying the compressed triple bracket identity.
 
 Attribution: Generated and checked by AI systems.
 -/
@@ -168,10 +170,9 @@ theorem exists_local_ode_of_lipschitz
       exact h1.const_add x₀
     exact hd.hasDerivWithinAt.congr (fun s hs => hγ_int s hs) (hγ_int t ht)
 
-/-- **Global linear ODE on a Banach algebra (`G'(t) = A(t) * G(t)`, `G(0) = 1`):**
-given a continuous bounded operator curve `A : ℝ → E →L[ℂ] E` (`‖A t‖ ≤ M` on `[0, T]`),
-there exists `G : ℝ → E →L[ℂ] E` with `G 0 = 1` and `HasDerivWithinAt G (A t * G t) [0, T] t`
-(and similarly `Ginv'(t) = -Ginv(t) * A(t)`, `Ginv 0 = 1`), giving `Ginv t * G t = 1`. -/
+/-- For a continuous operator curve `A` on a complex Hilbert space bounded by `M ≥ 0`
+on `[0, T]` with `T > 0`, construct continuous solutions there of `G′ = A G` and
+`Ginv′ = -Ginv A`, both with initial value `1`. -/
 theorem exists_linear_ode_left_right
     {ℋ : Type u} [NormedAddCommGroup ℋ] [InnerProductSpace ℂ ℋ] [CompleteSpace ℋ]
     {A : ℝ → ℋ →L[ℂ] ℋ} (hA_cont : Continuous A)
@@ -669,7 +670,8 @@ theorem commutator_comm_proj {Z : ℋ →L[ℂ] ℋ} (hZ : G.IsSuperdiag Z) (i :
     G.proj i * opBracketC Z (Z†) = opBracketC Z (Z†) * G.proj i := by
   rw [(G.commutator_mul_proj hZ i).1, (G.commutator_mul_proj hZ i).2]
 
-/-- Double bracket `[[Z, Z†], Z]` preserves `+1`-superdiagonality, and its `k`-th block is
+/-- Double bracket `[[Z, Z†], Z]` preserves `+1`-superdiagonality, and
+`block_double_bracket` gives its `k`-th block for `1 ≤ k ≤ r` as
 `2 A_k A_k† A_k - A_{k-1}† A_{k-1} A_k - A_k A_{k+1} A_{k+1}†`. -/
 theorem double_bracket_isSuperdiag {Z : ℋ →L[ℂ] ℋ} (hZ : G.IsSuperdiag Z) :
     G.IsSuperdiag (opBracketC (opBracketC Z (Z†)) Z) := by
@@ -746,9 +748,9 @@ private theorem inner_self_eq_ofReal_norm_sq {ℋ : Type u} [NormedAddCommGroup 
   simp [Complex.ofReal_pow]
 
 set_option maxHeartbeats 800000 in
-/-- Barrier estimate for any `C^1` solution of `Z'(t) = Z(t) - [[Z(t), Z(t)†], Z(t)]` on `[0, T]`
-in the `+1`-superdiagonal subspace of `G`: `‖A_k(t)‖² ≤ c(t) * p_k^{(r)}`, where
-`c(t) = 1` if `C₀ ≤ 1` and `c(t) = odeBarrier C₀ t` if `C₀ > 1`. -/
+/-- For `r ≥ 1`, `T ≥ 0` and `C₀ > 1`, consider a superdiagonal solution of
+`Z′ = Z - [[Z, Z†], Z]` on `[0, T]`. If `‖A_k(0)‖² ≤ C₀ p_k` for `1 ≤ k ≤ r`, then
+`‖A_k(t)‖² ≤ odeBarrier C₀ t · p_k` for those blocks throughout the interval. -/
 theorem graded_lie_flow_barrier {r : ℕ} (hr : 1 ≤ r) (G : OrthoGrading ℋ r)
     {T : ℝ} (hT : 0 ≤ T) {Z : ℝ → ℋ →L[ℂ] ℋ}
     (hZ_sd : ∀ t ∈ Set.Icc 0 T, G.IsSuperdiag (Z t))
@@ -1985,10 +1987,9 @@ theorem re_inner_ge_and_eq_eig_of_zero_below
   exact (sq_le_sq₀ (norm_nonneg _) (by positivity)).1 hsq_le
 
 /-- **Theorem B3(2)(a) (No interior maximal eigenvalue):**
-For `+1`-superdiagonal `Z` on `G` (`r ≥ 1`) inside the exact box `‖A_k‖² ≤ p_k^{(r)}` with
-`H := [Z, Z†]` and `arvesonSpec H Z ⊆ [-δ, δ]`, if `λ ≥ r/2` and `δ ≤ (2 / r) * λ`, then no
-interior block `1 ≤ k ≤ r - 1` can have a nonzero eigenvector of `H` with eigenvalue `+λ` or
-`-λ`. In particular, if `±‖H‖` is attained as an exact eigenvalue of `H`, then `‖H‖ ≤ r / 2`. -/
+For superdiagonal `Z` and `r ≥ 1`, put `H = [Z, Z†]`. Assume the Arveson and spectral
+projection results. If `λ ≥ r/2` and `arvesonSpec H Z ⊆ [-δ, δ]` with `0 ≤ δ ≤ 2λ/r`,
+no nonzero vector in a single interior grade is an eigenvector of `H` with eigenvalue `±λ`. -/
 theorem ladder_rigidity_no_interior_eig
     (hArv : ArvesonSpectralSubspaceAdditivity.{u})
     (hSpecProj : SpectralProjectionSelfAdjoint.{u})
@@ -2182,11 +2183,11 @@ theorem ladder_rigidity_no_interior_eig
 
 set_option maxHeartbeats 1200000 in
 /-- **Theorem B3(2)(b) (Exact spin-`r/2` peeling):**
-Under the box bound `‖A_k‖² ≤ p_k^{(r)}`, `‖H‖ ≤ r / 2`, and `arvesonSpec H Z ⊆ [-1, 1]`
+Assume the Arveson and spectral projection results. For superdiagonal `Z` under the box
+bound `‖A_k‖² ≤ p_k^{(r)}`, `‖H‖ ≤ r / 2`, and `arvesonSpec H Z ⊆ [-1, 1]`
 (`H = [Z, Z†]`, `r ≥ 1`), there exists an orthogonal reducing projection `P_S` commuting with
 `Z`, `Z†`, `H` such that:
-1. On `ran P_S`: exact `su(2)` holds (`[[P_S Z, (P_S Z)†], P_S Z] = P_S Z`) and `P_S * H` has
-   all eigenvalues in `{r/2 - j | 0 ≤ j ≤ r}`.
+1. The compressed operator satisfies `[[P_S Z, (P_S Z)†], P_S Z] = P_S Z`.
 2. On `ker P_S`: `H` has NO nonzero eigenvector with eigenvalue `±(r/2)`.
 3. If `H` has a nonzero eigenvector with eigenvalue `±(r/2)`, then `P_S ≠ 0`. -/
 theorem ladder_rigidity_peel

@@ -599,7 +599,7 @@ theorem spectrum_nonempty_complex {A : Type*} [NormedRing A] [NormedAlgebra ℂ 
 section TaylorComplexification
 
 /-- The Taylor complexification `E ⊕ i E` of a real normed space `E`, equipped with
-the projective/Taylor norm `‖x + i y‖ = sup_θ ‖cos θ • x + sin θ • y‖`. -/
+the Taylor (injective) norm `‖x + i y‖ = sup_θ ‖cos θ • x + sin θ • y‖`. -/
 @[ext]
 structure TaylorComplex (E : Type u) where
   re : E
@@ -1312,7 +1312,7 @@ theorem approx_eigenvector_of_mem_frontier_spectrum {F : Type u} [NormedAddCommG
         exact add_lt_add hinv hμ_lt
     _ = ε := add_halves ε
 
-/-- Every point of `spectrum ℂ S` is an approximate eigenvalue whenever `spectrum ℂ S ⊆ i ℝ`. -/
+/-- Every point of `spectrum ℂ S` is an approximate eigenvalue when `exp(t S)` acts isometrically for every real t. -/
 theorem approx_eigenvector_of_mem_spectrum_of_exp_iso {F : Type u} [NormedAddCommGroup F]
     [NormedSpace ℂ F] [CompleteSpace F] [Nontrivial F] (S : F →L[ℂ] F)
     (hS : ∀ (t : ℝ) (z : F), ‖NormedSpace.exp ((t : ℂ) • S) z‖ = ‖z‖)
@@ -3965,10 +3965,9 @@ private theorem quot_liftQ_bound {E : Type*} [SeminormedAddCommGroup E] [NormedS
 
 set_option maxHeartbeats 2000000 in
 /-- Step 4a (highest-weight extraction on any closed `ad(s)`-invariant submodule `M ⊆ bbdLieSubmodule hh`
-strictly containing `s`): proves the supremal `H`-eigenvalue `j` on `Q = M / s` satisfies
-`2 * j = 2 * n + 1` (odd integer — all integer spins killed by `mem_su2_span_of_bracket_e1_mem`!),
-and lifts an exact `sl_2` ladder mod `s₂` into `h₂ := ultraLieClosure h 𝒲`. Moreover, if
-`exp((2π) • ad e₁)` fixes every element of `M`, then `j` would be an integer — contradiction! -/
+strictly containing `s`): use approximate eigenvectors at the upper spectral endpoint on
+the complexification of `M / s`. The exact half-integer ladder is obtained modulo `s₂` after
+passing to the ultrapower. Conjugation by `exp(2π e₁)` cannot fix every element of `M`. -/
 theorem highest_weight_on_invariant_submodule
     (hSinclair : SinclairSpectralRadius.{u})
     {Y : Type u} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]

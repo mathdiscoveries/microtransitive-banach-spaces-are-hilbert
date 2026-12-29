@@ -1228,9 +1228,9 @@ section SchurAndA32
 
 variable {Y : Type u} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- **Real Schur lemma (via `SpectralProjectionSelfAdjoint`).** A bounded self-adjoint operator `A`
-on a nonzero real Hilbert space `H` whose spectral projections all commute with a topologically
-irreducible family of bounded operators is a scalar multiple of the identity. -/
+/-- **Real Schur lemma.** Assuming `SpectralProjectionSelfAdjoint`, a bounded self-adjoint
+operator `A` on a nonzero real Hilbert space is scalar if every orthogonal projection
+commuting with every operator that commutes with `A` is zero or the identity. -/
 theorem schur_scalar_of_irreducible
     {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     [Nontrivial H] (A : H →L[ℝ] H) (hAsa : A† = A)

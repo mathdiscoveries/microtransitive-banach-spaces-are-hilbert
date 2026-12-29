@@ -17,10 +17,11 @@ public import MicrotransitiveBanachSpacesAreHilbert.Problem15.W2BSU2Rep
 /-!
 # Proposition A1.5(2): Infinite-Dimensional Isotropy
 
-Proves `isotropy_infinite_dim`: if `X` is an infinite-dimensional uniformly smooth real Banach
-space and `g ⊆ Z(X)` is a norm-closed real Lie subalgebra acting `Λ₀`-uniformly infinitesimally
-transitively on `S_X`, then `k_{x₀}(g) = {K ∈ g | K x₀ = 0}` is infinite-dimensional for every
-unit vector `x₀ ∈ S_X`.
+This module supplies tools for `isotropy_infinite_dim` in `W2BA15Isotropy.lean`.
+That theorem assumes nine supporting results and an infinite-dimensional uniformly smooth
+real Banach space `X`. For a norm-closed real Lie subalgebra `g ⊆ Z(X)` acting
+`Λ₀`-uniformly infinitesimally transitively on `S_X` with `Λ₀ ≥ 1`, it gives
+infinite-dimensional isotropy at each unit vector.
 
 Also provides reusable infrastructure consumed in Sections B1 and B3:
 * `expGroup_conj_mem`: every norm-closed Lie subalgebra `g ⊆ Z(X)` is normalized by `expGroup g`.
@@ -328,7 +329,7 @@ theorem exists_closed_proj_of_finiteDimensional
 
 set_option maxHeartbeats 800000 in
 /-- **Lorch mean-ergodic commuting lift:** inside a reflexive norm-closed Lie subalgebra
-`g ⊆ Z(X)`, any `S ∈ g` sending a `K₀`-fixed unit vector `x` to a `K₀`-fixed vector `v` can be
+`g ⊆ Z(X)`, given the Lorch theorem and `K₀, S ∈ g` with `K₀ x = K₀ v = 0` and `S x = v`, `S` can be
 averaged into `S' ∈ g` commuting with `K₀` with `S' x = v` and `‖S'‖ ≤ ‖S‖`. -/
 theorem mean_ergodic_commutant_lift
     {g : Set (X →L[ℝ] X)} (hg_lie : IsNormClosedLieSubalgebra g)

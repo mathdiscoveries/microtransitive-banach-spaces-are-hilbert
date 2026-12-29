@@ -85,7 +85,7 @@ theorem liftFunctional_norming {P : E →L[ℝ] E} (hP : P.comp P = P) (hP1 : �
   · rw [liftFunctional_apply, rangeProj_apply_of_mem_range hP hy, hgy]
 
 /-- **B1 step 1 (uniqueness form).** If the norming functional of `y` in `E` is unique,
-then every norming functional `f` of `y` in `E` is `g ∘ P`: `J_X(y) = J_E(y) ∘ P`. -/
+then every norming functional `f` of `y` in `E` equals `g ∘ P`, where `g` norms `y` in the range of `P`. -/
 theorem eq_liftFunctional_of_unique {P : E →L[ℝ] E} (hP : P.comp P = P) (hP1 : ‖P‖ ≤ 1)
     {y : E} (hy : y ∈ LinearMap.range (P : E →ₗ[ℝ] E)) {g : StrongDual ℝ (LinearMap.range (P : E →ₗ[ℝ] E))}
     (hg : ‖g‖ ≤ 1) (hgy : g ⟨y, hy⟩ = 1)

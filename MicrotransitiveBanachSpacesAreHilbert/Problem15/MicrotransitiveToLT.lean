@@ -16,8 +16,8 @@ public import MicrotransitiveBanachSpacesAreHilbert.Problem15.NewtonBCH
 /-!
 # Part I Theorem 2: Microtransitivity Implies Lipschitz-Transitivity and Hilbert Isomorphism (`p15_theorem2_of_citations`)
 
-Pure-kernel formalization of Part I Theorem 2 matching `Challenge.lean` (`Problem15.p15_theorem2`) verbatim over
-both `ℝ` and `ℂ` (`[RCLike 𝕜]`):
+This module derives the five conclusions of `Problem15.p15_theorem2` from microtransitivity
+of a real or complex Banach space and nine premises discharged in `DischargedCitations.lean`.
 
 1. Every `𝕜`-Hilbert space is `9`-Lipschitz-transitive over `𝕜` (2D Givens rotation + rank-1 phase
    rotation, covering both real and complex finite-dimensional Auerbach–Mazur spaces).
@@ -28,7 +28,7 @@ both `ℝ` and `ℂ` (`[RCLike 𝕜]`):
      and nontrivial isotropy (ruling out bounded-below `Z_𝕜(X_∞)` via Lemma 6 `p15_boundedBelowDim`),
      contradicting Part I Theorem 1 (`p15_theorem1`).
    - Open Mapping + `Iso_𝕜(X_∞)`-transitivity give `Λ₀`-UIT for `Z_𝕜(X_∞)`.
-   - `𝕜`-linear norm-1 retraction `projBase : X_∞ →L[𝕜] Y` compresses lifts to `Z_𝕜(Y)` (`Λ₀`-UIT).
+   - Contractive `𝕜`-linear retraction `projBase : X_∞ →L[𝕜] Y` compresses lifts to `Z_𝕜(Y)` (`Λ₀`-UIT).
    - `p15_newton_bch` lifts `Z_𝕜(Y)` to `exp(W) ∈ Iso_𝕜(Y)`, making `Y` `Λ'`-LT over `𝕜`.
 3. Immediate consequences via `ComplexHilbertIso` and `LTNormAnalytic`: `IsIsomorphicToHilbert 𝕜 Y`,
    `C^ω` norm off zero, bi-Lipschitz duality map `J_Y`, and `Λ*`-LT dual `StrongDual 𝕜 Y`.
@@ -1241,9 +1241,9 @@ theorem isLipschitzTransitiveOver_of_isMicrotransitiveOver
 
 end Helpers
 
-/-- **Theorem 2 (Equivalence of Microtransitivity and Lipschitz-Transitivity, Dual LT, and
-Isomorphic Solution of Problem 1.5 — Part I, citation-parameterized):** matches `Challenge.lean`
-(`Problem15.p15_theorem2`) verbatim over both `ℝ` and `ℂ` (`[RCLike 𝕜]`). -/
+/-- **Theorem 2 (Part I, with nine citation premises).** From microtransitivity of a real
+or complex Banach space, derive the five conclusions of `Problem15.p15_theorem2`, including
+Lipschitz transitivity of the space and its dual. -/
 theorem p15_theorem2_of_citations
     {𝕜 : Type} [RCLike 𝕜]
     {Y : Type u} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedSpace 𝕜 Y]

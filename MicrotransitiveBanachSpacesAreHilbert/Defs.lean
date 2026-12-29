@@ -19,7 +19,7 @@ For a real normed space `E`:
   vectors `x, y` with `‖x - y‖ < δ` are joined by a surjective linear isometry `T`,
   `T x = y`, with `‖T - I‖ < ε` (operator norm).
   Source: Cabello Sánchez, Ferenczi, Randrianantoanina, arXiv:2012.08344v2, §1.6.
-* `IsLipschitzTransitive Λ E` (`Λ`-LT, declared in `StatementDefs.lean`): any two unit vectors `x, y` are joined by a
+* `IsLipschitzTransitive E Λ` (`Λ`-LT, declared in `StatementDefs.lean`): any two unit vectors `x, y` are joined by a
   surjective linear isometry `T` with `T x = y` and `‖T - I‖ ≤ Λ ‖x - y‖`
   (arXiv:2109.01906).
 * `IsSkewHermitian S`: the bounded operator `S` has zero numerical range, i.e.

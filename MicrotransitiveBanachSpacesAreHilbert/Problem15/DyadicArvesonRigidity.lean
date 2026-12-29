@@ -21,8 +21,8 @@ public import Mathlib.MeasureTheory.Integral.Prod
 /-!
 # Part I Theorem 1: Scale-Invariant Dyadic Arveson-Cutoff Rigidity (`p15_theorem1_of_citations`)
 
-Pure-kernel formalization of Part I Theorem 1 matching `Challenge.lean` (`Problem15.p15_theorem1`) verbatim,
-using ONLY the 4 frozen atomic citations (`LumerSkewHermitian`, `HeinrichUltrapowerDuality`,
+Part I Theorem 1 with the geometric hypotheses and conclusion of `Problem15.p15_theorem1`,
+with four additional premises (`LumerSkewHermitian`, `HeinrichUltrapowerDuality`,
 `DynkinBCHClosure`, `PaleyWienerBoundedGroupIdentity`) plus `IsotropySplit`,
 `LaxSymmetrization`, and `NewtonBCH`:
 
@@ -39,7 +39,7 @@ using ONLY the 4 frozen atomic citations (`LumerSkewHermitian`, `HeinrichUltrapo
 4. Step 4: Uniform `L_y ∈ GL(E_K(a))` and dual-annihilation strict positivity
    `Φ_{K,a}(r_b, r_b) > 0`.
 5. Step 5: Non-surjectivity of `Θ : g → ker J_{N*}(f₀)` + ultrapower defect-killing `ŷ` via
-   `HeinrichUltrapowerDuality` + `p15_lax_symmetrization` spectral contradiction.
+   separation and Milman–Pettis reflexivity of the ultrapower, followed by the spectral contradiction.
 
 Attribution: Generated and checked by AI systems.
 -/
@@ -65,7 +65,7 @@ variable {W : Type u} [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace 
 noncomputable def bochnerAdConv (K : W →L[ℝ] W) (f : ℝ → ℝ) (S : W →L[ℝ] W) : W →L[ℝ] W :=
   ∫ t : ℝ, f t • (NormedSpace.exp (t • K) * S * NormedSpace.exp ((-t) • K))
 
-/-- Continuous linear map `w ↦ bochnerGroupConv K f w` for integrable `f` and skew-Hermitian `K`. -/
+/-- For skew-Hermitian K and integrable f, bound ‖bochnerGroupConv K f w‖ by the L¹ norm of f times ‖w‖. -/
 theorem norm_bochnerGroupConv_le {K : W →L[ℝ] W} (hK : IsExpSkewHermitian K)
     {f : ℝ → ℝ} (_hf : Integrable f volume) (w : W) :
     ‖bochnerGroupConv K f w‖ ≤ (∫ t : ℝ, |f t|) * ‖w‖ := by
@@ -1464,9 +1464,9 @@ theorem dyadicScale_succ (a : ℝ) (n : ℕ) : dyadicScale a (n + 1) = dyadicSca
 noncomputable def dyadicHn (a : ℝ) (n : ℕ) (t : ℝ) : ℝ :=
   dyadicH0 a t + ∑ k ∈ Finset.range n, dyadicShellPsi (dyadicScale a k * t)
 
-/-- Telescoping identity & `O(2ⁿ)` `L¹` bound for `dyadicHn`:
-when `‖K‖ = 1` and `IsExpSkewHermitian K`, `K (bochnerGroupConv K (dyadicHn a n) w) = w - Φ_{φ_n} w`
-and `‖bochnerGroupConv K (dyadicHn a n) w‖ ≤ C_H(a) * 2^n * ‖w‖`! -/
+/-- For `a > 0` and skew-Hermitian `K` of norm one, assuming the Paley–Wiener identity,
+`dyadicHn a n` is integrable with `L¹` norm at most `C_H(a) 2ⁿ` and
+`K Φ_{h_n} w = w - Φ_{φ_n} w`. -/
 theorem dyadicHn_right_inverse_and_bound
     {W : Type u} [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W]
     (hPW : PaleyWienerBoundedGroupIdentity.{u})
@@ -3118,7 +3118,7 @@ private theorem lax_selfAdjoint_spectrum_contradiction_of_ips
       exact ⟨⟨-W.val, -W.inv, by simp, by simp⟩, by simp [hW]⟩
     exact hμ (by rw [resolventSet, Set.mem_ofPred_eq, Algebra.algebraMap_eq_smul_one]; exact hu')
 
-/-- **Lax Self-Adjoint Spectral Contradiction (15-line `TaylorComplex` proof):**
+/-- **Lax Self-Adjoint Spectral Contradiction (`TaylorComplex` proof):**
 If `Ê` is a real Banach space, `Φ̂` is a continuous symmetric PSD bilinear form on `Ê` with
 `Φ̂ r̂₀ r̂₀ > 0`, `L : Ê →L[ℝ] Ê` is `Φ̂`-symmetric, and `L - lam • 1` has a two-sided bounded
 inverse on `Ê` for EVERY `lam : ℝ`, we obtain `False`! -/
@@ -3350,7 +3350,7 @@ theorem transitive_of_isMicrotransitive_and_connected
   have hy_mem : (⟨y, hy⟩ : S) ∈ (Subtype.val ⁻¹' O : Set S) := by rw [huniv]; trivial
   exact hy_mem.2
 
-/-- Non-surjectivity separation lemma (20-line iterative open-mapping contrapositive +
+/-- Non-surjectivity separation lemma (iterative open-mapping contrapositive +
 Hahn–Banach): if `Θ : G →L[ℝ] Y` between real Banach spaces is NOT surjective, then for every
 `M > 0` there exists `ψ : Y` with `‖ψ‖ = 1` and `∀ T : G, ‖T‖ ≤ M → 1 / 4 ≤ ‖ψ - Θ T‖`. -/
 theorem exists_unit_far_of_not_surjective

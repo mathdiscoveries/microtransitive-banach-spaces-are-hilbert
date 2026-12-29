@@ -30,7 +30,7 @@ following Cabello Sánchez (`arXiv:2109.01906v1`, §2.2, Thm. 2.4):
    away from `0` using `ExistsWeakStarGateauxMultilinear` plus `Iso(X)`-transport and scaling.
    Uniqueness of 1D derivatives (`HasDerivAt.unique`) yields `Iso(X)`-equivariance, `(1 - k)`-homogeneity,
    sphere Lipschitzness `‖D_k y - D_k x‖ ≤ k M_k Λ ‖y - x‖`, and the Cauchy recursion
-   `M_{k+1} ≤ 3 k Λ M_k` (`M_k ≤ (k - 1)! (3 Λ) ^ (k - 1)`). Iterated 1D integration by parts
+   `M_{k+1} ≤ 3 k Λ M_k` for `k ≥ 1` (`M_k ≤ (k - 1)! (3 Λ) ^ (k - 1)`). Iterated 1D integration by parts
    along `[0, 1]` yields `|‖x + h‖ - ∑_{k=0}^n (k!)⁻¹ D_k x (h, …, h)| ≤ (3 Λ)^n ‖h‖^(n+1)` for
    `‖x‖ = 1` and `‖h‖ < 1 / (3 Λ + 1)`, proving `HasFPowerSeriesOnBall` without Fréchet upgrades.
 3. **General (Non-Separable) `Λ`-LT Banach Spaces**:
@@ -1114,8 +1114,10 @@ private theorem cauchySeq_of_half_pow_bound
     exact (htele m k hmk).trans_lt (hN m hm)
   · exact (htele k m hkm).trans_lt (hN k hk)
 
-/-- Infinite-product completion: if a Banach space `Z` has local `(1 + δ)`-accurate dense
-isometries between nearby unit vectors, then `Z` is `(2 * Λ)`-Lipschitz-transitive. -/
+/-- Infinite-product completion on a real Banach space for `Λ ≥ 1`. Suppose every distinct
+unit pair `x, y` at distance `d` admits a surjective linear isometry `S` with `‖S x - y‖ < d/4`
+and `‖S - I‖ ≤ 5Λd/4`. For every `r > 0`, also assume that each unit pair at distance less
+than `r` admits such a step with error `< r/2` and cost `≤ 3Λr/2`. This gives `2Λ`-LT. -/
 private theorem isLipschitzTransitive_of_step_isometries
     {Z : Type u} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [CompleteSpace Z]
     {Λ : ℝ} (hΛ : 1 ≤ Λ)

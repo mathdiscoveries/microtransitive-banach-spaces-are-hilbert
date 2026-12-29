@@ -18,11 +18,12 @@ Support kit providing:
 * `exists_approx_eigvec_of_mem_frontier_spectrum`: every point on the topological boundary of
   `spectrum ℂ T` of a bounded operator on a complex Banach space is an approximate eigenvalue.
 * `spectrum_hermitian_im_eq_zero`, `exists_approx_eigvec_hermitian_norm`: a Hermitian operator
-  on a complex Banach space has real spectrum; consuming `SinclairSpectralRadius`, one of
-  `±‖H‖` is an approximate eigenvalue.
+  on a complex Banach space has real spectrum. On a nontrivial space, assuming
+  `SinclairSpectralRadius`, one of `±‖H‖` is an approximate eigenvalue.
 * `TaylorC E`: the Taylor complexification `(E ⊕ i E, ‖·‖_T)` of a real Banach space `E`, with
   exact norm preservation `‖taylorCLM S‖ = ‖S‖` and `exists_approx_eigvec_sq_add_norm_sq`
-  (for `S ∈ Z(E)`, `∃ w_n ∈ S_E` with `(S² + ‖S‖² I) w_n → 0`).
+  (assuming `SinclairSpectralRadius`, for nontrivial `E` and `S ∈ Z(E)` there are unit vectors
+  `w` with `‖(S² + ‖S‖² I) w‖` arbitrarily small).
 * `Hc H`: the complex Hilbert space complexification of a real Hilbert space `H`, with
   conjugation `conjHc` and `*-preserving`, norm-preserving operator complexification `opC`.
 
@@ -43,8 +44,8 @@ universe u
 
 section SpectralBoundary
 
-/-- If `T : X →L[ℂ] X` on a complex Banach space is not invertible, and `T_n → T` is a sequence
-of invertible operators, then `‖T_n⁻¹‖ → ∞` (unbounded), giving approximate kernel vectors of `T`. -/
+/-- For a bounded operator `T` on a complex Banach space and `μ` on the boundary of its
+spectrum, every `ε > 0` admits a unit `z` with `‖(T - μI) z‖ < ε`. -/
 theorem exists_approx_eigvec_of_mem_frontier_spectrum
     {X : Type u} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
     (T : X →L[ℂ] X) {μ : ℂ} (hμ : μ ∈ frontier (spectrum ℂ T)) :

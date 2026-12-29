@@ -20,12 +20,17 @@ public import MicrotransitiveBanachSpacesAreHilbert.Problem15.W2BOscData
 Provides:
 * `poly_nonneg_of_eval_nonneg`: spectral-cut positivity of real polynomials of a bounded
   self-adjoint operator `T` (`a ≤ T ≤ b`) using `SpectralProjectionSelfAdjoint` (C12).
-* `lieNewtonSchulz_sot_limit` and `lieNewtonSchulz_sot_limit_directSum`: SOT* convergence of
-  real Lie Newton–Schulz iterations inside a WOT-closed Lie subalgebra `k ⊆ so(H)` via
-  Vigier's theorem (`exists_sot_limit_monotone_selfAdjoint`), producing exact `su(2)` triples.
+* Both Newton–Schulz results assume the spectral projection theorem.
+  For a WOT-closed Lie subalgebra `k ⊆ so(H)`, `α > 0` and initial pair in `k` with
+  `Z₀ = (X₀ - i Y₀)/2` square-zero and `2α‖Z₀‖² ≤ 1`, `lieNewtonSchulz_sot_limit` gives
+  a pair in `k` whose corresponding combination `V` satisfies `V² = 0` and `2αVV†V = V`.
+  `lieNewtonSchulz_sot_limit_directSum` gives SOT* convergence for a complex operator
+  split by a commuting orthogonal projection into a solution of `[[Z, Z†], Z] = Z`
+  and a square-zero remainder of squared norm at most `1/2`.
 * `fejerKernel`, `trapezoidKernel`: explicit real-even `L¹(ℝ)` kernels whose Fourier transforms
   are exact triangular/trapezoidal bumps, giving the Arveson-support bridge
-  `arvesonSpec_bochnerAdConvC_subset` and `arvesonSpec_subset_of_adNorm_le` (via C11a).
+  `arvesonSpec_bochnerAdConvC_subset` and `arvesonSpec_subset_of_adNorm_le`
+  (using the direct trapezoid identity for the adjoint norm bound).
 * `su2_triple_of_adNorm_gt` (Theorem A6.1(2)): if `k ⊆ so(H)` is WOT-closed and
   `‖A‖ < ‖ad_A|_{k}‖`, then `k` contains an exact nonzero `su(2)`-triple `(X_∞, Y_∞, H_∞)`
   with `H_∞^3 = -H_∞` (zero ultrapower).
@@ -300,7 +305,7 @@ theorem poly_nonneg_of_eval_nonneg
           rw [Finset.sum_mul, Finset.sum_mul]
           refine Finset.sum_congr rfl fun n _ => by ring
   obtain ⟨Cp, hCp0, hCp⟩ := hpoly_lip
-  -- Show `Re ⟪p(T) v, v⟫_ℂ ≥ -ε` for every `ε > 0` by partitioning `[a - 1/N, b + 1/N]` into `N` bands!
+  -- For `a < b`, partition `[a, b]` into `N` bands to bound the quadratic form below by `-ε`. Treat `a = b` separately.
   refine le_of_forall_pos_le_add fun ε hε => ?_
   by_cases heq_ab : a = b
   · subst heq_ab
@@ -555,7 +560,8 @@ noncomputable def lieNSIter {ℋ : Type u} [NormedAddCommGroup ℋ] [InnerProduc
 variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
 set_option maxHeartbeats 800000 in
-/-- Complex-operator Lie Newton–Schulz SOT* limit for `lieNSIter α Z n` when `Z * Z = 0` and
+/-- Complex-operator Lie Newton–Schulz SOT* limit for `lieNSIter α Z n` assuming the spectral projection
+theorem, `α > 0`, `Z * Z = 0` and
 `2 * α * ‖Z‖ ^ 2 ≤ 1`. -/
 theorem lieNewtonSchulz_sot_limit_complex
     {ℋ : Type u} [NormedAddCommGroup ℋ] [InnerProductSpace ℂ ℋ] [CompleteSpace ℋ]
@@ -1278,10 +1284,10 @@ end LieNewtonSchulz
 
 section FourierBandFilter
 
-/-- Triangular hat function `Λ_r(ω) = max(0, 1 - |ω| / r)` supported on `[-r, r]`. -/
+/-- For r > 0, the triangular hat function `Λ_r(ω) = max(0, 1 - |ω| / r)` supported on `[-r, r]`. -/
 noncomputable def triHat (r ω : ℝ) : ℝ := max 0 (1 - |ω| / r)
 
-/-- Explicit Fejér kernel `fejerKernel r t = (1 - cos (r t)) / (π r t²)` (`r / (2π)` at `t = 0`),
+/-- For r > 0, the explicit Fejér kernel `fejerKernel r t = (1 - cos (r t)) / (π r t²)` (`r / (2π)` at `t = 0`),
 real-valued, even, nonnegative, `L¹(ℝ)`, with Fourier transform `triHat r`. -/
 noncomputable def fejerKernel (r t : ℝ) : ℝ :=
   if t = 0 then r / (2 * Real.pi) else (1 - Real.cos (r * t)) / (Real.pi * r * t ^ 2)

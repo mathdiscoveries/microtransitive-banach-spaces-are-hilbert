@@ -19,12 +19,12 @@ Hypotheses discharged by `HessianAtPoint` and `Modulus`:
 
 * `hG : ∀ z, HasFDerivAt (fun w => ‖w‖ ^ 2 / 2) (G z) z` (`‖·‖²/2` is Fréchet
   differentiable; for MT spaces this is uniform smoothness, arXiv:1906.09279 Cor. 2.13);
-* `hH : HasFDerivAt G H x₀` at one unit `x₀` (every LT norm is analytic,
+* `hH : HasFDerivAt G H x₀` at one unit `x₀` (every LT norm is analytic off zero,
   arXiv:2109.01906 Thm. 2.4);
 * the modulus-of-convexity function `δ` with `0 < δ (1 / (4Λ))` (uniform convexity).
 
 Conclusion: a symmetric continuous bilinear form `B` with
-`m ‖a‖² ≤ B a a ≤ M ‖a‖²`, `m > 0`, i.e. an equivalent Hilbertian norm.
+`m ‖a‖² ≤ B a a ≤ M ‖a‖²`, `m > 0`, giving an equivalent inner product norm.
 
 Steps: (G1) `G z z = ‖z‖²`; (G2) `‖G z‖ ≤ ‖z‖`; (G3) `G (s y) = s G y` for unit `y`,
 `s > 0` (uses B2 smoothness); (H1) `H` symmetric; (H2) `H x₀ = G x₀`; (H3) `H v v ≥ 0`
@@ -357,8 +357,8 @@ end Coercive
 /-- **Corollary C (lemma form).** In a `Λ`-LT space with a modulus-of-convexity function
 `δ` (`0 < δ (1/(4Λ))`), if `‖·‖²/2` has Fréchet derivative `G z` at every `z` and `G` has
 Fréchet derivative `H` at one unit `x₀`, then a symmetric continuous bilinear form `B`
-satisfies `m ‖a‖² ≤ B a a ≤ M ‖a‖²` with `m > 0`: the norm is equivalent to a Hilbert
-norm. -/
+satisfies `m ‖a‖² ≤ B a a ≤ M ‖a‖²` with `m > 0`. This gives an equivalent inner product
+norm, complete if the original space is complete. -/
 theorem corollaryC {Λ : ℝ} (hLT : IsLipschitzTransitive E Λ) {δ : ℝ → ℝ}
     (hδm : MonotoneOn δ (Set.Icc 0 2))
     (hδ : ∀ u v : E, ‖u‖ ≤ 1 → ‖v‖ ≤ 1 → ‖(1 / 2 : ℝ) • (u + v)‖ ≤ 1 - δ ‖u - v‖)
