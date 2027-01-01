@@ -9,14 +9,24 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 ## What rests on a program
 
-The paper's list of its claims ties no statement to a program.
+Programs may also serve as cross-checks. A cross-check repeats a result established independently.
+
+| Statement | Proof and assumptions | Program and role |
+| --- | --- | --- |
+| Corollary 15 (Legacy Theorem A): Backwards-compatible baseline Theorem A retaining explicit UMSTImpliesUniformlyConvex binder (proved internally). | Lean proof assuming arXiv:1906.09279v1 Cor. 2.13 Legacy compatibility binder UMSTImpliesUniformlyConvex (discharged internally by Problem15.umstImpliesUniformlyConvex_pure). | none named |
+| Corollary 16 (Legacy Corollary B): Backwards-compatible baseline Corollary B retaining explicit UMSTImpliesUniformlyConvex binder (proved internally). | Lean proof assuming arXiv:1906.09279v1 Cor. 2.13 Legacy compatibility binder UMSTImpliesUniformlyConvex (discharged internally by Problem15.umstImpliesUniformlyConvex_pure). | none named |
+| Corollary 17 (Legacy Corollary C): Backwards-compatible baseline Corollary C retaining explicit UMSTImpliesUniformlyConvex binder (proved internally). | Lean proof assuming arXiv:1906.09279v1 Cor. 2.13 Legacy compatibility binder UMSTImpliesUniformlyConvex (discharged internally by Problem15.umstImpliesUniformlyConvex_pure). | none named |
 
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
+Start Python programs with `python3` from the directory containing the program.
+The timed programs ran in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
+The timed runs used Python 3.11.2.
 The Python import scan found no third-party imports.
 
-These files belong to the edition 2026-12-28-v10 of the paper.
+These files belong to the edition 2026-12-31-v8 of the paper.
+<!-- One edition, two numbers: readers count the editions that were published, the folder below is numbered by draft. -->
+<!-- edition folder 2026-12-31-v11 -->
 
 ## Checksums
 
